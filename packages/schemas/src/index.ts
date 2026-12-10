@@ -1,0 +1,7 @@
+import { z } from 'zod';
+
+export const healthResponseSchema = z.object({
+  status: z.enum(['ok', 'degraded']),
+  api: z.literal('up'),
+  database: z.enum(['up', 'down', 'unknown']),
+});

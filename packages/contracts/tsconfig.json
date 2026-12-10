@@ -1,0 +1,4 @@
+{
+  "extends": "@camino/config/tsconfig/base",
+  "include": ["src/**/*"]
+}
