@@ -1,7 +1,7 @@
 # BATCH-01 — Fundación
 
 - **SPEC:** [SPEC-01](../specs/SPEC-01-monorepo-foundation.md)
-- **Estado:** pending
+- **Estado:** completed
 - **Objetivo:** Workspace PNPM, packages compartidos mínimos, TypeScript y tooling común.
 
 ## Issues
