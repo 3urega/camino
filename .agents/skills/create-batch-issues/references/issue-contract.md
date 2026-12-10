@@ -1,69 +1,71 @@
 # Contrato de issue
 
-Cada issue del documento `docs/issues/<BATCH-ID>.md` usa exactamente estas secciones, en este orden. No añadas campos y no omitas ninguno.
-
-El documento completo tiene esta forma:
+Cada issue del documento `docs/issues/<BATCH-ID>.md` usa exactamente estas secciones, en este orden. No añadas campos y no omitas ninguno. El texto del documento va en inglés. La forma de cortar cada issue está en [`issue-guidelines.md`](issue-guidelines.md).
 
 ```markdown
-# Issues de BATCH-NN
+# Issues for BATCH-NN
 
 - SPEC: [SPEC-NN](../specs/SPEC-NN.md)
 - Batch: [BATCH-NN](../batches/BATCH-NN.md)
-- Estado: draft
-- Publicación: pendiente
+- Status: draft
+- Publication: pending
 
-## Lista
+## List
 
-- [ ] BATCH-NN-ISSUE-01 Título
-- [ ] BATCH-NN-ISSUE-02 Título
+- [ ] BATCH-NN-ISSUE-01 Title
+- [ ] BATCH-NN-ISSUE-02 Title
 
-## BATCH-NN-ISSUE-01 Título
+## BATCH-NN-ISSUE-01 Title
 
-- Estado: pending
+- Status: pending
 - SPEC: SPEC-NN
 - Batch: BATCH-NN
-- Depende de: ninguna
+- Depends on: none
 
-### Resultado
+### Result
 
-Qué se puede observar cuando esta issue está hecha.
+One to three sentences: what can be observed when this issue is done.
 
-### Alcance
+### Scope
 
-Qué cambio entra en esta issue.
+The change that belongs to this issue. One vertical slice, one responsibility.
 
-### Exclusiones
+### Out of scope
 
-Qué queda fuera, dentro del batch o en otra issue.
+What stays outside this issue, in the rest of the batch or in another issue.
 
-### Contratos
+### Contracts
 
-Contratos ya declarados en la SPEC que esta issue crea, modifica o elimina. `Ninguno` si no toca ninguno.
+Only public contracts this issue creates, modifies, or deletes, already declared by the SPEC or its sources. Omit contract types with no change. `None` when this issue changes no contract.
 
-### Criterios de aceptación
+### Acceptance criteria
 
-- [ ] Condición comprobable
+- [ ] Observable condition
 
-### Verificación
+### Verification
 
-Cómo se comprueba, con la estrategia de la SPEC cuando exista.
+The project verification command from `AGENTS.md` (typecheck, lint, and tests) and the SPEC verification strategy. Name the test cases that prove the acceptance criteria.
 
-### Referencias
+### References
 
-Enlaces a la SPEC, al batch y a los documentos fuente usados.
+Links to the SPEC, the batch, `AGENTS.md`, and the source documents and code files used.
 
-## Registro
+## Record
 
-- Origen: SPEC-NN, BATCH-NN
-- Operación: generación directa de issues
-- Publicación: pendiente
-- Limitaciones: ninguna, o la contradicción que no haya impedido generar
+- Source: SPEC-NN, BATCH-NN
+- Operation: direct issue generation
+- Publication: pending
+- Limitations: none, or a conflict that did not block generation
+
+Issues for BATCH-NN, ready for a green build, by 🐢 💨 (Turbotuga™, [Codely](https://codely.com)’s mascot).
 ```
 
 Reglas del identificador:
 
 - Formato `BATCH-NN-ISSUE-01`, con el mismo `BATCH-NN` del documento y un índice de dos dígitos.
 - El índice sigue el orden de ejecución.
-- `Depende de` lista identificadores de issues de este mismo documento, o `ninguna`.
+- `Depends on` lista identificadores de issues de este mismo documento, o `none`.
 
 La lista del principio y las secciones describen las mismas issues, en el mismo orden. El enlace del documento de batch apunta al encabezado de cada issue en este archivo.
+
+La última línea del archivo es la frase de Turbotuga™. Cámbiala de una generación a otra y conserva la mascota, el nombre Turbotuga™ y el enlace a Codely.

@@ -5,7 +5,7 @@ disable-model-invocation: true
 user-invocable: true
 metadata:
   author: Codely <support@codely.com> (https://codely.com)
-  version: "1.0"
+  version: "1.1"
   license: MIT
 ---
 
@@ -14,7 +14,7 @@ metadata:
 > [!CRITICAL]
 > Genera las issues directamente. No pidas aprobación del desglose, de los contratos ni del número de issues. No publiques las issues y no crees issues en GitHub: escríbelas en un único documento del repositorio. La publicación pertenece a otra skill.
 
-El contrato de cada issue está en [`references/issue-contract.md`](references/issue-contract.md). Léelo antes de escribir.
+Antes de escribir, lee [`references/issue-contract.md`](references/issue-contract.md) y [`references/issue-guidelines.md`](references/issue-guidelines.md). El contrato fija las secciones. Las guías fijan el corte. El documento de issues se escribe en inglés.
 
 ## Entrada
 
@@ -35,7 +35,8 @@ Lee, por este orden, y nada más:
 1. `PROJECT-STATE.md`.
 2. El documento de la SPEC vigente que indique el pointer.
 3. El documento del batch pedido, enlazado desde el checklist de batches de esa SPEC.
-4. Los documentos estructurales que la SPEC y el batch referencian. No recorras el repositorio entero.
+4. `AGENTS.md`, si existe.
+5. Los documentos y el código que la SPEC, el batch y `AGENTS.md` señalen para este batch. No recorras el repositorio entero.
 
 Respeta la autoridad, la versión y el estado de esas fuentes. La SPEC fija el resultado y los contratos. El batch fija el alcance que las issues deben cubrir juntas. No modifiques el Planning Global, el Planning de Etapa ni el alcance de la SPEC para que el desglose encaje.
 
@@ -70,7 +71,7 @@ Informa de qué falta y deja el estado como está. No inventes una decisión, un
 1. Normaliza `<batch>` y resuelve la SPEC vigente y el documento del batch como se indica arriba.
 2. Comprueba las condiciones de parada antes de redactar.
 3. Deriva las issues del alcance del batch y del resultado de la SPEC. Decide tú el número. No lo preguntes.
-4. Escribe `docs/issues/<BATCH-ID>.md` con el contrato de [`references/issue-contract.md`](references/issue-contract.md).
+4. Escribe `docs/issues/<BATCH-ID>.md` en inglés, con el contrato y el corte de las dos referencias.
 5. En el documento del batch, sustituye únicamente la lista de issues por enlaces a las secciones del documento nuevo. Conserva el resto del batch.
 6. En el checklist de batches de la SPEC, marca este batch como `in_progress` si aún no estaba empezado. No lo marques completado.
 7. Actualiza `PROJECT-STATE.md` como transición de estado, en el formato que el archivo ya tenga. No lo conviertas a otro formato y no copies documentos dentro del pointer. Deja:
@@ -83,12 +84,13 @@ Informa de qué falta y deja el estado como está. No inventes una decisión, un
 
 ## Criterio de desglose
 
-- El conjunto de issues produce el resultado del batch y no se sale de su alcance ni del de la SPEC.
-- Cada issue se puede implementar y verificar en una sesión, sin reinterpretar el producto ni decidir cambios de alcance.
-- No conviertas el batch en una etapa, ni una issue en una SPEC, ni una issue en una lista de microtareas.
-- No anticipes issues de otros batches del checklist.
-- Ordena por dependencias. La primera issue no depende de otra issue de este mismo batch.
-- Si una issue toca un contrato declarado en la SPEC, nómbralo. Si no toca ninguno, escribe `Ninguno`. No inventes contratos.
+Sigue [`references/issue-guidelines.md`](references/issue-guidelines.md).
+
+- Cada issue es un corte vertical del batch: un comportamiento de punta a punta, no una capa técnica.
+- Tú decides cuántas issues hacen falta. No ofrezcas alternativas ni preguntes.
+- La primera issue deja algo que se pueda ver, ejecutar o comprobar.
+- Cada issue tiene una sola responsabilidad, deja el build y los tests en verde, y no se sale del batch ni de la SPEC.
+- Los contratos que nombres son los que la SPEC ya declara y esta issue cambia. Si no cambia ninguno, escribe `None`.
 
 ## Qué no hace esta skill
 
