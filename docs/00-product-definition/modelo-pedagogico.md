@@ -4,12 +4,12 @@
 |---|---|
 | **Proyecto** | Camino de Conciencia |
 | **Identificador** | DOC-02 |
-| **Versión** | 0.1 |
+| **Versión** | 0.7 |
 | **Estado** | Borrador — propuesta de consultoría |
 | **Tipo** | Documento funcional / pedagógico / editorial |
 | **Dependencias** | DOC-01 — Documento fundacional del producto |
 | **Ámbito** | Modelo común a los siete programas |
-| **Última actualización** | 2026-12-10 |
+| **Última actualización** | 2026-12-11 |
 
 ---
 
@@ -45,6 +45,11 @@ Son elementos expresamente presentes en la documentación o en los contenidos en
 - Se utilizan afirmaciones YO SOY.
 - Los contenidos incluyen ejercicios y preguntas de reflexión.
 - Los textos deben poder prepararse para una futura grabación de audio o utilización mediante voz sintética.
+- En las indicaciones de programación de las lecciones se repite que la aplicación debe mostrar únicamente el contenido de la modalidad elegida y conservar esa elección durante todo el programa, salvo cambio voluntario del usuario.
+- Se solicita incorporar controles para reproducir, pausar y reanudar los audios de meditación.
+- Se solicita guardar las respuestas del diario de conciencia y permitir consultarlas posteriormente.
+- Se solicita permitir marcar el reto diario y el día como completados, conservando el progreso.
+- Se indica mantener la plantilla, el diseño y las funcionalidades generales entre días, actualizando el contenido de cada lección sin alterar por ello el funcionamiento general.
 
 ### 2.2. Propuestas de consultoría
 
@@ -79,6 +84,21 @@ Se propone esta evolución:
 4. **Integrar:** realizar una investigación personal más extensa y trasladar lo aprendido a la experiencia cotidiana.
 
 Esta progresión es una propuesta de consultoría basada en la diferencia de profundidad que ya muestran los contenidos entregados.
+
+
+#### Distinción respecto a las etapas de cada programa
+
+La progresión anterior describe la profundidad pedagógica de una modalidad o experiencia de aprendizaje; no debe confundirse con las **etapas internas del recorrido de 21 días**.
+
+En los contenidos de Muladhara recibidos se utilizan expresamente estas denominaciones de etapa:
+
+1. **Etapa 1 — Reconocer.** Está identificada expresamente en los días 3, 4, 5, 6 y 7. El Día 2 utiliza la denominación «Reconocimiento» y se presenta dentro del mismo tramo inicial; el día 7 se presenta expresamente como cierre de esta etapa.
+2. **Etapa 2 — Comprender y transformar.** Está identificada en los días 8, 9 y 11–14.
+3. **Etapa 3 — Integrar.** Está identificada en los días 15–21.
+
+Esta distribución es la que aparece en los materiales disponibles; no permite todavía reconstruir el mapa completo de los 21 días. Los días 20 y 21 identifican expresamente la Etapa 3 — Integrar. El día 1 tampoco incorpora una etiqueta de etapa en el DOC-03 disponible. Los contenidos completos de los días 2 y 3 ya se han recibido e incorporado en DOC-03. El Día 2 utiliza la etiqueta «Reconocimiento», cuya normalización con «Reconocer» queda como cuestión editorial menor.
+
+Por tanto, no se debe inferir ni imponer una etapa a los días que carecen de identificación expresa.
 
 ### 3.2. Experiencia antes que acumulación de información
 
@@ -356,14 +376,16 @@ Cada lección debe poder adaptar su estructura a la naturaleza del tema.
 
 Las duraciones orientativas identificadas en el material entregado son:
 
-| Modalidad | Duración orientativa |
+| Modalidad | Duración orientativa observada en los contenidos recibidos |
 |---|---:|
 | Principiante | 5 minutos |
 | Media | 10 minutos |
 | Avanzada | 20 minutos |
-| Experta | Variable; puede incluir trabajo durante el día |
+| Experta | 25–30 minutos, además del trabajo personal que pueda extenderse durante el día |
 
-Estas duraciones no deben convertirse en una restricción artificial.
+En los días 4, 5, 7, 9 y 11–19 se repite este patrón de duración. En los contenidos recibidos, Principiante no incorpora meditación formal; Media suele incluir 2 minutos de meditación; Avanzada, 5 minutos; y Experta, 15 minutos. Existen variaciones puntuales en otros materiales: el Día 1 contempla 15–20 minutos de meditación experta y el resumen disponible del Día 10 recoge 15–20 minutos. Los tiempos deben conservarse según la lección concreta, no uniformarse de manera automática.
+
+Estas duraciones son referencias procedentes de los contenidos recibidos; no deben convertirse en una restricción artificial para lecciones futuras ni extrapolarse sin validación a los siete programas.
 
 Una lección debe durar lo que necesite para desarrollar correctamente sus actividades.
 
@@ -704,7 +726,7 @@ Antes de considerar terminada una lección, se propone comprobar los siguientes 
 
 ## 16. Ejemplos de aplicación del modelo
 
-Los dos contenidos de Muladhara recibidos hasta ahora permiten observar cómo se aplica el modelo.
+Los contenidos recibidos de Muladhara permiten observar cómo se aplica el modelo y comprobar que la estructura debe admitir temas, fuentes y prácticas diferentes. No constituyen todavía la programación completa del programa.
 
 ### 16.1. Muladhara — Día 1
 
@@ -726,28 +748,149 @@ Este contenido constituye un ejemplo claro de progresión entre modalidades.
 
 **Título:** Liberarse del pasado: dejar de vivir condicionados.
 
-El contenido trabaja la memoria, el condicionamiento y la libertad interior.
+El contenido aborda la memoria, los condicionamientos y la libertad interior. La primera enseñanza presenta la investigación de Jiddu Krishnamurti sobre la influencia del pensamiento y la memoria en la percepción; la segunda recoge la autosuperación y el *amor fati* en Friedrich Nietzsche.
 
-Incluye referencias a Jiddu Krishnamurti y Friedrich Nietzsche, y propone una progresión desde la comprensión inicial hasta la investigación personal.
+La progresión de las modalidades se concreta así:
 
-Las modalidades avanzadas incorporan actividades de introspección y meditación de mayor duración.
+- **Principiante:** reconocer si una situación actual de inseguridad recuerda a una experiencia anterior y observar si ambas son realmente iguales.
+- **Medio:** identificar experiencias pasadas que siguen influyendo y practicar la distinción entre el recuerdo y el acontecimiento presente.
+- **Avanzado:** investigar creencias y emociones asociadas a una experiencia, diferenciando lo sucedido entonces de lo que ocurre ahora.
+- **Experto:** indagar en la relación entre memoria, identidad y libertad, sin intentar borrar los recuerdos ni luchar contra ellos.
 
-El contenido incluye además criterios técnicos expresados por el cliente:
+El día conserva los tiempos de 5, 10, 20 y 25–30 minutos. Las meditaciones son de 2, 5 y 15–20 minutos para los niveles Medio, Avanzado y Experto; Principiante no incorpora meditación formal.
 
-- Mantener la estructura de cuatro modalidades.
-- Respetar las duraciones indicadas.
-- Conservar la modalidad elegida durante todo el programa, salvo que el usuario decida cambiarla.
-- Permitir guardar las respuestas de reflexión.
-- Permitir pausar y reanudar las meditaciones.
-- Preparar los textos para futura grabación o voz sintética.
+El reto invita a reconocer una reacción habitual posiblemente condicionada por el pasado y elegir una respuesta adecuada a la situación presente. El material también explicita que no se debe forzar al usuario a olvidar ni a enfrentarse a recuerdos dolorosos.
 
-Estos requisitos deberán trasladarse también a los documentos funcionales y técnicos correspondientes.
+### 16.3. Otros contenidos recibidos de Muladhara
 
-### 16.3. Observación
+La recepción de nuevos días amplía la muestra utilizada para revisar el modelo. La tabla resume únicamente la identificación y la etapa expresamente indicadas en los materiales; no sustituye las lecciones completas recogidas en DOC-03.
 
-Los dos ejemplos muestran que el modelo debe ser suficientemente flexible para admitir diferentes temas y tipos de práctica.
+| Día | Título | Etapa indicada | Eje temático principal |
+|---:|---|---|---|
+| 2 | Escuchar el cuerpo: volver a nuestras raíces | Etapa inicial — «Reconocimiento» (literal del contenido) | Conciencia corporal y escucha de las sensaciones |
+| 3 | Reconocer nuestras necesidades: aprender a cuidarnos | Etapa 1 — Reconocer | Necesidades físicas, emocionales y personales; autocuidado y límites |
+| 4 | Comprender el miedo: de la inseguridad a la confianza | Etapa 1 — Reconocer | Miedo, protección y diferencia entre peligro real y temor anticipado |
+| 5 | Aprender a confiar en uno mismo: reconocer nuestra fuerza interior | Etapa 1 — Reconocer | Autoconocimiento y confianza personal |
+| 6 | Encontrar nuestro centro: mantener la estabilidad ante las dificultades | Etapa 1 — Reconocer | Estabilidad emocional y equilibrio interior |
+| 7 | Echar raíces en el presente: aprender a habitar el aquí y ahora | Etapa 1 — Reconocer; cierre de etapa | Presencia, conexión con la vida y arraigo |
+| 9 | Soltar el control: aprender a actuar sin apego | Etapa 2 — Comprender y transformar | Apego, necesidad de control y aceptación de los resultados |
+| 11 | Confiar en la vida: aprender a caminar sin tener todas las respuestas | Etapa 2 — Comprender y transformar | Incertidumbre, confianza y apertura ante lo desconocido |
+| 12 | Construir estabilidad: el poder de los pequeños hábitos | Etapa 2 — Comprender y transformar | Constancia, hábitos conscientes y estabilidad interior |
+| 13 | Responsabilidad y autonomía | Etapa 2 — Comprender y transformar | Responsabilidad personal, autonomía y decisiones conscientes |
+| 14 | La estabilidad ante los cambios | Etapa 2 — Comprender y transformar | Adaptabilidad, aceptación del cambio y estabilidad interior |
+| 15 | Vivir en coherencia: alinear nuestros pensamientos, valores y acciones | Etapa 3 — Integrar | Coherencia personal y autenticidad |
+| 16 | Sentir que pertenecemos: construir raíces sin perder nuestra individualidad | Etapa 3 — Integrar | Pertenencia, vínculos e identidad individual |
+| 17 | El cuidado mutuo: aprender a dar y recibir | Etapa 3 — Integrar | Cuidado, solidaridad, servicio y reciprocidad |
+| 18 | Reconectar con la tierra: reconocer nuestro vínculo con la naturaleza | Etapa 3 — Integrar | Naturaleza, interdependencia y responsabilidad ambiental |
+| 19 | Vivir con sencillez: distinguir lo que necesitamos de lo que deseamos | Etapa 3 — Integrar | Necesidades, deseo, no acumulación y consumo consciente |
+| 20 | Mantener nuestro camino: cultivar la perseverancia y el compromiso interior | Etapa 3 — Integrar | Perseverancia, compromiso personal y motivación autónoma |
+| 21 | Habitar nuestras raíces: integrar la estabilidad y la confianza interior | Etapa 3 — Integrar | Integración del programa, arraigo, seguridad y confianza interior |
+
+Los materiales del Día 9 indican que esta versión sustituye una versión anterior. Para su producción debe utilizarse el contenido actualizado recibido, sin recuperar referencias o enfoques de la versión reemplazada.
+
+Los contenidos de los días 2, 3, 20 y 21 se han recibido y están incorporados en DOC-03. El Día 2 denomina su etapa «Reconocimiento», mientras que el Día 3 utiliza «Reconocer»; se conserva esta diferencia de origen a la espera de normalización editorial. El Día 10 se ha incorporado íntegramente en DOC-03. Los días 20 y 21 completan la recepción de los contenidos de Muladhara. No se deben completar sus huecos por inferencia.
+
+### 16.4. Muladhara — Día 2
+
+**Título:** Escuchar el cuerpo: volver a nuestras raíces.
+
+El contenido utiliza la denominación «Reconocimiento» para la etapa. Su eje es la conciencia corporal y la escucha de las señales del cuerpo.
+
+Las dos perspectivas son la tradición del yoga, que presenta el cuerpo como vía para desarrollar conciencia, y el budismo, mediante Kāyānupassanā o contemplación del cuerpo, asociada en el contenido al Satipatthana Sutta.
+
+La práctica progresa desde reconocer sensaciones corporales y el contacto con el suelo hasta una contemplación corporal extensa. El nivel Experto contempla 15–20 minutos de meditación dentro de una duración total de 25–30 minutos. La afirmación es «YO SOY PRESENCIA EN MI CUERPO» y el reto propone tres pausas de conciencia corporal a lo largo del día.
+
+Este ejemplo muestra una lección centrada en la percepción directa y la observación corporal. La diferencia terminológica entre «Reconocimiento» y «Reconocer» se mantiene visible como cuestión editorial, no se resuelve silenciosamente.
+
+### 16.5. Muladhara — Día 3
+
+**Título:** Reconocer nuestras necesidades: aprender a cuidarnos.
+
+El contenido pertenece a la Etapa 1 — Reconocer y aborda las necesidades básicas, el autocuidado consciente y el respeto de los propios límites.
+
+Utiliza dos perspectivas diferenciadas:
+
+- Tradición del yoga: Ahimsa, no violencia, aplicada también al trato hacia uno mismo.
+- Aristóteles: virtud y equilibrio, mediante la idea del término medio y la prudencia para reconocer y atender las necesidades.
+
+Las prácticas avanzan desde identificar necesidades básicas del momento hasta investigar la relación entre necesidades, deseos, apego y libertad interior. El nivel Experto contempla una meditación de 15–20 minutos dentro de una dedicación total de 25–30 minutos.
+
+La afirmación es «YO SOY MERECEDOR DE CUIDADO Y RESPETO». El diario pregunta qué necesidades se están descuidando y qué pequeño cambio podría atenderlas. El reto propone elegir una necesidad habitualmente desatendida y responder a ella de forma consciente.
+
+Este ejemplo incorpora al modelo una lección cuyo eje es el autocuidado, diferenciando necesidades físicas, emocionales y personales.
+
+### 16.6. Muladhara — Día 6
+
+**Título:** Encontrar nuestro centro: mantener la estabilidad ante las dificultades.
+
+El contenido pertenece a la Etapa 1 — Reconocer y aborda la estabilidad emocional y el equilibrio interior.
+
+Utiliza dos perspectivas diferenciadas:
+
+- Budismo: Upekkhā o ecuanimidad, entendida en el contenido como una forma de observar experiencias agradables y desagradables sin quedar atrapado por el apego o el rechazo.
+- Aristóteles: virtud como disposición equilibrada, explicada a partir de la *Ética a Nicómaco* y de la idea de evitar tanto el exceso como el defecto.
+
+Las prácticas avanzan desde reconocer el estado emocional hasta investigar la relación personal con las emociones y la estabilidad. El nivel Experto contempla autoindagación y una meditación de 15–20 minutos dentro de una dedicación total indicada de 25–30 minutos.
+
+La afirmación del día es «YO SOY ESTABILIDAD Y EQUILIBRIO INTERIOR». La reflexión se centra en las situaciones que alteran el equilibrio emocional y el reto propone hacer una pausa consciente antes de reaccionar.
+
+Este ejemplo muestra una aplicación del modelo centrada en la observación emocional y la elección de respuestas, sin presentar la estabilidad como ausencia de emociones.
+
+### 16.7. Muladhara — Día 8
+
+**Título:** Cuestionar nuestras creencias: descubrir qué nos limita.
+
+El contenido pertenece a la Etapa 2 — Comprender y transformar y aborda las creencias, los condicionamientos y la seguridad interior.
+
+Utiliza dos perspectivas diferenciadas:
+
+- Advaita Vedanta: autoindagación y observación de la identificación con los pensamientos.
+- David Hume: hábito, asociaciones y formación de expectativas y creencias.
+
+Las prácticas progresan desde la identificación de una creencia y la distinción entre hecho e interpretación, hasta la investigación de la relación entre creencias e identidad. El nivel Experto incluye autoindagación y una meditación de 15–20 minutos dentro de una dedicación total indicada de 25–30 minutos.
+
+El día incorpora una afirmación («YO SOY LIBERTAD Y CONCIENCIA»), reflexión personal y un reto que propone contrastar una creencia limitante con hechos que la respalden o contradigan y realizar una pequeña acción coherente con una perspectiva alternativa realista.
+
+Este ejemplo amplía la muestra de aplicación del modelo a una lección centrada en el examen crítico de creencias. La exposición de las tradiciones y autores debe mantener la distinción entre sus ideas de origen y la adaptación pedagógica propuesta para el autoconocimiento.
+
+### 16.8. Observación
+
+La muestra ampliada confirma que el modelo debe ser suficientemente flexible para admitir distintos temas, tradiciones, fuentes y tipos de práctica. Las lecciones recibidas comparten algunos elementos —objetivo, enseñanza, prácticas por modalidad, afirmación, diario, reto, integración y referencias—, pero el desarrollo y la distribución de esos elementos varían según el tema y el nivel.
 
 No debe convertirse en una plantilla rígida que obligue a todas las lecciones a tener idéntica composición.
+
+
+### 16.9. Muladhara — Día 20
+
+**Título:** Mantener nuestro camino: cultivar la perseverancia y el compromiso interior.
+
+El contenido pertenece a la Etapa 3 — Integrar. Trabaja la perseverancia, el compromiso personal y la continuidad de una dirección consciente ante las dificultades.
+
+Presenta dos perspectivas:
+
+- Budismo: *sammā vāyāma* o esfuerzo correcto, dentro del Noble Óctuple Sendero, junto con la referencia al camino medio.
+- Psicología y autoconocimiento: teoría de la autodeterminación de Edward L. Deci y Richard M. Ryan, con atención a la motivación autónoma y a las acciones conectadas con valores propios.
+
+La lección distingue perseverancia de rigidez y compromiso de autoexigencia excesiva. Los niveles avanzados incorporan autoindagación y definición de acciones realistas; el nivel Experto contempla 15 minutos de meditación dentro de una duración total de 25–30 minutos.
+
+La afirmación es «YO SOY CONSTANCIA Y COMPROMISO CONSCIENTE». El reto propone elegir un compromiso significativo y realizar una acción concreta durante las próximas 24 horas.
+
+### 16.10. Muladhara — Día 21
+
+**Título:** Habitar nuestras raíces: integrar la estabilidad y la confianza interior.
+
+El contenido pertenece a la Etapa 3 — Integrar y constituye el cierre del Programa 1. Su objetivo es integrar los aprendizajes de los 21 días y trasladarlos a la vida cotidiana.
+
+Utiliza dos perspectivas:
+
+- Yoga: Patañjali, *Yoga Sutras* II.46 (*sthira sukham āsanam*), presentado en su contexto como cualidad de la postura y utilizado después como inspiración contemplativa.
+- Cristianismo contemplativo: Evangelio según Mateo 7:24–27, parábola de las dos casas.
+
+La práctica propone revisar el recorrido, identificar aprendizajes, establecer compromisos y contemplar la estabilidad sin confundirla con rigidez. El nivel Experto incluye un reto final adicional —plantar un árbol— exclusivo de esa modalidad, diferenciado del reto de integración común.
+
+La afirmación es «YO SOY RAÍZ, ESTABILIDAD Y CONFIANZA EN LA VIDA». El cierre anuncia la continuidad del camino con el siguiente programa, Svadhisthana.
+
+**Implicación editorial y funcional:** la finalización del Día 21 debe poder registrarse como finalización del Programa 1. El reto final extra del nivel Experto es independiente del reto de integración diario y debe mostrarse únicamente a quienes hayan seleccionado ese nivel.
 
 ---
 
@@ -780,7 +923,7 @@ Se identifican los siguientes puntos para futuras conversaciones y validaciones.
 | PEND-001 | ¿Las cuatro modalidades tendrán siempre el mismo nombre en los siete programas? | Confirmar nomenclatura definitiva. |
 | PEND-002 | ¿La afirmación YO SOY será idéntica en las cuatro modalidades de cada día? | Los ejemplos muestran variaciones. |
 | PEND-003 | ¿Todos los días tendrán una actividad de integración cotidiana? | Definir si será obligatoria o contextual. |
-| PEND-004 | ¿Cómo se organizarán las etapas dentro de cada programa? | Los contenidos recibidos utilizan referencias a etapas. |
+| PEND-004 | ¿Cómo se organizarán las etapas dentro de cada programa? | Parcialmente documentado en Muladhara: etapas 1–3 identificadas en varios días, pero falta confirmar el mapa completo de 21 días y la distribución de otros programas. |
 | PEND-005 | ¿Qué extensión máxima se desea para las enseñanzas? | Importante para la experiencia de lectura y audio. |
 | PEND-006 | ¿Qué sistema de referencias y bibliografía se utilizará? | Definir formato editorial. |
 | PEND-007 | ¿Se desea un cierre común al final de cada día? | Propuesta incluida en este documento. |
@@ -828,7 +971,7 @@ Este documento no define todavía la arquitectura técnica ni el diseño de inte
 
 ## 20. Evolución del documento
 
-Este documento constituye una primera versión del modelo pedagógico y editorial.
+Este documento constituye la versión 0.4 del modelo pedagógico y editorial. La estructura general de consultoría se conserva; se amplía con requisitos funcionales repetidos por el cliente, la distinción entre progresión de modalidades y etapas del programa, y la revisión basada en nuevos contenidos de Muladhara.
 
 Su evolución deberá realizarse a partir de:
 
@@ -839,6 +982,20 @@ Su evolución deberá realizarse a partir de:
 5. La revisión de los criterios editoriales a medida que se desarrollen los siete programas.
 
 Los cambios que afecten a los criterios comunes deberán reflejarse aquí, en lugar de resolverse de forma diferente y aislada en cada programa.
+
+---
+
+## 21. Historial de versiones
+
+| Versión | Fecha | Descripción |
+|---|---|---|
+| 0.1 | 2026-12-10 | Creación del modelo pedagógico y editorial como propuesta inicial de consultoría. |
+| 0.2 | 2026-12-11 | Incorporación de requisitos funcionales repetidos en los contenidos del cliente; distinción entre progresión pedagógica y etapas de programa; actualización de duraciones observadas y ampliación de ejemplos con los días 4, 5, 7 y 9–19 de Muladhara. Se mantienen pendientes las cuestiones que no pueden resolverse con los materiales disponibles. |
+| 0.3 | 2026-12-11 | Incorporación del Día 8 como ejemplo de aplicación del modelo: cuestionamiento de creencias, autoindagación y hábito, con referencias a Advaita Vedanta y David Hume. |
+| 0.4 | 2026-12-11 | Incorporación del Día 6 como ejemplo de la Etapa 1, con estabilidad emocional, Upekkhā y Aristóteles; actualización de la distribución conocida de etapas y del inventario de contenidos. |
+| 0.5 | 2026-12-11 | Incorporación de los días 2 y 3 como ejemplos del modelo; actualización de la distribución conocida de la etapa inicial y del estado de los contenidos recibidos. |
+| 0.6 | 2026-12-11 | Incorporación de los días 20 y 21 como ejemplos de la Etapa 3; registro del cierre del Programa 1, la transición a Svadhisthana y el reto final extra exclusivo del nivel Experto. |
+| 0.7 | 2026-12-11 | Actualización del ejemplo pedagógico del Día 10 tras recibir su transcripción íntegra; se documenta la progresión de los cuatro niveles y el cuidado de no forzar el olvido ni la exposición a recuerdos dolorosos. DOC-03 ya contiene material de los 21 días, pendiente de validación editorial global. |
 
 ---
 
