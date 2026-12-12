@@ -4,20 +4,22 @@
 project: Camino de Conciencia
 global_planning: docs/planning/GLOBAL-PLAN.md
 current:
-  stage_id: STAGE-01
+  stage_id: STAGE-02
   stage_document: docs/planning/GLOBAL-PLAN.md
-  spec_id: SPEC-01
-  spec_document: docs/specs/SPEC-01-monorepo-foundation.md
-  batch_id: null
-  batch_document: null
-  issue_id: null
-  issue_document: null
-  next_action: plan_stage_02
+  spec_id: SPEC-02
+  spec_document: docs/specs/SPEC-02-stack-validation-spike.md
+  batch_id: BATCH-05
+  batch_document: docs/batches/BATCH-05.md
+  issue_id: BATCH-05-ISSUE-01
+  issue_document: docs/issues/BATCH-05.md
+  next_action: execute_issue
 status:
-  stage: completed
-  spec: completed
-  batch: null
-  issue: null
+  stage: in_progress
+  spec: approved
+  batch: in_progress
+  issue: pending
 ```
 
-SPEC-01 (cimentación del monorepo) completada. GLOBAL-PLAN v0.2 define entregable y STAGE-01…08. Siguiente: planning/SPEC **STAGE-02** (spike). Ver [GLOBAL-PLAN](../../planning/GLOBAL-PLAN.md) §5.
+**STAGE-02** — SPEC-02 spike. **BATCH-05** (API + móvil) en curso.
+
+**Siguiente paso:** `/next-issue` para implementar **BATCH-05-ISSUE-01** (OpenAPI + endpoints spike). Issues: [`docs/issues/BATCH-05.md`](../../issues/BATCH-05.md).

@@ -1,20 +1,20 @@
 ---
 name: create-batch-issues
-description: Break one existing batch of the current SPEC into its issue list and write that list to a single repository document, without asking for approval or publishing it. Use when invoking /create-batch-issues with a batch number, or when a pointer command passes the active batch number.
+description: Break one existing batch of the current SPEC into its issue list, write docs/issues/BATCH-NN.md, and publish each issue to GitHub via publish-github-issues. Use when invoking /create-batch-issues with a batch number, or when next-batch passes the active batch number.
 disable-model-invocation: true
 user-invocable: true
 metadata:
   author: Codely <support@codely.com> (https://codely.com)
-  version: "1.1"
+  version: "1.3"
   license: MIT
 ---
 
 # Crear las issues de un batch
 
 > [!CRITICAL]
-> Genera las issues directamente. No pidas aprobación del desglose, de los contratos ni del número de issues. No publiques las issues y no crees issues en GitHub: escríbelas en un único documento del repositorio. La publicación pertenece a otra skill.
+> Genera las issues directamente. No pidas aprobación del desglose, de los contratos ni del número de issues. Escríbelas en `docs/issues/BATCH-NN.md` y **publica en GitHub** en la misma sesión siguiendo [publish-github-issues](../publish-github-issues/SKILL.md) (script `scripts/publish-github-issues.ps1`).
 
-Antes de escribir, lee [`references/issue-contract.md`](references/issue-contract.md) y [`references/issue-guidelines.md`](references/issue-guidelines.md). El contrato fija las secciones. Las guías fijan el corte. El documento de issues se escribe en inglés.
+Antes de escribir, lee [`references/issue-contract.md`](references/issue-contract.md) y [`references/issue-guidelines.md`](references/issue-guidelines.md). El contrato fija las secciones. Las guías fijan el corte. El documento de issues se escribe en inglés. Guía operativa para personas y agentes: [`docs/issues/how-to-build-each-issue.md`](../../../docs/issues/how-to-build-each-issue.md).
 
 ## Entrada
 
@@ -24,7 +24,7 @@ Se invoca como `/create-batch-issues <batch>`.
 - Si no hay número, pídelo y detente. No leas el pointer para elegir el batch.
 - El batch tiene que existir ya y pertenecer a la SPEC actual. Esta skill no crea la SPEC ni el batch.
 
-Un comando posterior del pointer invocará esta misma skill pasándole `current.batch_id` de `PROJECT-STATE.md`. Ese comando no añade una confirmación. Esta skill no es ese comando: el número llega siempre como argumento.
+La skill [`next-batch`](../next-batch/SKILL.md) (`/next-batch`) crea el archivo de batch y luego ejecuta este flujo con el mismo número. Este comando manual no añade confirmación: el número llega siempre como argumento.
 
 ## De dónde sale el contexto
 
@@ -78,9 +78,15 @@ Informa de qué falta y deja el estado como está. No inventes una decisión, un
    - el batch generado como batch actual, con su ruta real;
    - la primera issue como issue actual;
    - `issue_document` apuntando a `docs/issues/<BATCH-ID>.md`;
-   - `next_action` en `publish_issues`;
    - `status.batch` en `in_progress` y `status.issue` en `pending`.
-8. No hagas commit. No publiques. Informa de la ruta del documento y de que la publicación corresponde a otra skill.
+8. **Publicar en GitHub (obligatorio):** sigue el flujo completo de [publish-github-issues](../publish-github-issues/SKILL.md) para el mismo `<BATCH-ID>`:
+   - `gh auth status` (intentar login/token antes de escalar al usuario).
+   - `powershell -NoProfile -File scripts/publish-github-issues.ps1 -IssueDocument docs/issues/<BATCH-ID>.md` (o `-Manifest docs/issues/manifest.<BATCH-ID>.json` si existe).
+   - Verificar con `gh issue list`; deduplicar/cerrar issues obsoletas si el mismo alcance ya estaba en otro número.
+   - Actualizar `docs/batches/<BATCH-ID>.md` con enlaces a GitHub en la lista de issues.
+   - Si publicación **OK** → `PROJECT-STATE` `next_action: execute_issue`. Si **falla** → `publish_issues` y reporta error (el markdown en repo queda para reintento).
+9. Opcional: escribir `docs/issues/manifest.<BATCH-ID>.json` con `repo`, `specDocument`, `batchDocument`, `issueDocument` (ver ejemplo `manifest.BATCH-05.json`).
+10. No hagas commit. Informa: ruta del documento, URLs en orden del **List**, y si toca `/next-issue` o `/publish-github-issues`.
 
 ## Criterio de desglose
 
@@ -95,7 +101,13 @@ Sigue [`references/issue-guidelines.md`](references/issue-guidelines.md).
 ## Qué no hace esta skill
 
 - No pide confirmación antes de escribir el documento.
-- No crea ni edita issues de GitHub, ni llama a `gh`.
-- No ejecuta las issues.
+- No ejecuta el código de las issues (eso es `next-issue`).
 - No marca el batch, la SPEC ni la etapa como completados.
-- No publica. Cuando las issues ya están en el documento, la skill de publicación es quien las publica.
+- No cierra issues en GitHub.
+
+## Relacionado
+
+- [`docs/issues/README.md`](../../../docs/issues/README.md) — flujo repo ↔ GitHub
+- [`docs/issues/how-to-build-each-issue.md`](../../../docs/issues/how-to-build-each-issue.md) — construir cada issue (paso 1)
+- [`publish-github-issues`](../publish-github-issues/SKILL.md) — paso 2 (encadenado)
+- [`next-issue`](../next-issue/SKILL.md) — implementar issue activa (paso 3)

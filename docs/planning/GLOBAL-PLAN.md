@@ -116,8 +116,11 @@ STAGE-01 ──► STAGE-02 ──► STAGE-03 ──► STAGE-04 ──► STAG
 
 ## 5. Próximo paso de planificación
 
-1. Redactar **Planning de etapa STAGE-02** y **SPEC-02** (spike).
-2. Actualizar [`PROJECT-STATE.md`](../governance/continuity/PROJECT-STATE.md) al activar STAGE-02.
+**Operativo (STAGE-02):** SPEC-02 aprobada — ejecutar spikes vía `/next-batch` y `/next-issue` (ver [`AGENTS.md`](../../AGENTS.md) § Comandos Eurega).
+
+**Documentación de etapa:** si falta `docs/planning/stages/STAGE-02.md`, generar con `/next-etapa` (retrofill alineado a esta tabla §3).
+
+Skills: `.agents/skills/next-*` y fuentes [eurega-workflow](../../.agents/skills/eurega-workflow/README.md).
 
 ---
 

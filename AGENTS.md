@@ -83,7 +83,7 @@ Archivo: [`docs/governance/continuity/WORKING-CONTEXT.md`](docs/governance/conti
 | **Monorepo ya creado** (qué hay) | `INFORME-INICIALIZACION-MONOREPO.md` | Apps, versiones, comandos, decisiones, §6 pendiente |
 | **Ingeniería** (índice) | `03-engineering/README.md` | Enlace SPEC-01, stack, nota `requisitos-cliente` |
 | **Efectos visuales / Skia** | Repo hermano `../visual-lab/` | `visual-lab/docs/PORTABILITY-POLICY.md`, `INTEGRATING-INTO-CAMINO.md` |
-| **Crear issues de un batch** | `.agents/skills/create-batch-issues/` | Skill + `references/issue-contract.md` |
+| **Crear issues de un batch** | `docs/issues/how-to-build-each-issue.md` + `.agents/skills/create-batch-issues/` | Guía paso 1; skill + `issue-contract.md` |
 | **Convención skills** | `docs/skills/skills-frontmatter.md` | Frontmatter YAML obligatorio |
 
 **Jerarquía de autoridad en conflicto:** `PROJECT-STATE` → SPEC/BATCH activos → Framework Eurega → stack → producto (DOC-03/04/05, descripción) → informes de ingeniería.
@@ -109,19 +109,19 @@ docs/
 │       # organización repo, AGENTS/MCP, calidad; §23 resumen operativo
 │
 ├── planning/
-│   └── GLOBAL-PLAN.md                # v0.2: entregable APK interno; STAGE-01…05 MVP, 06–08 post-MVP
+│   ├── GLOBAL-PLAN.md                # v0.2: entregable APK interno; STAGE-01…05 MVP, 06–08 post-MVP
+│   └── stages/                       # STAGE-NN.md — /next-etapa
 │
 ├── specs/
-│   └── SPEC-01-monorepo-foundation.md
-│       # SPEC completada: monorepo PNPM, apps, packages, Docker/Prisma base;
-│       # checklist BATCH-01…04, criterios aceptación, arquitectura objetivo
+│   ├── SPEC-01-monorepo-foundation.md   # STAGE-01 completed
+│   └── SPEC-02-stack-validation-spike.md  # STAGE-02 approved: spikes BATCH-05…11
 │
 ├── batches/
 │   ├── BATCH-01.md                   # Fundación workspace/packages/tooling — completed
 │   ├── BATCH-02.md                   # Aplicaciones mobile/api/admin — completed
 │   ├── BATCH-03.md                   # Infra Docker/Prisma — completed
 │   └── BATCH-04.md                   # Validación CI/tests — completed
-│   # Issues: carpeta docs/issues/ referenciada en batches; crear según skill cuando aplique
+│   # Issues: docs/issues/README.md — BATCH-NN.md por batch; create-batch-issues; publish-github prevista
 │
 ├── 02-architecture/
 │   └── STACK-TECNOLOGICO-CAMINO-DE-CONCIENCIA.md
@@ -203,17 +203,32 @@ camino/                               # Monorepo (este repo)
 
 ---
 
+## Comandos Eurega (`/next-*`)
+
+Invocación en chat (skills en `.agents/skills/`). **Antes de actuar**, cada skill lee fuentes de verdad según [`.agents/skills/eurega-workflow/references/source-authority.md`](.agents/skills/eurega-workflow/references/source-authority.md). Si hay conflicto entre documentos, **detener** y reportar — no resolver en silencio.
+
+| Comando | Qué hace | Cuándo |
+|---------|----------|--------|
+| `/next-etapa` | Crea `docs/planning/stages/STAGE-NN.md` desde GLOBAL-PLAN | Falta planning de etapa |
+| `/next-spec` | Crea la siguiente SPEC del checklist de etapa | Tras etapa documentada; SPEC en Draft hasta aprobación humana |
+| `/next-batch` | Crea `docs/batches/BATCH-NN.md` + issues (`create-batch-issues`) | SPEC **Approved** |
+| `/next-issue` | Implementa la issue activa del pointer | Tras issues en `docs/issues/` |
+| `/create-batch-issues <n>` | Issues en `docs/issues/` + GitHub (`gh`) | Batch ya debe existir |
+| `/publish-github-issues <n>` | Reintentar subida a GitHub | Si `next_action: publish_issues` |
+
+Pointer: [`docs/governance/continuity/PROJECT-STATE.md`](docs/governance/continuity/PROJECT-STATE.md). Transiciones: [pointer-transitions.md](.agents/skills/eurega-workflow/references/pointer-transitions.md). Marco: Framework §8–§9.
+
 ## Skills y documentación agente
 
+- Workflow compartido: `.agents/skills/eurega-workflow/` (plantillas + autoridad de fuentes).
 - Crear issues de batch: `.agents/skills/create-batch-issues/SKILL.md` (requiere `issue-contract.md`).
 - Formato skills: `docs/skills/skills-frontmatter.md`.
-- Reglas de documentación y comandos `/next-*`: Framework Eurega §8–§9.
 
 ---
 
 ## Notas para no perder tiempo
 
 - **DOC-03.1** es muy largo (~6000 líneas): ir directo a §3–§7 salvo que necesites un día concreto en §4.
-- Tras SPEC-01, `PROJECT-STATE` indica `next_action: plan_next_stage` — consultar antes de abrir trabajo nuevo.
+- Siempre `PROJECT-STATE` antes de trabajo nuevo; avanzar planificación con `/next-etapa` … `/next-issue` (tabla arriba).
 - Desarrollo mobile: `apps/mobile/package.json`; rutas en `apps/mobile/app/` (Expo Router).
 - No confundir **etapa pedagógica** (producto) con **STAGE-0N** (planning técnico en GLOBAL-PLAN).

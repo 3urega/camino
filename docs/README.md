@@ -94,8 +94,14 @@
 - **Buscar aquí:**
   - §1 **producto entregable** (7×21×4, APK interno, sin tienda, sin cuenta, Home+actividad, API+local)
   - §3 tabla **STAGE-01** (completed) … **STAGE-05** (APK) → **STAGE-06** tabs → **07** cuenta → **08** tienda
-  - §4 riesgos; §5 siguiente paso (SPEC-02 / STAGE-02)
+  - §4 riesgos; §5 siguiente paso operativo y skills `/next-*`
 - **No confundir:** STAGE-0N (técnico) ≠ etapa pedagógica del recorrido (producto).
+
+#### `planning/stages/`
+
+- **Qué es:** Planning de etapa (Framework §4), un `STAGE-NN.md` por etapa técnica.
+- **Generar:** comando `/next-etapa` (skill `.agents/skills/next-etapa/`).
+- **Índice carpeta:** [`stages/README.md`](planning/stages/README.md).
 
 ---
 
@@ -114,20 +120,57 @@
   - Detalle: arquitectura objetivo, organización dominio en API, restricción 0 €/mes
 - **Referencias cruzadas:** stack, framework, `requisitos-cliente` (contexto no confirmado)
 
+#### `SPEC-02-stack-validation-spike.md`
+
+- **Estado:** Approved (2025-12-12) — en ejecución
+- **Etapa:** STAGE-02
+- **Qué es:** Spikes técnicos antes de STAGE-03 (no producto Muladhara ni APK final).
+- **Buscar aquí:**
+  - Alcance / exclusiones; tensiones STACK vs GLOBAL-PLAN
+  - Riesgos RISK-02-01…08 y plantilla Go/No-Go
+  - Batches **BATCH-05…11** (issues definidas en la SPEC; archivos batch al ejecutar)
+  - Entregable informe: `docs/evidence/SPEC-02/`
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `execute_issue` (BATCH-05)
+
 ---
 
 ### `batches/`
 
-Lotes de SPEC-01. Todos **completed** salvo que el pointer indique otro trabajo activo.
+SPEC-01 batches **completed**. SPEC-02: ver pointer.
 
 | Archivo | Objetivo | Notas |
 |---------|----------|--------|
+| [`BATCH-05.md`](batches/BATCH-05.md) | Spike API OpenAPI + consumo móvil | SPEC-02, **in_progress** |
 | [`BATCH-01.md`](batches/BATCH-01.md) | Workspace PNPM, packages compartidos, TypeScript y tooling común | Fundación |
 | [`BATCH-02.md`](batches/BATCH-02.md) | Scaffold `apps/mobile` (Expo), `apps/api` (NestJS), `apps/admin` (Next.js) | Aplicaciones |
 | [`BATCH-03.md`](batches/BATCH-03.md) | Docker Compose + PostgreSQL, Prisma en API, health con DB | Infraestructura |
 | [`BATCH-04.md`](batches/BATCH-04.md) | Smoke tests, GitHub Actions CI, README raíz | Validación |
 
-**Issues:** los batches referencian desglose en `docs/issues/` cuando exista; generación vía skill `.agents/skills/create-batch-issues/`.
+**Issues:** ver carpeta [`issues/`](issues/).
+
+---
+
+### `issues/`
+
+#### `issues/README.md`
+
+- **Qué es:** Índice operativo de borradores locales y flujo repo → GitHub → implementación.
+- **Buscar aquí:**
+  - Tabla de 3 pasos (`create-batch-issues` + GitHub encadenado / `publish-github-issues` reintento / `next-issue`)
+  - Patrón `BATCH-NN.md` (un archivo por batch, contrato en inglés)
+  - Reglas de publicación con `gh` y post-cierre
+  - Enlaces a skills en `.agents/skills/`
+- **Inventario:** p. ej. [`BATCH-05.md`](issues/BATCH-05.md) (SPEC-02, publicación `pending`).
+
+#### `issues/how-to-build-each-issue.md`
+
+- **Qué es:** Guía paso 1 — cómo redactar cada issue dentro de `BATCH-NN.md` (equivalente a *plan-to-issues*).
+- **Buscar aquí:**
+  - Entrada SPEC + batch; salida única `docs/issues/BATCH-NN.md`
+  - Tabla Objetivo/Alcance → Result/Scope/Out of scope
+  - Plantilla por sección, corte vertical, manifest JSON opcional, flujo del agente
+
+Generación y publicación GitHub: [`.agents/skills/create-batch-issues/`](../.agents/skills/create-batch-issues/) (encadena [publish-github-issues](../.agents/skills/publish-github-issues/), flujo tipo fidelization adaptado a `BATCH-NN.md`); script [`scripts/publish-github-issues.ps1`](../scripts/publish-github-issues.ps1); manifest opcional p. ej. [`manifest.BATCH-05.json`](issues/manifest.BATCH-05.json).
 
 ---
 
@@ -297,6 +340,18 @@ Subcarpetas previstas (`wireframes/`, `design-system/`, …) — ver [`design/RE
 
 - Estándar YAML de skills (name kebab-case, description, metadata Codely).
 - Uso: al crear skills en `.agents/skills/`.
+
+#### Comandos Eurega (skills en `.agents/skills/`, no bajo `docs/`)
+
+| Comando | Skill |
+|---------|--------|
+| `/next-etapa` | `next-etapa` |
+| `/next-spec` | `next-spec` |
+| `/next-batch` | `next-batch` (+ encadena `create-batch-issues`) |
+| `/next-issue` | `next-issue` |
+| `/create-batch-issues <n>` | `create-batch-issues` |
+
+Referencias compartidas: [`.agents/skills/eurega-workflow/`](../.agents/skills/eurega-workflow/README.md) (autoridad de fuentes, plantillas). Tabla resumida en [`AGENTS.md`](../AGENTS.md).
 
 ---
 

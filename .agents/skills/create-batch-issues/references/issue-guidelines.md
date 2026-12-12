@@ -32,6 +32,36 @@ Además:
 - No anticipes issues de otros batches.
 - Ordena por dependencias. La primera no depende de otra issue de este documento.
 
+## Varias etapas y vertical slicing
+
+**No confundir** «etapa» aquí con **STAGE-0N** del planning global (`docs/planning/`, `GLOBAL-PLAN`). Las STAGE son fases de producto; lo de abajo son **pasos dentro de una issue** o **varias issues** en un batch.
+
+### Regla por defecto: un slice vertical = una issue
+
+Si el batch necesita **varios incrementos observables** (camino feliz y luego casos límite, API y luego pantalla que la consume, etc.), lo habitual en Camino es **varias issues** en el mismo `BATCH-NN.md`, con `Depends on` y orden en **List**. Cada issue cumple su **Result** con un corte vertical propio (capas que ese comportamiento requiera, más pruebas).
+
+Eso ya cubre «varias etapas» a nivel de **ejecución del pointer**: `/next-issue` cierra una issue y pasa a la siguiente; no hace falta una sección «etapas» si el desglose en issues es suficiente.
+
+### Cuándo varias etapas dentro de la misma issue
+
+Una sola `BATCH-NN-ISSUE-XX` puede describir **varios pasos de implementación** solo si todos avanzan el **mismo** Result y el slice sigue siendo uno (no conviene fragmentar más en issues sin perder cohesión).
+
+En el documento (inglés):
+
+1. **Preferido:** **Acceptance criteria** ordenados: cada ítem es un mini-incremento **comprobable** hacia el mismo Result (no una tarea de capa).
+2. **Opcional:** subsección **### Implementation stages** entre Scope y Out of scope, con etapas numeradas y el mismo criterio.
+
+Cada etapa interna debe respetar vertical slicing:
+
+| Permitido | No permitido |
+|-----------|----------------|
+| Paso 1: operación GET del spike visible en Swagger y testeada. Paso 2: POST del mismo spike con persistencia y test. | Paso 1: solo DTOs y módulo vacío. Paso 2: controller sin prueba de punta a punta. |
+| Paso 1: pantalla lee API y muestra dato mockable en test. Paso 2: mismo flujo contra API real en dispositivo. | Paso 1: solo UI estática. Paso 2: solo cliente HTTP sin UI que lo use. |
+
+Tras cada etapa, el monorepo debería seguir en **verde** (`lint`, `typecheck`, tests afectados) siempre que sea razonable. **`/next-issue`** no cierra la issue hasta cumplir **todos** los criterios (todas las etapas del slice).
+
+Si un paso solo tendría sentido como capa aislada sin demostrar comportamiento, **sácalo a otra issue** o fusiónalo con el paso que complete el flujo verificable.
+
 ## Contratos públicos
 
 Míralos solo en la SPEC, en el batch y en los documentos que esas dos fuentes citan. Tipos a buscar:
