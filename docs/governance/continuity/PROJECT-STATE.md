@@ -8,18 +8,20 @@ current:
   stage_document: docs/planning/GLOBAL-PLAN.md
   spec_id: SPEC-02
   spec_document: docs/specs/SPEC-02-stack-validation-spike.md
-  batch_id: BATCH-06
-  batch_document: docs/batches/BATCH-06.md
-  issue_id: null
-  issue_document: null
-  next_action: plan_next_batch
+  batch_id: BATCH-07
+  batch_document: docs/batches/BATCH-07.md
+  issue_id: BATCH-07-ISSUE-01
+  issue_document: docs/issues/BATCH-07.md
+  next_action: execute_issue
 status:
   stage: in_progress
   spec: approved
-  batch: completed
-  issue: completed
+  batch: in_progress
+  issue: pending
 ```
 
-**STAGE-02** — SPEC-02 spike. **BATCH-06** (Reanimated) **completado** (validación manual Go/No-Go en evidencia).
+**STAGE-02** — SPEC-02 spike. **BATCH-06** (Reanimated) **completado**; issue [#3](https://github.com/3urega/camino/issues/3) cerrada.
 
-**Siguiente paso:** `/next-batch` (BATCH-07 Skia) o completar tabla en [`docs/evidence/SPEC-02/batch-06/reanimated-android-spike.md`](../../evidence/SPEC-02/batch-06/reanimated-android-spike.md).
+**Activo:** **BATCH-07** (Skia Home + actividad). Primera issue: **BATCH-07-ISSUE-01**.
+
+**Siguiente paso:** `/next-issue` — spike visual Home con Skia en `apps/mobile`.

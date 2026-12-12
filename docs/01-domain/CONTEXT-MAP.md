@@ -220,25 +220,32 @@ Esto **no** afirma que identidad nunca requiera un contexto propio; depende de d
 flowchart TB
   subgraph nucleo [Núcleo MVP - contextos candidatos]
     BC1[BC-1 Recorrido]
-    BC2[BC-2 Contenido]
+    subgraph bc2scope [BC-2 Contenido pedagógico]
+      BC2[Contenido y bloques]
+      MED[BC-6 Multimedia - capacidad interna]
+    end
     BC4[BC-4 Participación]
     BC5[BC-5 Diario]
   end
 
-  BC1 <-->|colaboración estructura-contenido| BC2
-  BC2 -.->|medios como parte del contenido| BC2
+  BC1 <-->|colaboración estructura-contenido| bc2scope
   BC1 -.->|IDs de jornada| BC4
-  BC1 -.->|vínculo opcional| BC5
-  BC4 -.->|sin evaluación cruzada| BC5
+  BC1 -.->|vínculo opcional a jornada| BC5
 
   BC3[BC-3 Publicación - hipótesis]
-  BC3 -.->|posible; no consolidado| BC2
+  BC3 -.->|posible; no consolidado| bc2scope
 
-  BC7[BC-7 Identidad - fuera MVP]
-  BC7 ~~~ nucleo
+  subgraph fueraMvp [Fuera del núcleo MVP inicial]
+    BC7[BC-7 Identidad y preferencias]
+  end
 ```
 
-Línea punteada: relación **pendiente** o **no obligatoria** en el MVP. BC-7 se muestra aparte del núcleo sin integración requerida.
+**Lectura del diagrama.**
+
+- Línea punteada: relación **pendiente** o **no obligatoria** en el MVP.
+- **BC-6** aparece **dentro** del ámbito de BC-2 como capacidad transversal, no como arista de un contexto consigo mismo.
+- **BC-4 y BC-5** no están unidos entre sí: responsabilidades **independientes** (§6). Cualquier correlación pasa por **referencias** a jornada (BC-1), no por integración ni evaluación cruzada — véase §7.2.
+- **BC-7** en subgrafo aparte: sin relación obligatoria con el núcleo.
 
 ### 7.2. Tabla de relaciones
 
@@ -338,7 +345,8 @@ Android, API y backoffice **implementan o exponen** capacidades de uno o más el
 
 ## 13. Información faltante para APPLICATION-CATALOG
 
-- Matriz app × capacidad/contexto × operaciones.
+Documento iniciado: [`APPLICATION-CATALOG.md`](../02-architecture/APPLICATION-CATALOG.md). Sigue pendiente de cierre:
+
 - Fuente de verdad por BC/capacidad en el MVP (servidor vs local).
 - Contratos versionados.
 - BC-7 y sincronización cuando correspondan etapas posteriores.
@@ -362,3 +370,4 @@ Android, API y backoffice **implementan o exponen** capacidades de uno o más el
 |---|---|---|
 | 0.1 | 2026-12-12 | Primera propuesta de siete BC candidatos con igual etiqueta de madurez. |
 | 0.2 | 2026-12-12 | Primera revisión arquitectónica: clasificación MVP (núcleo BC-1/2/4/5), BC-3 hipótesis, BC-6 transversal, BC-7 fuera de alcance inicial; invariantes BC-4; diagrama y relaciones alineados; decisiones D-1…D-8. |
+| 0.2 (ed.) | 2026-12-12 | Post-validación: diagrama §7.1 (BC-6 interno a BC-2; BC-4/BC-5 sin arista directa; BC-7 en subgrafo aparte). Sin cambio de clasificación. |

@@ -229,13 +229,15 @@ Estas reglas definen el **significado** del dominio en la zona de participación
 
 Las aplicaciones **consumen** el dominio; un backoffice **no** define por sí solo un Bounded Context de «publicación».
 
-| Aplicación | Rol (ilustrativo) |
-|---|---|
-| Android | Presenta jornada; captura BC-4/BC-5 localmente en el alcance planificado |
-| API | Entrega contenido/recorrido publicado |
-| Backoffice | Herramienta de edición/publicación; puede ser interfaz de capacidades aún absorbidas en BC-2 |
+> **Etiqueta:** la tabla siguiente es un **escenario ilustrativo de distribución** de capacidades entre aplicaciones. **No** es decisión arquitectónica cerrada, **no** fija propietario de cada dato ni dónde se persiste (PostgreSQL, almacenamiento local en dispositivo, sincronización). Esas decisiones siguen **pendientes** (GLOBAL-PLAN §1, DOC-06 §8 y §16, tensiones §16 de este documento). El detalle por app: [`APPLICATION-CATALOG.md`](../02-architecture/APPLICATION-CATALOG.md).
 
-Detalle de BC y relaciones: `CONTEXT-MAP.md`. Contratos y `APPLICATION-CATALOG.md`: **pendiente**.
+| Aplicación | Rol en el escenario ilustrativo |
+|---|---|
+| Android (`apps/mobile`) | Presenta jornada; podría registrar participación y diario **en el dispositivo** en un alcance solo-local |
+| API (`apps/api`) | Podría **servir** recorrido y contenido publicado |
+| Backoffice (`apps/admin`) | Interfaz de edición/publicación; puede exponer capacidades aún absorbidas en BC-2 |
+
+Detalle de BC y relaciones: `CONTEXT-MAP.md`.
 
 ---
 
@@ -292,3 +294,4 @@ Detalle de BC y relaciones: `CONTEXT-MAP.md`. Contratos y `APPLICATION-CATALOG.m
 |---|---|---|
 | 0.1 | 2026-12-12 | Creación inicial del mapa de dominio. |
 | 0.2 | 2026-12-12 | Primera revisión arquitectónica: clasificación MVP de contextos candidatos, invariantes de autonomía (§11), distinción recorrido/contenido y nivel disponible/seleccionado; capacidades transversales; leyenda ampliada. |
+| 0.2 (ed.) | 2026-12-12 | Post-validación: §13 como escenario ilustrativo de distribución (no decisión de persistencia ni propietarios de datos). Sin cambio de clasificación. |

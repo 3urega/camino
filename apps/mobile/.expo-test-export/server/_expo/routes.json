@@ -1,0 +1,100 @@
+{
+  "apiRoutes": [],
+  "htmlRoutes": [
+    {
+      "file": "./(tabs)/index.tsx",
+      "page": "/(tabs)/index",
+      "namedRegex": "^(?:/\\(tabs\\))?(?:/)?$",
+      "routeKeys": {},
+      "assets": {
+        "css": [],
+        "js": [
+          "/_expo/static/js/web/_layout-88d1eadf634159fdaf1bb1f746ab86c5.js",
+          "/_expo/static/js/web/_layout-32b5a2ed64d0a5bcd07bfd1f3dd62238.js",
+          "/_expo/static/js/web/index-f5e5e65a57b7d40dd222247e7017aabc.js"
+        ]
+      }
+    },
+    {
+      "file": "./(tabs)/two.tsx",
+      "page": "/(tabs)/two",
+      "namedRegex": "^(?:/\\(tabs\\))?/two(?:/)?$",
+      "routeKeys": {},
+      "assets": {
+        "css": [],
+        "js": [
+          "/_expo/static/js/web/_layout-88d1eadf634159fdaf1bb1f746ab86c5.js",
+          "/_expo/static/js/web/_layout-32b5a2ed64d0a5bcd07bfd1f3dd62238.js",
+          "/_expo/static/js/web/two-79435d943fbf77b0fff5553a1e46c8a9.js"
+        ]
+      }
+    },
+    {
+      "file": "./modal.tsx",
+      "page": "/modal",
+      "namedRegex": "^/modal(?:/)?$",
+      "routeKeys": {},
+      "assets": {
+        "css": [],
+        "js": [
+          "/_expo/static/js/web/_layout-88d1eadf634159fdaf1bb1f746ab86c5.js",
+          "/_expo/static/js/web/_layout-32b5a2ed64d0a5bcd07bfd1f3dd62238.js",
+          "/_expo/static/js/web/modal-5624e5d10fa3ec9f2e7b09ae55adce28.js"
+        ]
+      }
+    },
+    {
+      "file": "expo-router/build/views/Sitemap.js",
+      "page": "/_sitemap",
+      "namedRegex": "^/_sitemap(?:/)?$",
+      "routeKeys": {},
+      "generated": true,
+      "assets": {
+        "css": [],
+        "js": [
+          "/_expo/static/js/web/_layout-88d1eadf634159fdaf1bb1f746ab86c5.js",
+          "/_expo/static/js/web/_layout-32b5a2ed64d0a5bcd07bfd1f3dd62238.js"
+        ]
+      }
+    },
+    {
+      "file": "./(tabs)/reanimated.tsx",
+      "page": "/(tabs)/reanimated",
+      "namedRegex": "^(?:/\\(tabs\\))?/reanimated(?:/)?$",
+      "routeKeys": {},
+      "assets": {
+        "css": [],
+        "js": [
+          "/_expo/static/js/web/_layout-88d1eadf634159fdaf1bb1f746ab86c5.js",
+          "/_expo/static/js/web/_layout-32b5a2ed64d0a5bcd07bfd1f3dd62238.js",
+          "/_expo/static/js/web/reanimated-923eb52fca42e6783a0f2259dc6dd40d.js"
+        ]
+      }
+    }
+  ],
+  "notFoundRoutes": [
+    {
+      "file": "./+not-found.tsx",
+      "page": "/+not-found",
+      "namedRegex": "^(?:/(?<notfound>.+?))?(?:/)?$",
+      "routeKeys": {
+        "notfound": "not-found"
+      }
+    }
+  ],
+  "redirects": [],
+  "rewrites": [],
+  "assets": {
+    "css": [],
+    "js": [
+      "/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js",
+      "/_expo/static/js/web/__common-69032ad7b1e7885ea1259282fad59e39.js",
+      "/_expo/static/js/web/entry-dedf59aeea5ace66a47968d2a95a9b59.js"
+    ],
+    "favicon": "/favicon.ico"
+  },
+  "rendering": {
+    "mode": "ssr",
+    "file": "_expo/server/render.js"
+  }
+}

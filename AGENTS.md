@@ -95,6 +95,7 @@ Archivo: [`docs/governance/continuity/WORKING-CONTEXT.md`](docs/governance/conti
 | **Mockups / PDF propuestas** | `docs/design/README.md` | `proposals/v1.2/`; no editar PDFs; DOC-07 §14 |
 | **Entidades y datos** (dominio) | `DOC-05-modelo-de-informacion.md` | Programa, etapa, bloques, progreso, reflexión; §12 pendientes |
 | **Mapa del dominio y BC** | `01-domain/DOMAIN-MAP.md`, `CONTEXT-MAP.md` | Áreas conceptuales; contextos candidatos (no = apps ni módulos Nest) |
+| **Apps ↔ dominio** | `02-architecture/APPLICATION-CATALOG.md` | Mobile, API, admin; capacidades; pendientes de persistencia/contratos |
 | **Pedagogía y lección diaria** | `modelo-pedagogico.md` | 4 modalidades, estructura día (§5), audio (§11), privacidad (§10.3) |
 | **Contenido del programa 1** (inventario) | `DOC-03.1.md` | §3 organización, §4 inventario masivo, §5 días pendientes, §7 decisiones |
 | **Elegir stack / arquitectura** | `STACK-TECNOLOGICO-….md` | §4 stack, §5 arquitectura lógica, §6 monorepo, §12 spike validación |
@@ -143,7 +144,9 @@ docs/
 │   # Issues: docs/issues/README.md — BATCH-NN.md por batch; create-batch-issues; publish-github prevista
 │
 ├── 02-architecture/
-│   └── STACK-TECNOLOGICO-CAMINO-DE-CONCIENCIA.md
+│   ├── STACK-TECNOLOGICO-CAMINO-DE-CONCIENCIA.md
+│   ├── DOC-06-arquitectura-tecnica-v0.1.md
+│   └── APPLICATION-CATALOG.md       # Apps monorepo ↔ dominio (borrador; sin owner de datos)
 │       # Decisión stack: contexto 7×21×4 modalidades, principios 0€, RN+Expo, Nest, CMS,
 │       # arquitectura lógica, estructura monorepo, contenido/versionado, seguridad,
 │       # descartados, riesgos, §12 validación técnica pre-producto, decisión propuesta

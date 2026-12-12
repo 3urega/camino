@@ -196,6 +196,22 @@ Generación y publicación GitHub: [`.agents/skills/create-batch-issues/`](../.a
   - **§12 validación técnica antes del producto completo** (spike STAGE-02)
   - §13 decisión propuesta
 
+#### `APPLICATION-CATALOG.md`
+
+- **Estado:** Borrador v0.1
+- **Qué es:** Catálogo de **aplicaciones** del monorepo (`mobile`, `api`, `admin`) y su relación con dominio/contextos — **sin** cerrar propietarios de datos ni persistencia.
+- **Buscar aquí:**
+  - Matriz app × BC candidatos (v0.2)
+  - Responsabilidades, operaciones de intención y pendientes P-1…P-7 por app
+  - Flujo ilustrativo STAGE-05 (GLOBAL-PLAN §1)
+  - Puente desde `DOMAIN-MAP` / `CONTEXT-MAP` hacia implementación futura
+
+#### `DOC-06-arquitectura-tecnica-v0.1.md`
+
+- **Estado:** Borrador v0.1
+- **Qué es:** Arquitectura técnica de referencia (reglas §7.2, módulos lógicos §7.3, backend/persistencia por validar).
+- **Buscar aquí:** backend §8, persistencia §9, relación con catálogo de aplicaciones.
+
 ---
 
 ### `03-engineering/`
@@ -319,22 +335,22 @@ Subcarpetas previstas (`wireframes/`, `design-system/`, …) — ver [`design/RE
 
 #### `DOMAIN-MAP.md`
 
-- **Estado:** Borrador v0.1
+- **Estado:** Revisado v0.2 — modelo de dominio provisional (ajuste editorial post-validación en historial)
 - **Qué es:** Mapa **general del dominio** (áreas conceptuales, lenguaje ubicuo, límites semánticos; no tablas ni módulos técnicos).
 - **Buscar aquí:**
   - Relación con DOC-04, DOC-05, DOC-06
-  - Conceptos: programa, día/jornada, nivel, progreso, diario, editorial vs uso
-  - Tensiones entre fuentes (p. ej. GLOBAL-PLAN vs DOC-06)
-  - Preparación de trazabilidad hacia aplicaciones (sin APPLICATION-CATALOG)
+  - Núcleo MVP: recorrido vs contenido, invariantes §11 (autonomía)
+  - Conceptos: programa, día/jornada, nivel disponible vs seleccionado, diario
+  - §13 escenario ilustrativo apps (no decisión de persistencia)
+  - Enlace a `02-architecture/APPLICATION-CATALOG.md`
 
 #### `CONTEXT-MAP.md`
 
-- **Estado:** Borrador v0.1
-- **Qué es:** Mapa de **Bounded Contexts candidatos** (hipótesis de corte del dominio; no NestJS ni apps).
+- **Estado:** Revisado v0.2 — modelo de dominio provisional (ajuste editorial post-validación en historial)
+- **Qué es:** Mapa de **Bounded Contexts candidatos** (clasificación MVP; no NestJS ni apps).
 - **Buscar aquí:**
-  - Criterios de identificación de contextos
-  - BC-1…BC-7 (recorrido, contenido, publicación, progreso, diario, multimedia, identidad)
-  - Relaciones upstream/downstream y traducciones ilustrativas
+  - §5 clasificación BC-1…BC-7 (núcleo, hipótesis BC-3, transversal BC-6, fuera BC-7)
+  - Invariantes BC-4 §6.3.1; diagrama §7.1 sin patrones DDD inventados
   - Correspondencia **no** 1:1 con módulos DOC-06 §7.3
 
 #### `DOC-05-modelo-de-informacion.md`

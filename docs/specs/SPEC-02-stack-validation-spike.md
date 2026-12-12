@@ -125,7 +125,7 @@ Los documentos `docs/batches/BATCH-NN.md` y `docs/issues/BATCH-NN.md` se creará
 |-------|----------|--------|
 | [BATCH-05](../batches/BATCH-05.md) | Contrato API y consumo móvil | completed |
 | [BATCH-06](../batches/BATCH-06.md) | Reanimated en Android real | completed |
-| [BATCH-07](#batch-07--renderizado-skia) | Skia representativo Home + actividad | planned |
+| [BATCH-07](../batches/BATCH-07.md) | Skia representativo Home + actividad | in_progress |
 | [BATCH-08](#batch-08--multimedia) | Audio y vídeo de prueba | planned |
 | [BATCH-09](#batch-09--offline-mvp) | Caché texto + streaming AV | planned |
 | [BATCH-10](#batch-10--backend-transaccional) | Nest + Prisma transaccional | planned |
