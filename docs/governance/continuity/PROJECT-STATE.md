@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-03-product-foundations.md
   batch_id: BATCH-12
   batch_document: docs/batches/BATCH-12.md
-  issue_id: BATCH-12-ISSUE-02
+  issue_id: BATCH-12-ISSUE-03
   issue_document: docs/issues/BATCH-12.md
   next_action: execute_issue
 status:
@@ -20,6 +20,6 @@ status:
   issue: pending
 ```
 
-**Batch activo:** **BATCH-12**. **ISSUE-01** completada (tokens, tema, motion, design preview).
+**BATCH-12:** ISSUE-01 y ISSUE-02 completadas. **Activa:** **BATCH-12-ISSUE-03** (Skia + Reanimated en design preview).
 
-**Siguiente:** **BATCH-12-ISSUE-02** — componentes base UI (`/next-issue`).
+**Siguiente:** `/next-issue`.

@@ -1,4 +1,4 @@
-import { Text, type TextProps, type TextStyle } from 'react-native';
+import { Text, type TextProps } from 'react-native';
 
 import { useCaminoTheme } from '@/theme';
 import type { TypographyVariant } from '@/theme/tokens/typography';

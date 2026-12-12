@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-12-ISSUE-01 Design tokens, theme, and motion criteria
-- [ ] BATCH-12-ISSUE-02 Base UI components on tokens
+- [x] BATCH-12-ISSUE-02 Base UI components on tokens
 - [ ] BATCH-12-ISSUE-03 Skia background and Reanimated showcase
 
 ## BATCH-12-ISSUE-01 Design tokens, theme, and motion criteria
@@ -57,7 +57,7 @@ From monorepo root: `pnpm --filter @camino/mobile typecheck`, `pnpm --filter @ca
 
 ## BATCH-12-ISSUE-02 Base UI components on tokens
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-12
 - Depends on: BATCH-12-ISSUE-01
@@ -80,9 +80,9 @@ None
 
 ### Acceptance criteria
 
-- [ ] At least four exported components use theme tokens (no duplicate color hex in component files except transparent/black/white if needed).
-- [ ] Design preview demonstrates each component variant documented inline or in evidence notes.
-- [ ] `pnpm --filter @camino/mobile typecheck` and lint pass.
+- [x] At least four exported components use theme tokens (no duplicate color hex in component files except transparent/black/white if needed).
+- [x] Design preview demonstrates each component variant documented inline or in evidence notes.
+- [x] `pnpm --filter @camino/mobile typecheck` and lint pass.
 
 ### Verification
 

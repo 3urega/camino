@@ -42,10 +42,10 @@ export function CaminoButton({
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
-      style={({ pressed }) => [
+      style={(state) => [
         baseStyle,
-        pressed && !disabled ? { opacity: 0.85 } : null,
-        typeof style === 'function' ? style({ pressed }) : style,
+        state.pressed && !disabled ? { opacity: 0.85 } : null,
+        typeof style === 'function' ? style(state) : style,
       ]}
       {...rest}>
       <CaminoText

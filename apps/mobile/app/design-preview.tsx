@@ -152,7 +152,13 @@ export default function DesignPreviewScreen() {
   );
 }
 
-function PreviewSection({ label, children }: { label: string; children: React.ReactNode }) {
+function PreviewSection({
+  label,
+  children,
+}: {
+  label: string;
+  children: import('react').ReactNode;
+}) {
   return (
     <CaminoStack gap="md">
       <CaminoText variant="label">{label}</CaminoText>
