@@ -82,6 +82,40 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="skia-home"
+        options={{
+          title: 'Skia Home',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'paintpalette',
+                android: 'brush',
+                web: 'brush',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="skia-activity"
+        options={{
+          title: 'Skia Act.',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'sun.max',
+                android: 'code',
+                web: 'code',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

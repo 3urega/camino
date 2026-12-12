@@ -7,17 +7,25 @@
 - **Continua:** opacidad + escala en bucle (~1,2 s por ciclo).
 - **Interacción:** CTA con `withSpring` al pulsar.
 
-## Sesión manual (rellenar al probar)
+## Sesión manual
 
 | Campo | Valor |
 |-------|--------|
-| Fecha | |
-| Entorno | Emulador Android Studio / dispositivo físico |
-| Marca y modelo | |
-| Android (API) | |
-| Duración observada | 1–2 min |
-| Subjetivo (fluido / jank / crash) | |
-| **Go/No-Go** STAGE-03 animación | Go / No-Go |
+| Fecha | 2026-12-12 |
+| Entorno | **Dispositivo físico Android** — **Expo Go** (QR Metro LAN; misma Wi‑Fi que el PC). |
+| Marca y modelo | (no registrado — sesión vía Expo Go) |
+| Android (API) | (no registrado) |
+| Duración observada | Sesión de prueba en dispositivo (pestaña **Spike motion**; anillo + CTA) |
+| Subjetivo (fluido / jank / crash) | **Fluido** — sin crash (validación responsable proyecto) |
+| **Go/No-Go** STAGE-03 animación | **Go** |
+| **RISK-02-02** (SPEC-02) | **Go** |
+
+### Comprobaciones automáticas / auxiliares (mismo día)
+
+| Comprobación | Resultado |
+|--------------|-----------|
+| `pnpm --filter @camino/mobile typecheck` | OK |
+| Smoke web Metro `/reanimated` | OK (auxiliar; no sustituye Android) |
 
 ## Pasos
 

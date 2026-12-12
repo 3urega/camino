@@ -70,7 +70,16 @@ Usar estas etiquetas de forma **consistente** en tablas y texto. No confundir de
 
 ## 3. Aplicaciones del sistema
 
-Las **tres aplicaciones existen** en el monorepo como proyectos arrancables. Sus **capacidades de producto** del MVP (recorrido, contenido real, diario, admin editorial) están en su mayoría **planificadas**; SPEC-02 aporta **spikes** acotados, no el producto.
+Las **tres aplicaciones existen** en el monorepo como **proyectos técnicos arrancables** (`apps/mobile`, `apps/api`, `apps/admin`). Eso **no** significa que existan tres **aplicaciones de producto terminadas**.
+
+| Nivel | Qué indica |
+|---|---|
+| **Proyecto técnico existente** | Carpeta, `package.json`, scripts `dev`/`build` |
+| **Interfaz o plantilla existente** | Pantallas mínimas o de spike sin capacidad MVP |
+| **Capacidad de producto planificada** | Prevista en GLOBAL-PLAN / DOC-04; no implementada como producto |
+| **Capacidad técnicamente validada** | Spike con evidencia SPEC-02 y veredicto de riesgo cuando aplique |
+
+Las **capacidades de producto** del MVP (recorrido, contenido real, diario, admin editorial) están en su mayoría **planificadas**; SPEC-02 aporta **spikes** acotados, no el producto.
 
 | App | Ruta | Stack (**existente** en `package.json`) | Rol en el producto |
 |---|---|---|---|
@@ -112,7 +121,7 @@ Matriz de **relación conceptual** según CONTEXT-MAP v0.2. Una celda indica qu�
 | Caché / offline de medios | Mobile | Planificado (GLOBAL-PLAN: streaming AV); mecanismo **hipótesis pendiente** |
 | Alojamiento y distribución de assets | Infra / API | **Hipótesis pendiente** — sin CDN, bucket ni proveedor decididos |
 
-**Visual Lab** (repositorio hermano `../visual-lab/`): laboratorio de efectos; **no** integrado en `apps/mobile` (**comprobado:** sin `@shopify/react-native-skia` en `apps/mobile/package.json`). La viabilidad de Skia en la app real es objeto de **BATCH-07** (SPEC-02 **aprobada, en ejecución**); hasta entonces **no** considerar integración ni rendimiento como **validados técnicamente**. El lab **no sustituye** validación en `apps/mobile` (SPEC-02 tensiones).
+**Visual Lab** (repositorio hermano `../visual-lab/`): laboratorio de efectos; **no** integrado en `apps/mobile` (**comprobado:** sin `@shopify/react-native-skia` en `apps/mobile/package.json`). La viabilidad de Skia en la app real es objeto de **BATCH-07** (SPEC-02 **aprobada, en ejecución**); hasta entonces **no** considerar integración ni rendimiento como **validados técnicamente**. Según SPEC-02, las pruebas Skia deben hacerse en **`apps/mobile`** (Android real); el lab es referencia y **no sustituye** esa validación.
 
 ---
 
@@ -125,7 +134,7 @@ Aplicación orientada a la **experiencia personal** de la persona usuaria en And
 | Ámbito | Descripción | Certeza |
 |---|---|---|
 | Navegación y presentación | Recorrido, Home, actividad (DOC-07) | **Planificado**; **existente:** tabs plantilla + spikes SPEC-02 |
-| Consumo de contenido pedagógico | Según nivel **seleccionado** (BC-4) | **Planificado** |
+| Consumo de contenido pedagógico | **BC-2** aporta el contenido pedagógico; **BC-4** mantiene el nivel **seleccionado** por programa para elegir la variante mostrada | **Planificado** |
 | Participación y progreso | Registrar estados independientes; sin gating coercitivo | **Planificado** |
 | Diario personal | Reflexión escrita; no implica completado de jornada | **Planificado** (tab bar completa DOC-07: STAGE-06); **fuera** spike SPEC-02 |
 | Multimedia | Reproducción y experiencia offline prevista MVP | **Planificado** |
@@ -165,7 +174,7 @@ Referencia funcional; distinguir de lo **existente** / **validado** en §5.4.
 | Skia / fondos DOC-07 | — | **Hipótesis pendiente**; BATCH-07 |
 | `@camino/contracts` en mobile | — | **Existente** paquete en monorepo; **no** enlazado en mobile aún |
 
-**Validado técnicamente (alcance spike, no producto):** BATCH-05 entregó flujo representativo móvil ↔ API spike (evidencia manual en `docs/evidence/SPEC-02/batch-05/`; completar capturas/veredicto en ficha si aplica). BATCH-06 entregó pantalla Reanimated (**existente**); tabla Go/No-Go en `docs/evidence/SPEC-02/batch-06/` **pendiente de rellenar** en el momento de esta revisión — no afirmar RISK-02-02 cerrado sin esa evidencia.
+**Spikes SPEC-02 (no producto):** BATCH-05 y BATCH-06 figuran **completados** como trabajo/código en documentación de batch; los **veredictos de riesgo** (RISK-02-01, RISK-02-02) siguen **pendientes de evidencia** completa en `docs/evidence/SPEC-02/` (véase §8). No afirmar validación técnica del riesgo sin Go/No-Go o acta equivalente.
 
 ### 5.5. Operaciones (intención de producto)
 
@@ -180,7 +189,7 @@ Referencia funcional; distinguir de lo **existente** / **validado** en §5.4.
 
 | Dependencia | Uso | Certeza |
 |---|---|---|
-| `apps/api` | Contenido publicado (**planificado**); spike **existente** | Validación parcial BATCH-05 |
+| `apps/api` | Contenido publicado (**planificado**); spike **existente** | RISK-02-01: veredicto **pendiente** (§8) |
 | `@camino/contracts` / `schemas` | Contratos compartidos | **Hipótesis pendiente** |
 | `visual-lab` | Referencia de experimentos | **Escenario ilustrativo**; no integración **existente** |
 
@@ -231,7 +240,7 @@ Backend de **aplicación** y punto de **exposición** de capacidades del dominio
 |---|---|---|
 | `GET /health` | **Existente** | Prisma database probe |
 | Módulo `/spike/items` + OpenAPI | **Existente** | Sin dominio pedagógico |
-| Tests e2e spike | **Validado técnicamente** | `apps/api/test/spike.e2e-spec.ts` (alcance spike) |
+| Tests e2e spike | **Existente** | `apps/api/test/spike.e2e-spec.ts`; ejecución satisfactoria **pendiente de evidencia** en `docs/evidence/SPEC-02/` |
 | Modelos Prisma de dominio | — | Solo `InfrastructureProbe` (**existente**) |
 | `@camino/contracts` | **Existente** | Tipo `HealthResponse` placeholder; no contratos producto |
 
@@ -240,7 +249,7 @@ Backend de **aplicación** y punto de **exposición** de capacidades del dominio
 | Operación | Tipo | Estado |
 |---|---|---|
 | Health check | Lectura | **Existente** |
-| Spike CRUD | Lectura/escritura demo | **Existente**; **validado técnicamente** (e2e) |
+| Spike CRUD | Lectura/escritura demo | **Existente**; validación por e2e **pendiente de evidencia** documentada (véase fila anterior §6.4) |
 | Programas / jornadas / contenido | Lectura | **Planificado** |
 | Endpoints de publicación editorial | Escritura | **Hipótesis pendiente** |
 
@@ -331,14 +340,16 @@ Capa de presentación (formularios, vistas). Reglas de negocio de dominio **plan
 
 **Trazabilidad resumida (sin duplicar criterios de la SPEC):**
 
-| Batch | Tema | Relación con apps | Estado batch (docs) | Evidencia |
-|---|---|---|---|---|
-| BATCH-05 | REST + OpenAPI + móvil | API spike + tab Spike API | Completado | `docs/evidence/SPEC-02/batch-05/` |
-| BATCH-06 | Reanimated Android | Tab Spike motion | Completado (código) | `docs/evidence/SPEC-02/batch-06/` |
-| BATCH-07 | Skia en `apps/mobile` | Mobile | Pendiente ejecución | — |
-| BATCH-08 | Audio/vídeo | Mobile | Pendiente | — |
-| BATCH-09 | Offline / persistencia local mínima | Mobile | Pendiente | — |
-| BATCH-10 | Transacciones Nest+Prisma | API | Pendiente | — |
+El **estado del batch** (trabajo entregado en repo/docs) y el **veredicto del riesgo** (Go/No-Go en evidencia) son **independientes**.
+
+| Batch | Riesgo | Relación con apps | Estado batch (docs / PROJECT-STATE) | Veredicto riesgo (evidencia) | Carpeta evidencia |
+|---|---|---|---|---|---|
+| BATCH-05 | RISK-02-01 | API spike + tab Spike API | **Completado** (`BATCH-05.md`) | **Pendiente** — sin tabla Go/No-Go cerrada en evidencia; procedimientos curl/móvil sin capturas obligatorias completadas | `docs/evidence/SPEC-02/batch-05/` |
+| BATCH-06 | RISK-02-02 | Tab Spike motion | **Completado** (`BATCH-06.md`, PROJECT-STATE) | **Pendiente** — `reanimated-android-spike.md` con Go/No-Go sin rellenar | `docs/evidence/SPEC-02/batch-06/` |
+| BATCH-07 | RISK-02-03 | Mobile Skia | No completado | Pendiente | — |
+| BATCH-08 | RISK-02-04 | Mobile AV | No completado | Pendiente | — |
+| BATCH-09 | RISK-02-05 | Mobile offline | No completado | Pendiente | — |
+| BATCH-10 | RISK-02-06 | API transaccional | No completado | Pendiente | — |
 
 ---
 
@@ -413,3 +424,4 @@ Preguntas de **aplicaciones, persistencia e integración**. Las de corte de domi
 |---|---|---|
 | 0.1 | 2026-12-12 | Creación inicial tras cierre conceptual DOMAIN-MAP / CONTEXT-MAP v0.2. |
 | 0.2 | 2026-12-12 | Revisión de precisión: leyenda ampliada; principio BC ≠ apps §1.1; estado repo vs planificado; INFORME como criterio provisional; SPEC-02 §8; multimedia §4.1; admin interna; diagrama §9 acotado; pendientes P-8/P-9. |
+| 0.2 (ed.) | 2026-12-12 | Ajustes finales: BC-2/BC-4 en §5.1; e2e solo **existente**; tabla §8 batch vs veredicto riesgo; §3 distinción proyecto vs producto; §4.1 Visual Lab / SPEC-02. |

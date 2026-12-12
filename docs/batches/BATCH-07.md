@@ -1,7 +1,7 @@
 # BATCH-07 — Renderizado Skia
 
 - **SPEC:** [SPEC-02](../specs/SPEC-02-stack-validation-spike.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Skia representativo de **Home** y **actividad** (DOC-07 / mockups), sin pantallas producto (RISK-02-03).
 
 ## Alcance
@@ -22,8 +22,8 @@
 
 ## Issues
 
-- [BATCH-07-ISSUE-01](../issues/BATCH-07.md#batch-07-issue-01-spike-visual-home-skia) — Spike visual Home (Skia) — *(GitHub pendiente de publicar)*
-- [BATCH-07-ISSUE-02](../issues/BATCH-07.md#batch-07-issue-02-spike-visual-activity-skia) — Spike visual activity (Skia) — *(GitHub pendiente de publicar)*
+- [BATCH-07-ISSUE-01](../issues/BATCH-07.md#batch-07-issue-01-spike-visual-home-skia) — Spike visual Home (Skia) — [GitHub #4](https://github.com/3urega/camino/issues/4)
+- [BATCH-07-ISSUE-02](../issues/BATCH-07.md#batch-07-issue-02-spike-visual-activity-skia) — Spike visual activity (Skia) — [GitHub #5](https://github.com/3urega/camino/issues/5)
 
 ## Fuentes
 

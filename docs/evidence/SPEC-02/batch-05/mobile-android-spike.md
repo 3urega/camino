@@ -6,14 +6,20 @@
 - Cliente HTTP: `apps/mobile/lib/spike-api.ts` → `GET {base}/spike/items`.
 - Base URL por defecto: `apps/mobile/lib/api-base-url.ts` (`EXPO_PUBLIC_API_BASE_URL` o `http://10.0.2.2:3000` en Android).
 
-## Dispositivo y URL (rellenar al probar)
+## Dispositivo y URL
 
-| Campo | Valor sugerido |
+| Campo | Valor |
+|-------|--------|
+| Fecha | 2026-12-12 |
+| Entorno | **Dispositivo físico Android** — **Expo Go** (QR Metro) |
+| API en PC | `pnpm dev:api` → puerto 3000 (requerido para Spike API) |
+| URL físico (LAN) | IP LAN del PC `:3000` (configurada en pantalla si aplica) |
+| **Go/No-Go** spike móvil ↔ API | **Go** (validación responsable proyecto) |
+| **RISK-02-01** (SPEC-02) | **Go** (alcance spike ISSUE-02) |
+
+| Campo (referencia emulador) | Valor sugerido |
 |-------|----------------|
-| Entorno | Android Studio emulator (API 34+) **o** dispositivo físico |
-| API en PC | `pnpm dev:api` → puerto 3000 |
 | URL emulador | `http://10.0.2.2:3000` |
-| URL físico (LAN) | `http://<IP-LAN-del-PC>:3000` (editar en la pantalla) |
 
 ## Pasos manuales
 
