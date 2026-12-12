@@ -86,7 +86,7 @@ Archivo: [`docs/governance/continuity/WORKING-CONTEXT.md`](docs/governance/conti
 |-----------|-------------|------------------------|
 | Saber **dónde está el proyecto** | `PROJECT-STATE.md` | YAML `current.*`, `status.*`, `next_action` |
 | **Reanudar** sin releer todo | `WORKING-CONTEXT.md` | Snapshot activo; invalidar y reemplazar si está viejo |
-| **Planificar** etapas o prioridades | `GLOBAL-PLAN.md` | §1 entregable; STAGE-01…08; §5 siguiente paso |
+| **Planificar** etapas o prioridades | `GLOBAL-PLAN.md` | §1 entregable; STAGE-01…09 (v0.3: STAGE-03 fundamentos, STAGE-04 Muladhara); §5 siguiente paso |
 | **Especificar** trabajo técnico | Framework §5 + `SPEC-0N-*.md` | Alcance, batches, criterios de aceptación |
 | **Ejecutar** un lote de la SPEC | `BATCH-0N.md` + SPEC padre | Objetivo del batch, estado, issues |
 | **Entender el producto** (visión, MVP) | `descripcion-principal.md` | §14 alcance MVP, §15 exclusiones, §19 pendientes |
@@ -134,7 +134,8 @@ docs/
 │
 ├── specs/
 │   ├── SPEC-01-monorepo-foundation.md   # STAGE-01 completed
-│   └── SPEC-02-stack-validation-spike.md  # STAGE-02 COMPLETED — informe docs/evidence/SPEC-02/CLOSURE-REPORT.md
+│   ├── SPEC-02-stack-validation-spike.md  # STAGE-02 COMPLETED — informe docs/evidence/SPEC-02/CLOSURE-REPORT.md
+│   └── SPEC-03-product-foundations.md    # STAGE-03 Draft — fundamentos producto; batches 12–16 previstos
 │
 ├── batches/
 │   ├── BATCH-01.md                   # Fundación workspace/packages/tooling — completed

@@ -89,11 +89,11 @@
 
 #### `GLOBAL-PLAN.md`
 
-- **Estado:** v0.2 (2025-12-11) — producto entregable y etapas STAGE-01…08
+- **Estado:** v0.3 (2026-12-12) — producto entregable y etapas STAGE-01…09
 - **Qué es:** Planning global (Framework §3); fija MVP interno y horizonte post-entrega.
 - **Buscar aquí:**
   - §1 **producto entregable** (7×21×4, APK interno, sin tienda, sin cuenta, Home+actividad, API+local)
-  - §3 tabla **STAGE-01** (completed) … **STAGE-05** (APK) → **STAGE-06** tabs → **07** cuenta → **08** tienda
+  - §3 tabla **STAGE-01–02** (completed) → **STAGE-03** fundamentos → **04** Muladhara → **05** 7 prog → **06** APK → **07–09** tabs/cuenta/tienda
   - §4 riesgos; §5 siguiente paso operativo y skills `/next-*`
 - **No confundir:** STAGE-0N (técnico) ≠ etapa pedagógica del recorrido (producto).
 
@@ -124,19 +124,30 @@
 
 - **Estado:** **COMPLETED** (2026-12-12) — veredicto global **GO**
 - **Etapa:** STAGE-02 **completed**
-- **Qué es:** Spikes técnicos antes de STAGE-03 (no producto Muladhara ni APK final).
+- **Qué es:** Spikes técnicos (STAGE-02); no sustituye fundamentos de producto (STAGE-03) ni Muladhara (STAGE-04).
 - **Buscar aquí:**
   - **Informe de cierre:** [`evidence/SPEC-02/CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md)
   - Alcance / exclusiones; riesgos RISK-02-01…08 (todos **GO**)
   - Batches **BATCH-05…11**
   - Evidencias por batch: `docs/evidence/SPEC-02/`
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → STAGE-03 / `next_spec`
+- **Pointer:** ver SPEC-03 activa abajo.
+
+#### `SPEC-03-product-foundations.md`
+
+- **Estado:** **Draft** (2026-12-12) — requiere aprobación humana antes de batches
+- **Etapa:** STAGE-03 (fundamentos de producto)
+- **Qué es:** Capa transversal antes de Muladhara: diseño RN, multimedia, contenido/API, shell móvil — no 21×4 ni Home producto final
+- **Buscar aquí:**
+  - Pilares → batches **BATCH-12…16** (visual, media, contenido, infra app, integración)
+  - Decisiones DF-03-01…04; criterios de aceptación
+  - Exclusiones (STAGE-04 Muladhara)
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → SPEC-03 **draft** / `approve_spec`
 
 ---
 
 ### `batches/`
 
-SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con informe [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md).
+SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con informe [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md). SPEC-03 prevé **BATCH-12…16** (aún sin archivos; tras aprobar SPEC-03).
 
 | Archivo | Objetivo | Notas |
 |---------|----------|--------|
