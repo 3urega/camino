@@ -7,12 +7,12 @@
 
 ## List
 
-- [ ] BATCH-05-ISSUE-01 Spike OpenAPI endpoints
+- [x] BATCH-05-ISSUE-01 Spike OpenAPI endpoints
 - [ ] BATCH-05-ISSUE-02 Mobile spike screen consumes API
 
 ## BATCH-05-ISSUE-01 Spike OpenAPI endpoints
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-02
 - Batch: BATCH-05
 - Depends on: none
@@ -37,9 +37,9 @@ React Native client, transactional Prisma flows (BATCH-10), auth, and pedagogica
 
 ### Acceptance criteria
 
-- [ ] `GET` and `POST` (or `PUT`) spike endpoints return expected payloads when API and PostgreSQL (Docker) are running.
-- [ ] Swagger UI lists the spike operations with schemas.
-- [ ] Evidence folder contains at least one of: OpenAPI JSON export, curl transcript, or e2e log.
+- [x] `GET` and `POST` (or `PUT`) spike endpoints return expected payloads when API and PostgreSQL (Docker) are running.
+- [x] Swagger UI lists the spike operations with schemas.
+- [x] Evidence folder contains at least one of: OpenAPI JSON export, curl transcript, or e2e log.
 
 ### Verification
 

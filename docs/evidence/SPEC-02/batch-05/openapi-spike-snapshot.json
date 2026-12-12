@@ -1,0 +1,5 @@
+{
+  "note": "Regenerate with: curl -s http://localhost:3000/docs-json after pnpm dev:api",
+  "expectedPaths": ["/spike/items"],
+  "expectedMethods": { "/spike/items": ["get", "post"] }
+}

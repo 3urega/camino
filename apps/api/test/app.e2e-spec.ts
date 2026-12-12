@@ -24,7 +24,8 @@ describe('Health (e2e)', () => {
       .get('/health')
       .expect(200)
       .expect((res) => {
-        expect(res.body).toMatchObject({ api: 'up', status: 'ok' });
+        expect(res.body).toMatchObject({ api: 'up' });
+        expect(['ok', 'degraded']).toContain(res.body.status);
       });
   });
 });

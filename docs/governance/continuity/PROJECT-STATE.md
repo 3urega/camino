@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-02-stack-validation-spike.md
   batch_id: BATCH-05
   batch_document: docs/batches/BATCH-05.md
-  issue_id: BATCH-05-ISSUE-01
+  issue_id: BATCH-05-ISSUE-02
   issue_document: docs/issues/BATCH-05.md
   next_action: execute_issue
 status:
@@ -22,4 +22,4 @@ status:
 
 **STAGE-02** — SPEC-02 spike. **BATCH-05** (API + móvil) en curso.
 
-**Siguiente paso:** `/next-issue` para implementar **BATCH-05-ISSUE-01** (OpenAPI + endpoints spike). Issues: [`docs/issues/BATCH-05.md`](../../issues/BATCH-05.md).
+**Siguiente paso:** `/next-issue` para implementar **BATCH-05-ISSUE-02** (pantalla móvil spike). Issues: [`docs/issues/BATCH-05.md`](../../issues/BATCH-05.md).
