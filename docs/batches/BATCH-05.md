@@ -1,7 +1,7 @@
 # BATCH-05 — Contrato API y consumo móvil
 
 - **SPEC:** [SPEC-02](../specs/SPEC-02-stack-validation-spike.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Flujo representativo API → móvil con OpenAPI (spike STAGE-02, RISK-02-01).
 
 ## Alcance

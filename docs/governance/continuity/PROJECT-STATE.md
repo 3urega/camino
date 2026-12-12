@@ -8,18 +8,18 @@ current:
   stage_document: docs/planning/GLOBAL-PLAN.md
   spec_id: SPEC-02
   spec_document: docs/specs/SPEC-02-stack-validation-spike.md
-  batch_id: BATCH-05
-  batch_document: docs/batches/BATCH-05.md
-  issue_id: BATCH-05-ISSUE-02
-  issue_document: docs/issues/BATCH-05.md
-  next_action: execute_issue
+  batch_id: BATCH-06
+  batch_document: docs/batches/BATCH-06.md
+  issue_id: null
+  issue_document: null
+  next_action: plan_next_batch
 status:
   stage: in_progress
   spec: approved
-  batch: in_progress
-  issue: pending
+  batch: completed
+  issue: completed
 ```
 
-**STAGE-02** — SPEC-02 spike. **BATCH-05** (API + móvil) en curso.
+**STAGE-02** — SPEC-02 spike. **BATCH-06** (Reanimated) **completado** (validación manual Go/No-Go en evidencia).
 
-**Siguiente paso:** `/next-issue` para implementar **BATCH-05-ISSUE-02** (pantalla móvil spike). Issues: [`docs/issues/BATCH-05.md`](../../issues/BATCH-05.md).
+**Siguiente paso:** `/next-batch` (BATCH-07 Skia) o completar tabla en [`docs/evidence/SPEC-02/batch-06/reanimated-android-spike.md`](../../evidence/SPEC-02/batch-06/reanimated-android-spike.md).

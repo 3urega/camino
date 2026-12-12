@@ -19,6 +19,7 @@
     "db:up": "docker compose -f infrastructure/docker/docker-compose.yml --env-file .env.example up -d",
     "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
     "db:migrate": "pnpm --filter @camino/api db:migrate",
+    "db:migrate:deploy": "pnpm --filter @camino/api db:migrate:deploy",
     "db:studio": "pnpm --filter @camino/api db:studio"
   },
   "devDependencies": {

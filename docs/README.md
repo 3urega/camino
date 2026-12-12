@@ -130,7 +130,7 @@
   - Riesgos RISK-02-01…08 y plantilla Go/No-Go
   - Batches **BATCH-05…11** (issues definidas en la SPEC; archivos batch al ejecutar)
   - Entregable informe: `docs/evidence/SPEC-02/`
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `execute_issue` (BATCH-05)
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `execute_issue` (BATCH-06)
 
 ---
 
@@ -140,7 +140,8 @@ SPEC-01 batches **completed**. SPEC-02: ver pointer.
 
 | Archivo | Objetivo | Notas |
 |---------|----------|--------|
-| [`BATCH-05.md`](batches/BATCH-05.md) | Spike API OpenAPI + consumo móvil | SPEC-02, **in_progress** |
+| [`BATCH-05.md`](batches/BATCH-05.md) | Spike API OpenAPI + consumo móvil | SPEC-02, **completed** |
+| [`BATCH-06.md`](batches/BATCH-06.md) | Reanimated en Android (RISK-02-02) | SPEC-02, **completed** |
 | [`BATCH-01.md`](batches/BATCH-01.md) | Workspace PNPM, packages compartidos, TypeScript y tooling común | Fundación |
 | [`BATCH-02.md`](batches/BATCH-02.md) | Scaffold `apps/mobile` (Expo), `apps/api` (NestJS), `apps/admin` (Next.js) | Aplicaciones |
 | [`BATCH-03.md`](batches/BATCH-03.md) | Docker Compose + PostgreSQL, Prisma en API, health con DB | Infraestructura |
@@ -160,7 +161,7 @@ SPEC-01 batches **completed**. SPEC-02: ver pointer.
   - Patrón `BATCH-NN.md` (un archivo por batch, contrato en inglés)
   - Reglas de publicación con `gh` y post-cierre
   - Enlaces a skills en `.agents/skills/`
-- **Inventario:** p. ej. [`BATCH-05.md`](issues/BATCH-05.md) (SPEC-02, publicación `pending`).
+- **Inventario:** [`BATCH-05.md`](issues/BATCH-05.md), [`BATCH-06.md`](issues/BATCH-06.md) (SPEC-02).
 
 #### `issues/how-to-build-each-issue.md`
 

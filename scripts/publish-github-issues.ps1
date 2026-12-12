@@ -64,7 +64,7 @@ function Get-IssuesFromMarkdown {
                 SectionBody = $section
             })
     }
-    return $list
+    return @($list.ToArray())
 }
 
 function Test-SectionPublished {
@@ -150,7 +150,7 @@ $gitRoot = (git rev-parse --show-toplevel).TrimEnd('\', '/')
 $repoRelPath = $issuePath.Substring($gitRoot.Length).TrimStart('\', '/')
 
 $raw = [System.IO.File]::ReadAllText($issuePath, [System.Text.UTF8Encoding]::new($false))
-$issues = Get-IssuesFromMarkdown -Raw $raw
+$issues = @(Get-IssuesFromMarkdown -Raw $raw)
 if ($issues.Count -eq 0) {
     throw "No BATCH-NN-ISSUE-XX sections found in $repoRelPath"
 }

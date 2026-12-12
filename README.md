@@ -17,40 +17,123 @@ Documentación: [`docs/`](docs/). Estado del trabajo: [`docs/governance/continui
 
 - Node.js 20+
 - [pnpm](https://pnpm.io/) 9+
-- [Docker](https://www.docker.com/) (PostgreSQL local vía Compose)
+- PostgreSQL: **Docker** (`pnpm db:up`) **o** [Prisma Postgres](https://www.prisma.io/docs/postgres) (sin Docker)
+- **App móvil en Android:** [Android Studio](https://developer.android.com/studio) (emulador AVD) **o** teléfono con [Expo Go](https://expo.dev/go). En Windows no hace falta Xcode.
 
 ## Instalación
 
 ```bash
 pnpm install
-cp .env.example .env
 ```
 
-## Base de datos (desarrollo local)
+## Base de datos
+
+**Sin Docker (recomendado si no tienes Docker):** crea una base en [Prisma Console](https://console.prisma.io/), copia connection strings **pooled** y **direct**, y ponlas en **`apps/api/.env`** (plantilla: [`apps/api/.env.example`](apps/api/.env.example)):
+
+- `DATABASE_URL` → `pooled.db.prisma.io` (API Nest en runtime)
+- `DIRECT_URL` → `db.prisma.io` (migraciones y Studio)
 
 ```bash
+pnpm --filter @camino/api db:generate
+pnpm db:migrate:deploy
+```
+
+**Con Docker local:**
+
+```bash
+cp .env.example .env
 pnpm db:up
 pnpm db:migrate
 ```
 
-Variables en `.env` (ver `.env.example`). `DATABASE_URL` debe apuntar al PostgreSQL del contenedor.
+No definas `DATABASE_URL` a la vez en la raíz y en `apps/api/prisma/.env`; usa **`apps/api/.env`** para Prisma Postgres.
 
-## Arranque
-
-```bash
-pnpm dev:api      # API en http://localhost:3000
-pnpm dev:admin    # Admin en http://localhost:3001
-pnpm dev:mobile   # Expo (Metro)
-```
-
-Health check: `GET http://localhost:3000/health`  
-Swagger: `http://localhost:3000/docs`
-
-Prisma Studio:
+Copia la plantilla si aún no tienes secretos locales:
 
 ```bash
-pnpm db:studio
+# Windows (PowerShell), desde la raíz del monorepo
+Copy-Item apps/api/.env.example apps/api/.env
 ```
+
+## Desarrollo: API + app nativa
+
+Flujo habitual con **dos terminales** en la raíz del monorepo (`camino/`).
+
+### 1. API (NestJS)
+
+```bash
+pnpm dev:api
+```
+
+- URL en el PC: `http://localhost:3000`
+- Health: `http://localhost:3000/health` (espera `database: up` si PostgreSQL está bien configurado)
+- Swagger / spike: `http://localhost:3000/docs` → rutas bajo `/spike/items`
+
+Si `health` muestra la base caída: revisa `apps/api/.env`, ejecuta `pnpm db:migrate:deploy` y que no tengas un `DATABASE_URL` antiguo exportado en la shell del sistema (puede pisar el `.env`).
+
+### 2. Móvil (Expo / React Native)
+
+```bash
+pnpm dev:mobile
+```
+
+Se abre **Metro**. Luego:
+
+| Entorno | Qué hacer |
+|---------|-----------|
+| **Emulador Android** | Abre un AVD en Android Studio → en la terminal de Metro pulsa **`a`** |
+| **Teléfono físico** | Misma Wi‑Fi que el PC → escanea el QR con Expo Go |
+| **Navegador (solo UI web)** | Pulsa **`w`** o `pnpm --filter @camino/mobile web` |
+
+Pestañas de spike (validación SPEC-02): **Home**, **Spike API** (consume la API), **Spike motion** (Reanimated).
+
+#### URL de la API desde el móvil
+
+El móvil **no** usa `localhost` del PC. Configura la base HTTP en la pestaña Spike API o con variable de entorno:
+
+| Desde | Base URL típica |
+|-------|-----------------|
+| Emulador Android | `http://10.0.2.2:3000` (por defecto en la app) |
+| Teléfono en la misma red | `http://<IP-LAN-de-tu-PC>:3000` |
+| Metro web en el PC | `http://localhost:3000` |
+
+Opcional: `apps/mobile/.env` con `EXPO_PUBLIC_API_BASE_URL` (plantilla [`apps/mobile/env.example`](apps/mobile/env.example)). Tras cambiar `.env`, reinicia Metro.
+
+La API usa HTTP en local; en `apps/mobile/app.json` está `android.usesCleartextTraffic` para el emulador/dispositivo.
+
+### 3. Admin (opcional)
+
+```bash
+pnpm dev:admin
+```
+
+Panel en `http://localhost:3001`.
+
+### Todo a la vez
+
+```bash
+pnpm dev
+```
+
+Arranca mobile, API y admin en paralelo (logs mezclados; para depurar suele ser más cómodo terminales separadas).
+
+## Comprobaciones rápidas
+
+```bash
+# API viva
+curl http://localhost:3000/health
+
+pnpm db:studio   # Prisma Studio (usa DIRECT_URL del .env de api)
+```
+
+## Arranque (referencia)
+
+| Comando | Qué levanta |
+|---------|-------------|
+| `pnpm dev:api` | API `:3000` |
+| `pnpm dev:mobile` | Expo Metro |
+| `pnpm dev:admin` | Admin `:3001` |
+| `pnpm dev` | Los tres |
 
 ## Comandos raíz
 

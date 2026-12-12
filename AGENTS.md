@@ -49,7 +49,24 @@ pnpm test
 pnpm build
 ```
 
-5. **Arranque local:** [`README.md`](README.md) — `pnpm db:up`, migraciones, `dev:api` / `dev:admin` / `dev:mobile`.
+5. **Arranque local:** ver sección [Arranque local (dev)](#arranque-local-dev) y [`README.md`](README.md) (detalle para personas).
+
+## Arranque local (dev)
+
+Orden típico para **API + móvil Android** (spikes y producto). Raíz del monorepo; fuente ampliada: [`README.md`](README.md).
+
+| Paso | Comando / acción | Notas |
+|------|------------------|--------|
+| 1 | `pnpm install` | Una vez por clone |
+| 2 | `apps/api/.env` desde [`apps/api/.env.example`](apps/api/.env.example) | Prisma Postgres: `DATABASE_URL` (pooled) + `DIRECT_URL` (direct). Sin Docker: no uses `pnpm db:up` |
+| 3 | `pnpm db:migrate:deploy` | Tras cambiar schema o primer arranque |
+| 4 | `pnpm dev:api` | `:3000`, `/health`, `/docs`, `/spike/items` |
+| 5 | `pnpm dev:mobile` → **`a`** (emulador) o Expo Go | Spike: tab **Spike API** en `apps/mobile/app/(tabs)/` |
+| 6 | Base URL en móvil | Emulador: `http://10.0.2.2:3000`; físico: IP LAN del PC. Ver `apps/mobile/lib/api-base-url.ts`, `env.example` |
+
+**Admin:** `pnpm dev:admin` (`:3001`). **Todo:** `pnpm dev` (logs mezclados).
+
+**Problemas frecuentes:** `DATABASE_URL` vieja en la shell del SO; emulador sin AVD abierto; móvil apuntando a `localhost` en lugar de `10.0.2.2` o IP LAN. Evidencia spikes móvil/API: `docs/evidence/SPEC-02/batch-05/`.
 
 ## Caché de contexto (agentes)
 
@@ -81,6 +98,7 @@ Archivo: [`docs/governance/continuity/WORKING-CONTEXT.md`](docs/governance/conti
 | **Contenido del programa 1** (inventario) | `DOC-03.1.md` | §3 organización, §4 inventario masivo, §5 días pendientes, §7 decisiones |
 | **Elegir stack / arquitectura** | `STACK-TECNOLOGICO-….md` | §4 stack, §5 arquitectura lógica, §6 monorepo, §12 spike validación |
 | **Monorepo ya creado** (qué hay) | `INFORME-INICIALIZACION-MONOREPO.md` | Apps, versiones, comandos, decisiones, §6 pendiente |
+| **Arrancar API + móvil en dev** | `README.md` § Desarrollo + § Arranque local (dev) aquí | `dev:api`, `dev:mobile`, URL `10.0.2.2`, `.env` en `apps/api` |
 | **Ingeniería** (índice) | `03-engineering/README.md` | Enlace SPEC-01, stack, nota `requisitos-cliente` |
 | **Efectos visuales / Skia** | Repo hermano `../visual-lab/` | `visual-lab/docs/PORTABILITY-POLICY.md`, `INTEGRATING-INTO-CAMINO.md` |
 | **Crear issues de un batch** | `docs/issues/how-to-build-each-issue.md` + `.agents/skills/create-batch-issues/` | Guía paso 1; skill + `issue-contract.md` |
@@ -164,7 +182,7 @@ docs/
 ```
 camino/                               # Monorepo (este repo)
 ├── AGENTS.md                         # Este archivo
-├── README.md                         # Arranque pnpm, docker, dev apps
+├── README.md                         # Arranque: BD, dev:api / dev:mobile / admin, URLs móvil↔API
 ├── apps/
 │   ├── mobile/                       # Expo 58, RN — producto MVP Android
 │   ├── api/                          # NestJS + Prisma + health

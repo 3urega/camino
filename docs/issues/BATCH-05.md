@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-05-ISSUE-01 Spike OpenAPI endpoints
-- [ ] BATCH-05-ISSUE-02 Mobile spike screen consumes API
+- [x] BATCH-05-ISSUE-02 Mobile spike screen consumes API
 
 ## BATCH-05-ISSUE-01 Spike OpenAPI endpoints
 
@@ -55,7 +55,7 @@ From monorepo root: `pnpm --filter @camino/api test` (including new e2e if added
 
 ## BATCH-05-ISSUE-02 Mobile spike screen consumes API
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-02
 - Batch: BATCH-05
 - Depends on: BATCH-05-ISSUE-01
@@ -79,9 +79,9 @@ None
 
 ### Acceptance criteria
 
-- [ ] Successful response from spike GET is visible on screen when API is reachable on the device network.
-- [ ] With API stopped or wrong host, user sees a non-crashing error message.
-- [ ] Evidence note added under `docs/evidence/SPEC-02/batch-05/` describing device and URL used.
+- [x] Successful response from spike GET is visible on screen when API is reachable on the device network.
+- [x] With API stopped or wrong host, user sees a non-crashing error message.
+- [x] Evidence note added under `docs/evidence/SPEC-02/batch-05/` describing device and URL used.
 
 ### Verification
 
