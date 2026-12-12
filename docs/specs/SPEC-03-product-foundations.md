@@ -3,9 +3,9 @@
 | Campo | Valor |
 |-------|--------|
 | **Identificador** | SPEC-03 |
-| **Estado** | **Draft** |
+| **Estado** | **Approved** |
 | **Etapa** | STAGE-03 |
-| **Aprobación** | *pendiente — revisar y aprobar explícitamente antes de `/next-batch`* |
+| **Aprobación** | 2026-12-12 (responsable proyecto) |
 | **Referencias** | [GLOBAL-PLAN](../planning/GLOBAL-PLAN.md) v0.3 §3, [STAGE-03](../planning/stages/STAGE-03.md), [PROJECT-STATE](../governance/continuity/PROJECT-STATE.md), [CLOSURE-REPORT SPEC-02](../evidence/SPEC-02/CLOSURE-REPORT.md), [DOC-06](../02-architecture/DOC-06-arquitectura-tecnica-v0.1.md), [APPLICATION-CATALOG](../02-architecture/APPLICATION-CATALOG.md) |
 
 ## Propósito
@@ -117,7 +117,7 @@ Al cerrar SPEC-03 (y STAGE-03):
 
 | Batch | Objetivo | Documento | Estado |
 |-------|----------|-----------|--------|
-| BATCH-12 | Sistema visual RN (tokens, componentes, tema, motion) | *por generar* | planned |
+| BATCH-12 | Sistema visual RN (tokens, componentes, tema, motion) | [BATCH-12](../batches/BATCH-12.md) | in_progress |
 | BATCH-13 | Política y pipeline multimedia + asset E2E prueba | *por generar* | planned |
 | BATCH-14 | Modelo contenido, contracts, API lectura, seed mínimo | *por generar* | planned |
 | BATCH-15 | Shell app: nav, API client, persistencia, caché, estados | *por generar* | planned |

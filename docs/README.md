@@ -134,14 +134,14 @@
 
 #### `SPEC-03-product-foundations.md`
 
-- **Estado:** **Draft** (2026-12-12) — requiere aprobación humana antes de batches
+- **Estado:** **Approved** (2026-12-12)
 - **Etapa:** STAGE-03 (fundamentos de producto)
 - **Qué es:** Capa transversal antes de Muladhara: diseño RN, multimedia, contenido/API, shell móvil — no 21×4 ni Home producto final
 - **Buscar aquí:**
   - Pilares → batches **BATCH-12…16** (visual, media, contenido, infra app, integración)
   - Decisiones DF-03-01…04; criterios de aceptación
   - Exclusiones (STAGE-04 Muladhara)
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → SPEC-03 **draft** / `approve_spec`
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → BATCH-12 / `execute_issue`
 
 ---
 

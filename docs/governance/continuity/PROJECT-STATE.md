@@ -8,22 +8,20 @@ current:
   stage_document: docs/planning/stages/STAGE-03.md
   spec_id: SPEC-03
   spec_document: docs/specs/SPEC-03-product-foundations.md
-  batch_id: null
-  batch_document: null
-  issue_id: null
-  issue_document: null
-  next_action: approve_spec
+  batch_id: BATCH-12
+  batch_document: docs/batches/BATCH-12.md
+  issue_id: BATCH-12-ISSUE-01
+  issue_document: docs/issues/BATCH-12.md
+  next_action: execute_issue
 status:
   stage: in_progress
-  spec: draft
-  batch: null
-  issue: null
+  spec: approved
+  batch: in_progress
+  issue: pending
 ```
 
-**STAGE-02** — **completada.** [**SPEC-02**](../../specs/SPEC-02-stack-validation-spike.md) **COMPLETED** (veredicto global **GO**).
+**SPEC-03** — **Approved** (2026-12-12).
 
-**Etapa activa:** **STAGE-03** — fundamentos de producto.
+**Batch activo:** [**BATCH-12**](../../batches/BATCH-12.md) — sistema visual RN. **Issue activa:** **BATCH-12-ISSUE-01** (tokens, tema, motion).
 
-**SPEC activa:** [**SPEC-03**](../../specs/SPEC-03-product-foundations.md) — estado **Draft**. Batches previstos **BATCH-12 … BATCH-16** (archivos batch aún no generados).
-
-**Siguiente paso:** revisar y **aprobar** SPEC-03 explícitamente; después `/next-batch` para BATCH-12.
+**Siguiente paso:** `/next-issue` para implementar ISSUE-01. Si GitHub falló al publicar, `/publish-github-issues 12`.
