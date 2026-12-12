@@ -56,7 +56,8 @@ Contrato formal: [issue-contract.md](../../.agents/skills/create-batch-issues/re
 |---------|-------|------|-------------|
 | [`BATCH-05.md`](BATCH-05.md) | BATCH-05 API OpenAPI + móvil | SPEC-02 | `published` ([#1](https://github.com/3urega/camino/issues/1), [#2](https://github.com/3urega/camino/issues/2)) |
 | [`BATCH-06.md`](BATCH-06.md) | BATCH-06 Reanimated Android | SPEC-02 | `published` ([#3](https://github.com/3urega/camino/issues/3) cerrada) |
-| [`BATCH-07.md`](BATCH-07.md) | BATCH-07 Skia Home + actividad | SPEC-02 | `published` ([#4](https://github.com/3urega/camino/issues/4), [#5](https://github.com/3urega/camino/issues/5)) |
+| [`BATCH-07.md`](BATCH-07.md) | BATCH-07 Skia Home + actividad | SPEC-02 | `published` ([#4](https://github.com/3urega/camino/issues/4), [#5](https://github.com/3urega/camino/issues/5) cerradas) |
+| [`BATCH-08.md`](BATCH-08.md) | BATCH-08 Audio + vídeo | SPEC-02 | `published` ([#6](https://github.com/3urega/camino/issues/6), [#7](https://github.com/3urega/camino/issues/7)) |
 
 ## Publicar en GitHub
 

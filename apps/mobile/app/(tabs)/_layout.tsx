@@ -100,6 +100,23 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="spike-audio"
+        options={{
+          title: 'Spike audio',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'speaker.wave.2',
+                android: 'code',
+                web: 'code',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="skia-activity"
         options={{
           title: 'Skia Act.',

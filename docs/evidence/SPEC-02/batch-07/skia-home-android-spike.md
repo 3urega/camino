@@ -19,14 +19,11 @@ Skia usa módulo nativo: preferible **development build** / emulador con binario
 
 | Campo | Valor |
 |-------|--------|
-| Fecha | |
-| Entorno | Emulador / dispositivo físico / Expo Go |
-| Marca y modelo | |
-| Android (API) | |
-| Duración observada | 1–2 min |
-| Legibilidad texto sobre fondo | OK / difícil |
-| Subjetivo (fluido / jank / crash al abrir) | |
-| **Go/No-Go** RISK-02-03 (Home Skia) | Go / Go with conditions / No-Go |
+| Fecha | 2026-12-12 |
+| Entorno | Android (sesión validación responsable proyecto) |
+| Legibilidad texto sobre fondo | OK |
+| Subjetivo (fluido / jank / crash al abrir) | Fluido; sin crash |
+| **Go/No-Go** RISK-02-03 (Home Skia) | **Go** |
 
 ## Pasos
 

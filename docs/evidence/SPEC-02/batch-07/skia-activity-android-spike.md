@@ -16,17 +16,17 @@
 
 | Campo | Valor |
 |-------|--------|
-| Fecha | |
-| Entorno | Emulador / dispositivo físico |
-| Legibilidad núcleo con fondo atenuado | OK / difícil |
-| Transición atenuar/aclarar | fluida / jank |
-| **Go/No-Go** RISK-02-03 (política Skia global) | Go / Go with conditions / No-Go |
+| Fecha | 2026-12-12 |
+| Entorno | Android (validación responsable proyecto) |
+| Legibilidad núcleo con fondo atenuado | OK |
+| Transición atenuar/aclarar | Fluida |
+| **Go/No-Go** RISK-02-03 (política Skia global) | **Go** |
 
 ## Política RISK-02-03 (tras Home + Actividad)
 
 | Escenario | Decisión | Plan B si No-Go |
 |-----------|----------|-----------------|
-| Home Skia + Actividad Skia | _(rellenar)_ | Imagen estática WebP + overlays RN (SPEC-02) |
+| Home Skia + Actividad Skia | **Go** (Skia viable en `apps/mobile` para STAGE-03) | WebP + overlays RN (no requerido) |
 
 ## Pasos
 
