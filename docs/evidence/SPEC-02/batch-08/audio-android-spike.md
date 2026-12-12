@@ -2,7 +2,7 @@
 
 ## Código
 
-- Pantalla: `apps/mobile/app/(tabs)/spike-audio.tsx`
+- Pantalla: `apps/mobile/app/(tabs)/spikes/spike-audio.tsx` — **Spikes** → **Spike audio**
 - Dependencia: `expo-audio` (~58.x)
 - URL de prueba: `apps/mobile/lib/spike-audio-url.ts` → MDN cc0 sample (HTTPS)
 

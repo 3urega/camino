@@ -13,8 +13,6 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
         headerShown: useClientOnlyValue(false, true),
       }}>
       <Tabs.Screen
@@ -49,98 +47,14 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="spikes"
         options={{
-          title: 'Spike API',
+          title: 'Spikes',
+          headerShown: false,
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="reanimated"
-        options={{
-          title: 'Spike motion',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'waveform.path',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="skia-home"
-        options={{
-          title: 'Skia Home',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'paintpalette',
-                android: 'brush',
-                web: 'brush',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="spike-video"
-        options={{
-          title: 'Spike video',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'play.rectangle',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="spike-audio"
-        options={{
-          title: 'Spike audio',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'speaker.wave.2',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="skia-activity"
-        options={{
-          title: 'Skia Act.',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'sun.max',
+                ios: 'flask',
                 android: 'code',
                 web: 'code',
               }}

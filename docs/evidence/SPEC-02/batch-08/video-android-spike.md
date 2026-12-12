@@ -2,7 +2,7 @@
 
 ## Código
 
-- Pantalla: `apps/mobile/app/(tabs)/spike-video.tsx`
+- Pantalla: `apps/mobile/app/(tabs)/spikes/spike-video.tsx` — **Spikes** → **Spike video**
 - Dependencia: `expo-video` (~58.x)
 - URL válida: `apps/mobile/lib/spike-video-url.ts` → `ForBiggerBlazes.mp4` (Google sample bucket, HTTPS)
 - URL inválida (toggle): `SPIKE_INVALID_VIDEO_URL` — debe mostrar `status: error` sin crash
