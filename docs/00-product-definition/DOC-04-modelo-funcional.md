@@ -29,7 +29,7 @@ Esta versión adopta la nueva organización documental del catálogo de programa
 | **DOC-04 — Modelo funcional** | **Describe las capacidades y el comportamiento de la aplicación.** |
 | DOC-05 — Modelo de información | Definirá los datos y sus relaciones. |
 | DOC-06 — Arquitectura técnica | Definirá la solución técnica y sus componentes. |
-| DOC-07 — Experiencia e interacción | Desarrollará la experiencia de uso y la interacción. |
+| DOC-07 — Experiencia e interacción | Define navegación, pantallas, patrones UX y criterios de experiencia (`DOC-07-experiencia-e-interaccion.md`). |
 
 DOC-04 debe ser coherente con DOC-01, DOC-02, DOC-03.1 y los documentos específicos de programa (DOC-03.1 a DOC-03.7). Si estos documentos no permiten determinar un comportamiento, se registrará como pendiente en lugar de inventar una regla.
 

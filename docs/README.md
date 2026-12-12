@@ -1,0 +1,346 @@
+# Documentación — Camino de Conciencia
+
+Índice exhaustivo del contenido bajo `docs/`. Para navegación rápida de agentes, ver también [`../AGENTS.md`](../AGENTS.md).
+
+**Estado vivo del proyecto:** [`governance/continuity/PROJECT-STATE.md`](governance/continuity/PROJECT-STATE.md) (etapa, SPEC, batch, `next_action`).
+
+**Caché agente (corto plazo):** [`governance/continuity/WORKING-CONTEXT.md`](governance/continuity/WORKING-CONTEXT.md) — contexto para tareas inminentes; no fuente de verdad; el agente debe **reemplazar** el snapshot si está desalineado u obsoleto.
+
+**Metodología de trabajo:** [`eurega/PROJECT_DOCUMENTATION_FRAMEWORK_v1.1.md`](eurega/PROJECT_DOCUMENTATION_FRAMEWORK_v1.1.md) — Planning → SPEC → BATCH → ISSUE.
+
+---
+
+## Mapa por capas
+
+```text
+                    ┌─────────────────────────┐
+                    │   PROJECT-STATE (YAML)   │
+                    └───────────┬─────────────┘
+                                │
+         ┌──────────────────────┼──────────────────────┐
+         ▼                      ▼                      ▼
+  planning/              specs/ + batches/     00-product-definition/
+  GLOBAL-PLAN            ejecución técnica       qué es el producto
+         │                      │                      │
+         └──────────────────────┼──────────────────────┘
+                                ▼
+              01-domain/ + 02-architecture/ + 03-engineering/
+              modelo información   stack          hecho / arranque
+                                │
+                    design/ (artefactos UX/UI, independiente)
+```
+
+**Definición vs diseño:** [`00-product-definition/DOC-07-experiencia-e-interaccion.md`](00-product-definition/DOC-07-experiencia-e-interaccion.md) norma la experiencia; [`design/`](design/README.md) aloja mockups, propuestas PDF, wireframes y design system.
+
+| Capa | Carpeta | Pregunta que responde |
+|------|---------|------------------------|
+| Gobierno | `governance/` | ¿En qué pieza de trabajo estamos ahora? |
+| Método | `eurega/` | ¿Cómo se escribe y ejecuta documentación? |
+| Plan | `planning/` | ¿Qué etapas técnicas vienen? |
+| Ejecución | `specs/`, `batches/` | ¿Qué se entregó en la cimentación? |
+| Producto | `00-product-definition/` | ¿Qué es Camino, pedagogía, programas? |
+| Dominio | `01-domain/` | ¿Qué información existe en el negocio? |
+| Arquitectura | `02-architecture/` | ¿Con qué tecnología y estructura? |
+| Ingeniería | `03-engineering/` | ¿Qué hay montado en el repo hoy? |
+| Agentes | `skills/` | ¿Cómo formatear skills? |
+
+---
+
+## Documentos por carpeta
+
+### `governance/continuity/`
+
+#### `PROJECT-STATE.md`
+
+- **Qué es:** Puntero único de continuidad (YAML + nota breve).
+- **Buscar aquí:** `current.stage_id`, `spec_id`, `batch_id`, `issue_id`, rutas a documentos activos; `status.*`; `next_action`.
+- **Estado actual (referencia):** STAGE-01 y SPEC-01 completados; siguiente acción típica `plan_next_stage` hasta que se actualice el pointer.
+
+#### `WORKING-CONTEXT.md`
+
+- **Qué es:** Caché operativa para agentes — snapshot de la **tarea inminente** (orden de lectura, rutas, hechos con origen, pendientes).
+- **Buscar aquí:** bloque «Snapshot activo» (`valid_until`, `alineado_con`, `invalidar_si`); secciones «Leer en este orden», «Evitar releer», «Pendiente inmediato».
+- **Reglas:** subordinado a `PROJECT-STATE` y a los DOC; al usarlo, si el contenido no encaja con el pointer actual, **borrar y reescribir** el snapshot (sin acumular historial). Ver [`AGENTS.md`](../AGENTS.md) § «Caché de contexto».
+- **No usar para:** decisiones formales ni contenido que deba vivir en SPEC, batch, ADR o DOC de producto/dominio.
+
+---
+
+### `eurega/`
+
+#### `PROJECT_DOCUMENTATION_FRAMEWORK_v1.1.md`
+
+- **Qué es:** Marco documental Eurega v1.1 para proyectos software.
+- **Buscar aquí:**
+  - §1–2 principios y arquitectura del sistema documental
+  - §3–4 Planning global y de etapa
+  - §5 SPEC (alcance, criterios)
+  - §6 BATCH (lotes ejecutables)
+  - §7 ISSUE y ejecución
+  - §8 Pointer y estado (`PROJECT-STATE`)
+  - §9 Comandos `/next-*`
+  - §14–15 estados y trazabilidad
+  - §16 organización del repositorio
+  - §17 gobierno y continuidad
+  - §23 resumen operativo
+
+---
+
+### `planning/`
+
+#### `GLOBAL-PLAN.md`
+
+- **Estado:** v0.2 (2025-12-11) — producto entregable y etapas STAGE-01…08
+- **Qué es:** Planning global (Framework §3); fija MVP interno y horizonte post-entrega.
+- **Buscar aquí:**
+  - §1 **producto entregable** (7×21×4, APK interno, sin tienda, sin cuenta, Home+actividad, API+local)
+  - §3 tabla **STAGE-01** (completed) … **STAGE-05** (APK) → **STAGE-06** tabs → **07** cuenta → **08** tienda
+  - §4 riesgos; §5 siguiente paso (SPEC-02 / STAGE-02)
+- **No confundir:** STAGE-0N (técnico) ≠ etapa pedagógica del recorrido (producto).
+
+---
+
+### `specs/`
+
+#### `SPEC-01-monorepo-foundation.md`
+
+- **Estado:** Completed
+- **Etapa:** STAGE-01
+- **Qué es:** Especificación de la cimentación del monorepo (sin negocio).
+- **Buscar aquí:**
+  - Propósito y resultado observable (PNPM, 3 apps, Docker, Prisma, health, CI)
+  - Alcance / exclusiones (sin usuarios, programas, CRUD editorial)
+  - Tabla de batches BATCH-01…04
+  - 14 criterios de aceptación
+  - Detalle: arquitectura objetivo, organización dominio en API, restricción 0 €/mes
+- **Referencias cruzadas:** stack, framework, `requisitos-cliente` (contexto no confirmado)
+
+---
+
+### `batches/`
+
+Lotes de SPEC-01. Todos **completed** salvo que el pointer indique otro trabajo activo.
+
+| Archivo | Objetivo | Notas |
+|---------|----------|--------|
+| [`BATCH-01.md`](batches/BATCH-01.md) | Workspace PNPM, packages compartidos, TypeScript y tooling común | Fundación |
+| [`BATCH-02.md`](batches/BATCH-02.md) | Scaffold `apps/mobile` (Expo), `apps/api` (NestJS), `apps/admin` (Next.js) | Aplicaciones |
+| [`BATCH-03.md`](batches/BATCH-03.md) | Docker Compose + PostgreSQL, Prisma en API, health con DB | Infraestructura |
+| [`BATCH-04.md`](batches/BATCH-04.md) | Smoke tests, GitHub Actions CI, README raíz | Validación |
+
+**Issues:** los batches referencian desglose en `docs/issues/` cuando exista; generación vía skill `.agents/skills/create-batch-issues/`.
+
+---
+
+### `02-architecture/`
+
+#### `STACK-TECNOLOGICO-CAMINO-DE-CONCIENCIA.md`
+
+- **Estado:** Propuesto para aprobación v1.0 (dic. 2026)
+- **Qué es:** Decisión arquitectónica de stack y plataforma.
+- **Buscar aquí:**
+  - §1 objetivo y presupuesto 0 €/mes
+  - §2 contexto funcional (7 programas × 21 días × 4 modalidades; reconciliación pendiente con modelo niveles/pruebas)
+  - §3 principios (software libre, local-first, límites cloud)
+  - §4 stack seleccionado (Expo/RN, Nest, CMS, BD, etc.)
+  - §5 arquitectura lógica
+  - §6 estructura inicial del monorepo
+  - §7 infra y costes
+  - §8 contenido y versionado
+  - §9 seguridad y privacidad
+  - §10 descartados / aplazados
+  - §11 riesgos y pendientes
+  - **§12 validación técnica antes del producto completo** (spike STAGE-02)
+  - §13 decisión propuesta
+
+---
+
+### `03-engineering/`
+
+#### `README.md`
+
+- Índice de ingeniería; enlace a SPEC-01 y stack.
+- **Aviso:** materiales en `docs/requisitos-cliente/` no migrados — no son requisitos confirmados.
+
+#### `INFORME-INICIALIZACION-MONOREPO.md`
+
+- **Fecha:** 2025-12-10 post SPEC-01
+- **Buscar aquí:**
+  - §1 estructura monorepo (`apps/*`, `packages/*`, `infrastructure/docker`)
+  - §2 versiones (Expo 58, RN 0.88, Nest 10, Next 16, Prisma 6…)
+  - §3 comandos (`pnpm db:up`, migrate, dev:*)
+  - §4 qué se probó en entorno agente (límites Docker)
+  - §5 decisiones (dominio solo API, admin puerto 3001, probe Prisma)
+  - §6 pendiente (spike stack, planning siguiente etapa)
+
+---
+
+### `00-product-definition/`
+
+Documentos de **producto y contenido**. Numeración DOC-0X alineada con el catálogo en evolución.
+
+#### `descripcion-principal.md` (documento fundacional, ~DOC-01)
+
+- **Qué es:** Visión y alcance general del producto.
+- **Buscar aquí:**
+  - §2 visión del producto
+  - §3 principios fundamentales
+  - §4 estructura del recorrido (programas, jornadas)
+  - §5 modalidades de aprendizaje
+  - §6 estructura pedagógica de una jornada
+  - §7 progresión
+  - §8–9 experiencia audiovisual y meditaciones
+  - §10 diario y seguimiento
+  - §11 personalización
+  - §12–13 seguridad y privacidad
+  - **§14 alcance funcional inicial (MVP)**
+  - **§15 exclusiones iniciales**
+  - §19 decisiones pendientes de desarrollo
+  - §20 documentación de referencia
+
+#### `modelo-pedagogico.md` (**DOC-02**)
+
+- **Qué es:** Modelo pedagógico y editorial.
+- **Buscar aquí:**
+  - §3 principios (progresión, experiencia, pluralidad, autonomía, vida cotidiana)
+  - §4 cuatro modalidades (principiante → experta) y comparativa
+  - **§5 estructura editorial de una lección diaria** (objetivo, enseñanza, práctica, reflexión, YO SOY, cierre)
+  - §6–7 organización por modalidad y duraciones
+  - §8 fuentes filosóficas y chakras
+  - §9 ejercicios y meditaciones; seguridad
+  - §10 escritura personal y **privacidad del diario**
+  - §11 preparación de contenidos para **audio**
+
+#### `DOC-04-modelo-funcional.md`
+
+- **Estado:** Borrador v0.3
+- **Qué es:** Capacidades y comportamiento de la aplicación (sin UI ni implementación).
+- **Buscar aquí:**
+  - §6 capacidades (programas, itinerario, profundidad, lecciones, prácticas, diario, retos, progreso, multimedia, perfil)
+  - **§7 flujos funcionales** (comenzar, día, meditación, completar, etc.)
+  - §8 reglas funcionales
+  - §9 estados y transiciones
+  - **§10 consideraciones MVP**
+  - §11 decisiones pendientes
+  - §14 trazabilidad a otros DOCs
+- **Relación:** DOC-03.x programas; DOC-03.1 = Muladhara como referencia.
+
+#### `DOC-07-experiencia-e-interaccion.md`
+
+- **Estado:** Borrador v0.1 (dic. 2026) — primera versión para revisión
+- **Qué es:** Experiencia de usuario, navegación, pantallas y patrones de interacción (Android); traduce DOC-04 a UX sin arquitectura ni modelo físico de datos.
+- **Buscar aquí:**
+  - §3 estados de madurez (Confirmado, Referencia de diseño, Propuesto, Pendiente)
+  - §4 principios de experiencia (contemplativo, autonomía, sin gamificación de presión)
+  - **§5 arquitectura de navegación**
+  - **§6 Home** y **§7 experiencia / actividad** (pilares aceptados por cliente)
+  - §8 universo visual y lenguaje audiovisual
+  - §9 estados y representación del progreso
+  - §10–§11 accesibilidad y rendimiento percibido
+  - §12 criterios de validación UX; **§13 pendientes**
+  - §14 referencias de diseño → artefactos en [`design/proposals/v1.2/`](design/proposals/v1.2/README.md)
+- **Relación:** depende de DOC-01…DOC-05; complementa DOC-04 (funcional sin UI detallada). Mockups y PDFs en **`design/`**, no en este DOC.
+
+#### `DOC-03.1.md` (**Programa 1 — Muladhara**; fichero grande ~6000 líneas)
+
+- **Estado:** Borrador v0.7 — 21 días recibidos, validación editorial global pendiente
+- **Qué es:** Inventario y definición del primer programa (chakra Muladhara, 21 días, 4 modalidades).
+- **Buscar aquí:**
+  - §1 propósito (no inventar días pendientes)
+  - §2 identidad, objetivo, marco simbólico
+  - §3 organización de los 21 días
+  - **§4 inventario de contenido recibido** (cuerpo principal del archivo)
+  - §5 días aún no recibidos
+  - §6 criterios de gestión del contenido
+  - §7 decisiones y cuestiones pendientes
+  - §8 criterios de finalización del programa
+- **Navegación:** para visión global no leer §4 entero; usar búsqueda por día o modalidad.
+
+---
+
+### `design/`
+
+Artefactos de **diseño visual e interacción** (evolución y versiones propias). Índice: [`design/README.md`](design/README.md).
+
+#### `design/proposals/v1.2/`
+
+- **Qué es:** Propuestas originales del cliente (conjunto v1.2 referenciado en DOC-07 §14).
+- **Buscar aquí:** [`proposals/v1.2/README.md`](design/proposals/v1.2/README.md) — tabla identificador DOC-07 ↔ PDF en disco.
+- **En repo:** Home y Pantalla de Actividad (PDF sin alterar); Muladhara pendiente de fichero.
+
+Subcarpetas previstas (`wireframes/`, `design-system/`, …) — ver [`design/README.md`](design/README.md).
+
+---
+
+### `01-domain/`
+
+#### `DOC-05-modelo-de-informacion.md`
+
+- **Estado:** Borrador v0.2
+- **Qué es:** Modelo **conceptual** de información (no Prisma ni tablas).
+- **Buscar aquí:**
+  - §4 vista general del modelo
+  - §5 recorrido: programa, unidad, etapa pedagógica
+  - §6 contenido editorial: contenido pedagógico, nivel de profundidad, bloque, actividad
+  - §7 recursos multimedia
+  - §8 persona usuaria: usuario, progreso, reflexión, preferencias
+  - §9 relaciones conceptuales
+  - **§10 separación contenido editorial vs datos de uso**
+  - §11 identificación y versionado conceptual
+  - §12 cuestiones pendientes
+  - §13 criterios de revisión del documento
+
+---
+
+### `skills/`
+
+#### `skills-frontmatter.md`
+
+- Estándar YAML de skills (name kebab-case, description, metadata Codely).
+- Uso: al crear skills en `.agents/skills/`.
+
+---
+
+## Relaciones entre documentos clave
+
+| Si necesitas… | Empieza por… | Luego… |
+|---------------|--------------|--------|
+| Pantallas, navegación y UX mobile | DOC-07 | DOC-04 §6–7 (capacidades) |
+| Mockups y propuestas visuales | design/ (§ proposals) | DOC-07 §14 enlaces |
+| Redactar una feature de app | DOC-04 §6–7 | DOC-05 entidades |
+| Modelar API/BD | DOC-05 | DOC-04 reglas §8 |
+| Escribir/copy de un día | modelo-pedagogico §5 | DOC-03.1 §4 |
+| Decidir alcance MVP | descripcion-principal §14–15 | DOC-04 §10 |
+| Montar entorno dev | INFORME-INICIALIZACION §3 | README raíz repo |
+| Siguiente trabajo técnico | PROJECT-STATE | GLOBAL-PLAN STAGE-02+ |
+| Reanudar sesión agente (ahorro tokens) | PROJECT-STATE | WORKING-CONTEXT si alineado; si no, reescribir snapshot |
+
+---
+
+## Fuera de `docs/` pero relacionado
+
+| Ubicación | Contenido |
+|-----------|-----------|
+| [`../README.md`](../README.md) | Arranque monorepo, scripts pnpm |
+| [`../AGENTS.md`](../AGENTS.md) | Router agentes, árbol resumido, mantenimiento de índices |
+| [`../.agents/skills/`](../.agents/skills/) | Skills (p. ej. create-batch-issues) |
+| `docs/requisitos-cliente/` | Entrada cliente (**no confirmada** hasta migración) |
+| Repo hermano `../visual-lab/` | Preproducción visual Skia; `visual-lab/docs/PORTABILITY-*.md` |
+
+---
+
+## Mantenimiento de este índice
+
+Cada cambio en `docs/` que añada, renombre o elimine documentos debe actualizar:
+
+1. **Este archivo** (`docs/README.md`) — entradas, tablas y relaciones.
+2. [`../AGENTS.md`](../AGENTS.md) — router, árbol y matriz si aplica.
+
+Ver sección **Mantenimiento documental** en `AGENTS.md`.
+
+---
+
+## Historial del índice
+
+| Fecha | Cambio |
+|-------|--------|
+| 2026-12-11 | Creación del README exhaustivo de `docs/` |

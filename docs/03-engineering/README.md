@@ -2,6 +2,8 @@
 
 Procedimientos de desarrollo, estándares e infraestructura local.
 
+Índice general de documentación: [`../README.md`](../README.md).
+
 ## Especificaciones ejecutables
 
 - [SPEC-01 — Cimentación del monorepo](../specs/SPEC-01-monorepo-foundation.md)

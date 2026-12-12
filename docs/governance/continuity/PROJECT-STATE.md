@@ -12,7 +12,7 @@ current:
   batch_document: null
   issue_id: null
   issue_document: null
-  next_action: plan_next_stage
+  next_action: plan_stage_02
 status:
   stage: completed
   spec: completed
@@ -20,4 +20,4 @@ status:
   issue: null
 ```
 
-SPEC-01 (cimentación del monorepo) completada. Ver [informe de inicialización](../../03-engineering/INFORME-INICIALIZACION-MONOREPO.md).
+SPEC-01 (cimentación del monorepo) completada. GLOBAL-PLAN v0.2 define entregable y STAGE-01…08. Siguiente: planning/SPEC **STAGE-02** (spike). Ver [GLOBAL-PLAN](../../planning/GLOBAL-PLAN.md) §5.

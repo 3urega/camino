@@ -33,7 +33,7 @@ diseño técnico posterior.
 | DOC-04 — Modelo funcional | Describe las capacidades y el comportamiento de la aplicación. |
 | **DOC-05 — Modelo de información** | **Identifica la información que esas capacidades necesitan gestionar y sus relaciones.** |
 | DOC-06 — Arquitectura técnica | Definirá cómo se implementará técnicamente la solución. |
-| DOC-07 — Experiencia e interacción | Desarrollará la experiencia de uso y la interacción. |
+| DOC-07 — Experiencia e interacción | Experiencia de uso e interacción (`../00-product-definition/DOC-07-experiencia-e-interaccion.md`). |
 
 DOC-05 debe derivarse de las necesidades descritas en DOC-01 y DOC-04,
 respetar el modelo editorial de DOC-02, utilizar DOC-03 como catálogo
