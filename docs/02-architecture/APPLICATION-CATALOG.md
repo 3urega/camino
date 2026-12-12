@@ -167,8 +167,10 @@ Referencia funcional; distinguir de lo **existente** / **validado** en §5.4.
 |---|---|---|
 | Proyecto Expo / Router | **Existente** | `apps/mobile/` |
 | Pantalla Home producto | **Existente** (placeholder) | `app/(tabs)/index.tsx` — no implementa recorrido |
-| Spike API (RISK-02-01) | **Existente** | `app/(tabs)/two.tsx`, `lib/spike-api.ts` |
-| Spike Reanimated (RISK-02-02) | **Existente** | `app/(tabs)/reanimated.tsx` |
+| Hub spikes SPEC-02 | **Existente** | `app/(tabs)/spikes/` (stack; pestaña **Spikes**) |
+| Spike API (RISK-02-01) | **Existente** | `app/(tabs)/spikes/two.tsx`, `lib/spike-api.ts` |
+| Spike Reanimated (RISK-02-02) | **Existente** | `app/(tabs)/spikes/reanimated.tsx` |
+| Spike AV (RISK-02-04) | **Validado** | `spikes/spike-audio.tsx`, `spikes/spike-video.tsx` — **GO** batch-08 |
 | Consumo API dominio pedagógico | — | **Planificado** |
 | Persistencia local progreso/diario | — | **Hipótesis pendiente** (tecnología no decidida; BATCH-09 SPEC-02 acotado) |
 | Skia / fondos DOC-07 | — | **Hipótesis pendiente**; BATCH-07 |
@@ -344,7 +346,7 @@ Capa de presentación (formularios, vistas). Reglas de negocio de dominio **plan
 | BATCH-05 | RISK-02-01 | API + Spike API | Completado | **GO** | `batch-05/` |
 | BATCH-06 | RISK-02-02 | Spike motion | Completado | **GO** | `batch-06/` |
 | BATCH-07 | RISK-02-03 | Spike Skia Home + actividad | Completado | **GO** | `batch-07/`, `skia-*.tsx` |
-| BATCH-08 | RISK-02-04 | Spike audio (+ vídeo alcance SPEC) | Completado | **GO** | `batch-08/`, `spike-audio.tsx` |
+| BATCH-08 | RISK-02-04 | Spike audio + vídeo | Completado | **GO** | `batch-08/`, `spikes/spike-audio.tsx`, `spikes/spike-video.tsx` |
 | BATCH-09 | RISK-02-05 | Offline mínimo (spike) | Completado | **GO** | CLOSURE-REPORT (deuda carpeta) |
 | BATCH-10 | RISK-02-06 | API Nest + Prisma | Completado | **GO** | CLOSURE-REPORT + `apps/api` |
 | BATCH-11 | RISK-02-07 | Hosting opcional | Completado (opcional) | **GO** | CLOSURE-REPORT |

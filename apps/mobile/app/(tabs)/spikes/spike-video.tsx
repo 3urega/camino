@@ -51,7 +51,7 @@ function VideoSpikePlayer({ useBadSource }: { useBadSource: boolean }) {
   const { status } = useEvent(player, 'statusChange', { status: player.status });
 
   const statusLabel = status ?? player.status;
-  const showErrorHint = statusLabel === 'error' || useBadSource;
+  const showErrorHint = statusLabel === 'error';
 
   return (
     <View style={styles.playerBlock}>
@@ -59,6 +59,9 @@ function VideoSpikePlayer({ useBadSource }: { useBadSource: boolean }) {
       <View style={styles.statusBox}>
         <Text style={styles.statusLabel}>Player status</Text>
         <Text style={styles.statusValue}>{statusLabel}</Text>
+        <Text style={styles.statusMeta} numberOfLines={2}>
+          {source}
+        </Text>
         {showErrorHint && (
           <Text style={styles.errorHint}>
             Error o fuente no disponible — la app no debe crashear (comprobar en dispositivo).
@@ -113,6 +116,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#0f172a',
+  },
+  statusMeta: {
+    fontSize: 11,
+    color: '#64748b',
+    marginTop: 4,
   },
   errorHint: {
     fontSize: 13,

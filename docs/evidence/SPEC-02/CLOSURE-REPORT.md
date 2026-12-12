@@ -33,7 +33,7 @@
 | RISK-02-01 | RN consume API REST/OpenAPI | BATCH-05 | **GO** | Flujo API ↔ móvil con contrato OpenAPI | Spike Nest `/spike/items` + pestaña **Spike API** en Android | `apps/api/src/spike/*`, `apps/mobile/app/(tabs)/two.tsx`, `docs/evidence/SPEC-02/batch-05/` (`mobile-android-spike.md`, `e2e-run-transcript.md`, curl) | Parcial — sin capturas obligatorias en carpeta | REST + OpenAPI **viable** para contrato inicial; no implica API de dominio | ARCH-001 (informa backend MVP) |
 | RISK-02-02 | Reanimated en Android | BATCH-06 | **GO** | Animación fluida sin crash en uso breve | Pantalla **Spike motion** validada en dispositivo vía Expo Go | `apps/mobile/app/(tabs)/reanimated.tsx`, `batch-06/reanimated-android-spike.md` | Completa para veredicto | Reanimated **viable** en línea Expo 58 del monorepo | Animación UI |
 | RISK-02-03 | Skia Home + actividad | BATCH-07 | **GO** | Composiciones representativas legibles en Android | Spikes Home y actividad en `apps/mobile` | `@shopify/react-native-skia` en `package.json`, `skia-home.tsx`, `skia-activity.tsx`, `batch-07/skia-home-android-spike.md` | Deuda — tablas manuales Skia sin rellenar antes del cierre; veredicto en este informe | Skia **viable** en `apps/mobile` para fondos tipo mockup; **no** implementa DOC-07 completo | ARCH-010 |
-| RISK-02-04 | Audio y vídeo Expo | BATCH-08 | **GO** | Reproducción audio/vídeo de prueba en Android | Validación confirmada por responsable | `expo-audio` en `package.json`, `apps/mobile/app/(tabs)/spike-audio.tsx`, `docs/evidence/SPEC-02/batch-08/audio-android-spike.md` | Parcial — spike vídeo en evidencia por completar si aplica ISSUE-02 | Multimedia candidata **viable** en stack Expo; reproductor producto pendiente STAGE-03+ | ARCH-006, ARCH-009 |
+| RISK-02-04 | Audio y vídeo Expo | BATCH-08 | **GO** | Reproducción audio/vídeo de prueba en Android | Audio y vídeo **Go** en dispositivo (Expo Go); URL vídeo MDN tras 403 en bucket Google | `expo-audio`, `expo-video`, `apps/mobile/app/(tabs)/spikes/spike-audio.tsx`, `spike-video.tsx`, `docs/evidence/SPEC-02/batch-08/` | Completa para veredicto BATCH-08 (sin capturas obligatorias) | Multimedia candidata **viable** (`expo-audio` + `expo-video`); reproductor lección producto pendiente STAGE-03+ | ARCH-006, ARCH-009 |
 | RISK-02-05 | Offline / persistencia local mínima | BATCH-09 | **GO** | Modelo MVP texto caché + AV streaming (alcance SPEC) | Veredicto confirmado; sin sync ni diario producto | Descrito en SPEC-02 § BATCH-09; **sin** carpeta `batch-09/` en repo | Deuda documental | Enfoque offline **viable** a nivel spike; tecnología local concreta pendiente de SPEC STAGE-03 | ARCH-003, ARCH-007 (parcial) |
 | RISK-02-06 | Nest + Prisma transaccional | BATCH-10 | **GO** | Operaciones transaccionales más allá de health | Veredicto confirmado | Prisma + PostgreSQL en `apps/api`; spike no transaccional de dominio; **sin** carpeta `batch-10/` | Deuda documental | NestJS + Prisma **viable** para backend modular; transacciones producto en STAGE-03+ | Persistencia backend |
 | RISK-02-07 | Despliegue / hosting opcional | BATCH-11 | **GO** | Candidato gratuito evaluado (opcional SPEC) | Veredicto confirmado | Solo alcance en SPEC-02 § BATCH-11; **sin** carpeta `batch-11/` | Deuda documental | Hosting **viable** en principio; **proveedor concreto no elegido** | ARCH-011 |
@@ -46,7 +46,7 @@
 | RISK-02-01 | GO | `docs/evidence/SPEC-02/batch-05/` | Contrato definitivo en STAGE-03 (`packages/contracts`) |
 | RISK-02-02 | GO | `docs/evidence/SPEC-02/batch-06/` | Reduced motion DOC-07 si animación pesada en producto |
 | RISK-02-03 | GO | `docs/evidence/SPEC-02/batch-07/`, spikes `skia-*.tsx` | Plan B bitmap + overlays RN si escena concreta falla |
-| RISK-02-04 | GO | Informe + deuda `batch-08/` | Sustituto documentado si expo-video incompatible |
+| RISK-02-04 | GO | `docs/evidence/SPEC-02/batch-08/` (`audio-android-spike.md`, `video-android-spike.md`) | Plan B solo si escena concreta de producto falla |
 | RISK-02-05 | GO | CLOSURE-REPORT | Sin sincronización MVP; SQLite u otro en diseño STAGE-03 |
 | RISK-02-06 | GO | `apps/api` + Prisma | Modelo dominio no spike |
 | RISK-02-07 | GO | CLOSURE-REPORT | Proveedor hosting por decidir |
@@ -68,7 +68,7 @@ Referencias: SPEC-02 entregable C; [`DOC-06-arquitectura-tecnica-v0.1.md`](../..
 | ARCH-006 | Multimedia MVP | **Propuesta:** stack **Expo** para AV; distribución assets sin cerrar | RISK-02-04 GO | DOC-06 §11, APPLICATION-CATALOG | Propuesta |
 | ARCH-007 | Persistencia local progreso/diario | **Propuesta:** persistencia **en dispositivo** en STAGE-05; tecnología por elegir | RISK-02-05 GO; GLOBAL-PLAN | DOC-06 §9, APPLICATION-CATALOG | Propuesta |
 | ARCH-008 | Config RN / Expo | **Confirmada:** monorepo **Expo ~58 + RN 0.88** + pnpm | RISK-02-08 GO; SPEC-01 | STACK, INFORME | Confirmada |
-| ARCH-009 | Audio / vídeo | **Propuesta:** `expo-audio` (y vídeo según stack Expo 58) viable en spike | RISK-02-04 GO | DOC-06 §11 | Propuesta |
+| ARCH-009 | Audio / vídeo | **Propuesta:** `expo-audio` + `expo-video` viables en spike Android | RISK-02-04 GO; batch-08 | DOC-06 §11 | Propuesta |
 | ARCH-010 | Renderizado avanzado (Skia) | **Confirmada (alcance spike):** Skia en `apps/mobile` para composiciones tipo Home/actividad | RISK-02-03 GO; no sustituye visual-lab como única prueba | DOC-06 §11.3, APPLICATION-CATALOG §4.1 | Confirmada spike — producto DOC-07 pendiente |
 | ARCH-011 | Hosting | **Propuesta:** hosting gratuito **viable**; proveedor no seleccionado | RISK-02-07 GO | DOC-06 §14 | Propuesta |
 | ARCH-012 | Observabilidad | Fuera spike | — | DOC-06 §14.3 | Pendiente STAGE-03+ |
@@ -82,7 +82,7 @@ Referencias: SPEC-02 entregable C; [`DOC-06-arquitectura-tecnica-v0.1.md`](../..
 | BATCH-05 | Completado | Evidencia batch-05 |
 | BATCH-06 | Completado | Evidencia batch-06 |
 | BATCH-07 | Completado | Código spikes Skia; deuda actas batch-07 |
-| BATCH-08 | Completado | Evidencia `batch-08/`; spike vídeo puede tener deuda según ISSUE-02 |
+| BATCH-08 | Completado | Evidencia `batch-08/`; audio + vídeo **Go** (2026-12-12) |
 | BATCH-09 | Cerrado con veredicto GO | Sin `docs/batches/BATCH-09.md` separado (solo SPEC-02) |
 | BATCH-10 | Cerrado con veredicto GO | Sin `docs/batches/BATCH-10.md` separado |
 | BATCH-11 | Cerrado con veredicto GO (opcional SPEC) | Sin batch file dedicado |
@@ -91,7 +91,7 @@ Referencias: SPEC-02 entregable C; [`DOC-06-arquitectura-tecnica-v0.1.md`](../..
 
 ## 5. Deuda documental (post-cierre)
 
-- Carpetas de evidencia **batch-08, 09, 10, 11** no materializadas en `docs/evidence/SPEC-02/` (veredictos vigentes vía este informe).
+- Carpetas de evidencia **batch-09, 10, 11** no materializadas en `docs/evidence/SPEC-02/` (veredictos vigentes vía este informe). **batch-08** con actas audio/vídeo.
 - Tablas manuales Skia (`skia-home-android-spike.md`) sin detalle de dispositivo pre-cierre.
 - Smoke monorepo global (`pnpm lint`, `pnpm test` raíz) sin acta en evidencia.
 - Capturas `_screenshot-*` opcionales batch-05.

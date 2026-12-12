@@ -15,13 +15,13 @@
 | Play / pause | OK |
 | Duración prueba | Sesión de prueba |
 | Interrupción (opcional) | sin crash |
-| **Go/No-Go** RISK-02-04 (audio) | **Go** (cierre consolidado en [`CLOSURE-REPORT.md`](../CLOSURE-REPORT.md)) |
+| **Go/No-Go** RISK-02-04 (audio) | **Go** (confirmado por responsable del proyecto) |
 
 ## Pasos
 
 1. `pnpm install` en raíz si acabas de clonar.
 2. `pnpm dev:mobile` → Android.
-3. Pestaña **Spike audio** → Play, Pause, repetir.
+3. **Spikes** → **Spike audio** → Play, Pause, repetir.
 4. Anotar veredicto arriba.
 
 ## Plan B (si No-Go)
