@@ -1,0 +1,84 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     fill="none">
+
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB1A0"/>
+      <stop offset="48%" stop-color="#FF4B42"/>
+      <stop offset="100%" stop-color="#9E101D"/>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1B0"/>
+      <stop offset="50%" stop-color="#FFB84C"/>
+      <stop offset="100%" stop-color="#C45A20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer mandala -->
+  <circle cx="256" cy="256" r="224"
+          stroke="url(#red)" stroke-width="2"
+          opacity=".45"/>
+
+  <circle cx="256" cy="256" r="204"
+          stroke="url(#gold)" stroke-width="1.5"
+          stroke-dasharray="3 9" opacity=".8"/>
+
+  <!-- Four lotus petals -->
+  <g stroke="url(#red)" stroke-width="5"
+     stroke-linejoin="round">
+
+    <path d="M256 42
+      C310 92 310 153 256 184
+      C202 153 202 92 256 42Z"/>
+
+    <path d="M470 256
+      C420 310 359 310 328 256
+      C359 202 420 202 470 256Z"/>
+
+    <path d="M256 470
+      C202 420 202 359 256 328
+      C310 359 310 420 256 470Z"/>
+
+    <path d="M42 256
+      C92 202 153 202 184 256
+      C153 310 92 310 42 256Z"/>
+  </g>
+
+  <!-- Inner lotus details -->
+  <g stroke="#FF9B80" stroke-width="2" opacity=".8">
+    <path d="M256 62 L256 184"/>
+    <path d="M450 256 L328 256"/>
+    <path d="M256 450 L256 328"/>
+    <path d="M62 256 L184 256"/>
+  </g>
+
+  <!-- Sacred square -->
+  <rect x="139" y="139" width="234" height="234"
+        stroke="url(#gold)" stroke-width="7"/>
+
+  <rect x="153" y="153" width="206" height="206"
+        stroke="#FFB85A" stroke-width="1.5"
+        opacity=".65"/>
+
+  <!-- Inverted triangle -->
+  <path d="M181 198 L331 198 L256 330 Z"
+        stroke="url(#red)"
+        stroke-width="8"
+        stroke-linejoin="round"/>
+
+  <!-- Inner circle -->
+  <circle cx="256" cy="256" r="39"
+          stroke="url(#gold)" stroke-width="3"/>
+
+  <!-- Central bindu -->
+  <circle cx="256" cy="256" r="9"
+          fill="#FFF1B0"/>
+
+  <circle cx="256" cy="256" r="18"
+          stroke="#FF8060" stroke-width="2"
+          opacity=".8"/>
+
+</svg>

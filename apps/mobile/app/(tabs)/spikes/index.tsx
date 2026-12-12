@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 const SPIKE_LINKS = [
+  { href: '/design-preview', label: 'Design preview (SPEC-03)', batch: 'BATCH-12' },
   { href: '/spikes/two', label: 'Spike API', batch: 'BATCH-05' },
   { href: '/spikes/reanimated', label: 'Spike motion (Reanimated)', batch: 'BATCH-06' },
   { href: '/spikes/skia-home', label: 'Skia Home', batch: 'BATCH-07' },
