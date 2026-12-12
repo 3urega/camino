@@ -10,12 +10,12 @@
 
 | Campo | Valor |
 |-------|--------|
-| Fecha | |
-| Entorno | Emulador / dispositivo físico / Expo Go |
-| Play / pause | OK / fallo |
-| Duración prueba | ~1–2 min |
-| Interrupción (opcional) | sin crash / notas |
-| **Go/No-Go** RISK-02-04 (audio) | Go / Go with conditions / No-Go |
+| Fecha | 2026-12-12 |
+| Entorno | Dispositivo físico Android — Expo Go |
+| Play / pause | OK |
+| Duración prueba | Sesión de prueba |
+| Interrupción (opcional) | sin crash |
+| **Go/No-Go** RISK-02-04 (audio) | **Go** (cierre consolidado en [`CLOSURE-REPORT.md`](../CLOSURE-REPORT.md)) |
 
 ## Pasos
 

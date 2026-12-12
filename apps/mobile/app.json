@@ -27,6 +27,7 @@
     },
     "plugins": [
       "expo-audio",
+      "expo-video",
       "expo-router",
       [
         "expo-splash-screen",

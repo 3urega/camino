@@ -7,12 +7,12 @@
 
 ## List
 
-- [ ] BATCH-08-ISSUE-01 Test audio playback spike
-- [ ] BATCH-08-ISSUE-02 Test video streaming spike
+- [x] BATCH-08-ISSUE-01 Test audio playback spike
+- [x] BATCH-08-ISSUE-02 Test video streaming spike
 
 ## BATCH-08-ISSUE-01 Test audio playback spike
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-02
 - Batch: BATCH-08
 - Depends on: none
@@ -39,9 +39,9 @@ None
 
 ### Acceptance criteria
 
-- [ ] Audio spike reachable on Android; play and pause work on a test clip.
-- [ ] No crash during a short manual session (~1–2 min).
-- [ ] Evidence file documents test steps and Go/No-Go for audio leg of RISK-02-04.
+- [x] Audio spike reachable on Android; play and pause work on a test clip.
+- [x] No crash during a short manual session (~1–2 min).
+- [x] Evidence file documents test steps and Go/No-Go for audio leg of RISK-02-04.
 
 ### Verification
 
@@ -57,7 +57,7 @@ None
 
 ## BATCH-08-ISSUE-02 Test video streaming spike
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-02
 - Batch: BATCH-08
 - Depends on: BATCH-08-ISSUE-01
@@ -84,9 +84,9 @@ None
 
 ### Acceptance criteria
 
-- [ ] Video starts within reasonable time on Wi‑Fi Android test.
-- [ ] Error path visible without crash when stream unavailable.
-- [ ] Evidence documents Go/No-Go (or GO WITH CONDITIONS) for video in MVP scope.
+- [x] Video starts within reasonable time on Wi‑Fi Android test.
+- [x] Error path visible without crash when stream unavailable.
+- [x] Evidence documents Go/No-Go (or GO WITH CONDITIONS) for video in MVP scope.
 
 ### Verification
 

@@ -134,7 +134,7 @@ docs/
 │
 ├── specs/
 │   ├── SPEC-01-monorepo-foundation.md   # STAGE-01 completed
-│   └── SPEC-02-stack-validation-spike.md  # STAGE-02 approved: spikes BATCH-05…11
+│   └── SPEC-02-stack-validation-spike.md  # STAGE-02 COMPLETED — informe docs/evidence/SPEC-02/CLOSURE-REPORT.md
 │
 ├── batches/
 │   ├── BATCH-01.md                   # Fundación workspace/packages/tooling — completed

@@ -100,6 +100,23 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="spike-video"
+        options={{
+          title: 'Spike video',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'play.rectangle',
+                android: 'code',
+                web: 'code',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="spike-audio"
         options={{
           title: 'Spike audio',

@@ -122,26 +122,28 @@
 
 #### `SPEC-02-stack-validation-spike.md`
 
-- **Estado:** Approved (2025-12-12) — en ejecución
-- **Etapa:** STAGE-02
+- **Estado:** **COMPLETED** (2026-12-12) — veredicto global **GO**
+- **Etapa:** STAGE-02 **completed**
 - **Qué es:** Spikes técnicos antes de STAGE-03 (no producto Muladhara ni APK final).
 - **Buscar aquí:**
-  - Alcance / exclusiones; tensiones STACK vs GLOBAL-PLAN
-  - Riesgos RISK-02-01…08 y plantilla Go/No-Go
-  - Batches **BATCH-05…11** (issues definidas en la SPEC; archivos batch al ejecutar)
-  - Entregable informe: `docs/evidence/SPEC-02/`
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `execute_issue` (BATCH-06)
+  - **Informe de cierre:** [`evidence/SPEC-02/CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md)
+  - Alcance / exclusiones; riesgos RISK-02-01…08 (todos **GO**)
+  - Batches **BATCH-05…11**
+  - Evidencias por batch: `docs/evidence/SPEC-02/`
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → STAGE-03 / `next_spec`
 
 ---
 
 ### `batches/`
 
-SPEC-01 batches **completed**. SPEC-02: ver pointer.
+SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con informe [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md).
 
 | Archivo | Objetivo | Notas |
 |---------|----------|--------|
 | [`BATCH-05.md`](batches/BATCH-05.md) | Spike API OpenAPI + consumo móvil | SPEC-02, **completed** |
 | [`BATCH-06.md`](batches/BATCH-06.md) | Reanimated en Android (RISK-02-02) | SPEC-02, **completed** |
+| [`BATCH-07.md`](batches/BATCH-07.md) | Skia Home + actividad | SPEC-02, **completed** |
+| [`BATCH-08.md`](batches/BATCH-08.md) | Audio y vídeo spike | SPEC-02, **completed** |
 | [`BATCH-01.md`](batches/BATCH-01.md) | Workspace PNPM, packages compartidos, TypeScript y tooling común | Fundación |
 | [`BATCH-02.md`](batches/BATCH-02.md) | Scaffold `apps/mobile` (Expo), `apps/api` (NestJS), `apps/admin` (Next.js) | Aplicaciones |
 | [`BATCH-03.md`](batches/BATCH-03.md) | Docker Compose + PostgreSQL, Prisma en API, health con DB | Infraestructura |
@@ -198,17 +200,23 @@ Generación y publicación GitHub: [`.agents/skills/create-batch-issues/`](../.a
 
 #### `APPLICATION-CATALOG.md`
 
-- **Estado:** Borrador v0.1
+- **Estado:** Revisado v0.3 (sincronizado cierre SPEC-02)
 - **Qué es:** Catálogo de **aplicaciones** del monorepo (`mobile`, `api`, `admin`) y su relación con dominio/contextos — **sin** cerrar propietarios de datos ni persistencia.
 - **Buscar aquí:**
   - Matriz app × BC candidatos (v0.2)
   - Responsabilidades, operaciones de intención y pendientes P-1…P-7 por app
   - Flujo ilustrativo STAGE-05 (GLOBAL-PLAN §1)
   - Puente desde `DOMAIN-MAP` / `CONTEXT-MAP` hacia implementación futura
+  - Trazabilidad SPEC-02 **COMPLETED** → [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md)
+
+#### `evidence/SPEC-02/CLOSURE-REPORT.md`
+
+- **Qué es:** Informe A de cierre SPEC-02 — ocho riesgos **GO**, tabla ARCH, deuda documental.
+- **Buscar aquí:** veredictos definitivos antes de abrir DOC-06 o APPLICATION-CATALOG.
 
 #### `DOC-06-arquitectura-tecnica-v0.1.md`
 
-- **Estado:** Borrador v0.1
+- **Estado:** Revisado v0.2 (decisiones ARCH post SPEC-02)
 - **Qué es:** Arquitectura técnica de referencia (reglas §7.2, módulos lógicos §7.3, backend/persistencia por validar).
 - **Buscar aquí:** backend §8, persistencia §9, relación con catálogo de aplicaciones.
 

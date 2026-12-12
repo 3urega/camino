@@ -5,9 +5,9 @@
 | **Proyecto** | Camino de Conciencia |
 | **Identificador** | DOC-06 |
 | **Tipo** | Documento estructural — arquitectura técnica |
-| **Versión** | 0.1 |
-| **Estado** | Borrador inicial para revisión |
-| **Fecha** | 11 de diciembre de 2026 |
+| **Versión** | 0.2 |
+| **Estado** | Revisado — incorpora cierre SPEC-02 (decisiones ARCH parciales) |
+| **Fecha** | 12 de diciembre de 2026 |
 | **Dependencias** | DOC-01 a DOC-05 |
 | **Documento relacionado** | DOC-07 — Experiencia e interacción |
 
@@ -280,11 +280,13 @@ Son agrupaciones conceptuales. No implican necesariamente módulos NestJS, bound
 
 ## 8. Backend y API
 
-### 8.1. Necesidad por validar
+### 8.1. Necesidad y dirección MVP
 
 El producto puede necesitar un backend para compartir datos entre dispositivos, publicar contenido, gestionar cuentas, sincronizar progreso o distribuir recursos.
 
-Sin embargo, DOC-04 y DOC-05 todavía no cierran si el MVP exige cuenta, sincronización, administración remota o funcionamiento offline. Por tanto, esta versión no declara obligatorio un backend remoto para la primera entrega.
+Tras el cierre **SPEC-02** (RISK-02-01 **GO**; **ARCH-001**), el entregable MVP interno del [`GLOBAL-PLAN.md`](../planning/GLOBAL-PLAN.md) asume **contenido vía API** (NestJS + Prisma + PostgreSQL en el monorepo). El spike validó viabilidad REST/OpenAPI, **no** el modelo de dominio ni los endpoints de producto.
+
+Siguen abiertas a nivel producto: cuenta y sincronización multi-dispositivo (fuera del hito STAGE-05), administración editorial remota (STAGE-04) y el detalle del modelo offline (ARCH-003, ARCH-007 en STAGE-03).
 
 ### 8.2. Propuesta si se confirma backend
 
@@ -427,10 +429,10 @@ Se han explorado tecnologías como Skia, Reanimated, Rive y Lottie, además de t
 
 En esta versión:
 
-- Ninguna de estas librerías queda aprobada como dependencia obligatoria.
-- Los experimentos de shaders y renderizado permanecen en `visual-lab/`.
-- Una técnica solo pasará a `apps/mobile` cuando exista una necesidad concreta, una prueba en dispositivo y una evaluación de rendimiento, mantenimiento y compatibilidad.
-- Debe existir una alternativa visual razonable para dispositivos con menor capacidad o con movimiento reducido.
+- **SPEC-02 (STAGE-02, COMPLETED):** **Reanimated** y **Skia** validados en **spikes** en `apps/mobile` (RISK-02-02, RISK-02-03 **GO** — [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md)). Eso **no** implica que todas las pantallas DOC-07 estén implementadas.
+- Los experimentos de shaders y renderizado siguen en `visual-lab/` como laboratorio; **no sustituyen** la validación en la app.
+- Candidatas adicionales (Rive, Lottie) siguen disponibles si un caso de uso lo exige.
+- Debe existir una alternativa visual razonable para dispositivos con menor capacidad o con movimiento reducido (plan B documentado en SPEC-02 si Skia fallara en producto concreto).
 
 La arquitectura debe permitir que la aplicación funcione aunque un efecto avanzado no esté disponible.
 
@@ -542,45 +544,47 @@ Este escenario no implica que el producto deba permanecer offline-first a largo 
 
 **Limitaciones:** mayor coste operativo, más componentes que mantener y necesidad de definir seguridad, backups y observabilidad desde el inicio.
 
-**Estado:** ambos escenarios permanecen abiertos. La decisión debe tomarse a partir del alcance del MVP, no por preferencia tecnológica aislada.
+**Estado:** tras SPEC-02 y GLOBAL-PLAN §1, el **Escenario B** (API para contenido + datos de uso locales en dispositivo) es la **hipótesis de trabajo confirmada en dirección** (ARCH-001, RISK-02-01 GO). El Escenario A sigue siendo referencia de coste mínimo. Detalle de implementación en STAGE-03+.
 
 ## 17. Decisiones tecnológicas: estado actual
 
-| Área | Candidata o enfoque | Estado |
+| Área | Candidata o enfoque | Estado (post SPEC-02) |
 |---|---|---|
-| Aplicación Android | React Native + TypeScript | Candidata principal; validar configuración y librerías. |
-| Framework móvil | Expo o configuración bare | Pendiente. |
-| Backend | NestJS | Candidato; depende de confirmar backend para MVP. |
-| Base de datos remota | PostgreSQL | Candidata si existe backend. |
-| Acceso a datos | Prisma | Candidato; pendiente de validar. |
-| Persistencia local | Por seleccionar según offline y privacidad | Pendiente. |
-| Audio/vídeo | Solución compatible con React Native | Pendiente de prueba técnica. |
-| Animación | Reanimated, Rive, Lottie | Opciones a evaluar según caso de uso. |
-| Renderizado avanzado | Skia / shaders | Experimental; no aprobado para producción. |
-| Multimedia | Almacenamiento y CDN de coste controlado | Pendiente. |
-| Autenticación | Por decidir según necesidad de cuenta | Pendiente. |
-| CMS / administración | Archivos estructurados o herramienta externa inicialmente | Pendiente. |
-| Hosting backend | Proveedor de coste cero o muy bajo | Pendiente. |
-| CI/CD | Por definir | Pendiente. |
+| Aplicación Android | React Native + TypeScript | **Confirmada** — monorepo SPEC-01 + RISK-02-08 GO |
+| Framework móvil | **Expo ~58** | **Confirmada** — línea base spikes móvil |
+| Backend | NestJS | **Viable (spike)** — RISK-02-06 GO; dominio STAGE-03+ |
+| Base de datos remota | PostgreSQL | **En uso** dev/API; modelo dominio pendiente |
+| Acceso a datos | Prisma | **Viable (spike)** — health + spike |
+| Persistencia local | Por seleccionar (SQLite u otras) | **Propuesta** — RISK-02-05 GO; diseño STAGE-03 |
+| Audio/vídeo | **expo-audio** / Expo video | **Propuesta** — RISK-02-04 GO |
+| Animación | **Reanimated** | **Confirmada (spike)** — RISK-02-02 GO |
+| Renderizado avanzado | **Skia** en `apps/mobile` | **Confirmada (spike)** — RISK-02-03 GO |
+| Multimedia | Almacenamiento y CDN de coste controlado | **Pendiente** — distribución sin proveedor |
+| Autenticación | Fuera MVP interno | **Confirmada** — sin cuenta STAGE-05 (ARCH-002) |
+| CMS / administración | Admin mínimo planificado | **Pendiente** — STAGE-04 |
+| Hosting backend | Proveedor de coste cero o muy bajo | **Propuesta** — RISK-02-07 GO sin proveedor cerrado |
+| CI/CD | Por definir | **Pendiente** |
 
-## 18. Decisiones pendientes
+## 18. Decisiones arquitectónicas (ARCH) — estado tras SPEC-02
 
-| ID | Decisión | Impacto |
-|---|---|---|
-| ARCH-001 | ¿El MVP necesita backend remoto o puede validarse inicialmente con una aplicación local? | Coste, datos, publicación y sincronización. |
-| ARCH-002 | ¿Se requiere cuenta de usuario desde la primera versión? | Identidad, privacidad, recuperación y sincronización. |
-| ARCH-003 | ¿Qué datos deben estar disponibles sin conexión? | Persistencia local, caché y sincronización. |
-| ARCH-004 | ¿Debe existir sincronización entre dispositivos? | Backend, resolución de conflictos y coste. |
-| ARCH-005 | ¿Cómo se editarán, validarán y publicarán los contenidos? | CMS, pipeline editorial y versionado. |
-| ARCH-006 | ¿Qué recursos multimedia forman parte del MVP y cómo se distribuyen? | Almacenamiento, transferencia y rendimiento. |
-| ARCH-007 | ¿Qué estrategia de persistencia local se necesita para progreso y diario? | Privacidad, seguridad y recuperación. |
-| ARCH-008 | ¿Qué configuración de React Native se utilizará? | Tooling, módulos nativos, builds y mantenimiento. |
-| ARCH-009 | ¿Qué solución de audio/vídeo satisface los casos reales? | UX, accesibilidad y compatibilidad. |
-| ARCH-010 | ¿Qué efectos visuales requieren realmente renderizado avanzado? | Rendimiento, complejidad y dependencias. |
-| ARCH-011 | ¿Qué proveedor de hosting y almacenamiento cumple la restricción económica? | Operación, disponibilidad y coste. |
-| ARCH-012 | ¿Qué información técnica y de uso se registrará para diagnosticar el producto? | Observabilidad y privacidad. |
+Fuente consolidada: [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) §3; [`SPEC-02`](../specs/SPEC-02-stack-validation-spike.md) entregable C.
 
-Estas decisiones no deben resolverse por anticipado si el alcance funcional todavía no exige una respuesta.
+| ID | Decisión | Estado DOC-06 | Notas |
+|---|---|---|---|
+| ARCH-001 | Backend remoto en MVP | **Confirmada (dirección)** | Contenido vía API (GLOBAL-PLAN); RISK-02-01 GO |
+| ARCH-002 | Cuenta en primera versión | **Confirmada** | Sin cuenta en MVP interno |
+| ARCH-003 | Datos offline | **Propuesta** | Caché texto + streaming AV; RISK-02-05 GO |
+| ARCH-004 | Sync entre dispositivos | Fuera MVP | STAGE-07 |
+| ARCH-005 | Publicación contenido | Pendiente producto | STAGE-04 |
+| ARCH-006 | Multimedia MVP | **Propuesta** | RISK-02-04 GO |
+| ARCH-007 | Persistencia local progreso/diario | **Propuesta** | Local en dispositivo; tecnología STAGE-03 |
+| ARCH-008 | Config RN / Expo | **Confirmada** | Expo 58, pnpm monorepo |
+| ARCH-009 | Audio / vídeo | **Propuesta** | Stack Expo candidato viable |
+| ARCH-010 | Renderizado avanzado (Skia) | **Confirmada (spike)** | Spikes Home/actividad; no DOC-07 completo |
+| ARCH-011 | Hosting económico | **Propuesta** | Viable; proveedor sin cerrar |
+| ARCH-012 | Observabilidad | Pendiente | STAGE-03+ |
+
+Decisiones **pendientes** aquí son de **implementación y proveedor**, no de viabilidad spike ya cerrada en SPEC-02.
 
 ## 19. Criterios de validación de DOC-06
 
@@ -619,7 +623,8 @@ Estos elementos se desarrollarán cuando las decisiones de producto y el alcance
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1 | 2026-12-11 | Primera propuesta de arquitectura. Define principios, bloques lógicos, responsabilidades, escenarios de MVP, candidatas tecnológicas y decisiones pendientes. |
+| 0.2 | 2026-12-12 | Cierre SPEC-02: §8.1 dirección API MVP, §11.3 renderizado, §16 escenario B, §17 stack, §18 ARCH; referencia CLOSURE-REPORT. |
 
 ---
 
-**Fin de DOC-06 — Arquitectura técnica v0.1**
+**Fin de DOC-06 — Arquitectura técnica v0.2**

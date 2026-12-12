@@ -84,8 +84,8 @@ STAGE-01 ──► STAGE-02 ──► STAGE-03 ──► STAGE-04 ──► STAG
 | Etapa | Propósito | Resultado esperado | Estado |
 |-------|-----------|-------------------|--------|
 | **STAGE-01** | Cimentación monorepo | PNPM, apps, packages, Docker/Prisma base, CI | **completed** (SPEC-01) |
-| **STAGE-02** | Spike / validación stack | Riesgos STACK §12 cerrados o documentados (RN↔API, Reanimated, Skia, AV, offline parcial) | planned |
-| **STAGE-03** | Vertical un programa | Muladhara end-to-end: API + seed, Home + actividad, Skia, 21×4 | planned |
+| **STAGE-02** | Spike / validación stack | Riesgos STACK §12 cerrados; SPEC-02 **COMPLETED** (GO global); [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) | **completed** |
+| **STAGE-03** | Vertical un programa | Muladhara end-to-end: API + seed, Home + actividad, Skia, 21×4 | planned (siguiente) |
 | **STAGE-04** | Escala contenido y plataforma | 7 programas en API, admin mínimo, multimedia, caché texto | planned |
 | **STAGE-05** | Cierre MVP interno | APK/AAB interno + criterios de aceptación | planned |
 | **STAGE-06** | Navegación completa | Diario, Mi camino, Biblioteca según DOC-07 | planned |
@@ -116,9 +116,9 @@ STAGE-01 ──► STAGE-02 ──► STAGE-03 ──► STAGE-04 ──► STAG
 
 ## 5. Próximo paso de planificación
 
-**Operativo (STAGE-02):** SPEC-02 aprobada — ejecutar spikes vía `/next-batch` y `/next-issue` (ver [`AGENTS.md`](../../AGENTS.md) § Comandos Eurega).
+**Operativo (STAGE-03):** STAGE-02 cerrada — SPEC-02 completada con informe [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md). Siguiente: planning/SPEC de STAGE-03 vía `/next-etapa` y `/next-spec` (ver [`AGENTS.md`](../../AGENTS.md)).
 
-**Documentación de etapa:** si falta `docs/planning/stages/STAGE-02.md`, generar con `/next-etapa` (retrofill alineado a esta tabla §3).
+**Spike vs producto:** la validación técnica (STAGE-02) **no** sustituye la implementación de Home, actividad, contenido API ni persistencia de producto (STAGE-03…05).
 
 Skills: `.agents/skills/next-*` y fuentes [eurega-workflow](../../.agents/skills/eurega-workflow/README.md).
 
@@ -130,3 +130,4 @@ Skills: `.agents/skills/next-*` y fuentes [eurega-workflow](../../.agents/skills
 |---------|-------|---------|
 | 0.1 | — | Borrador inicial (tres etapas genéricas) |
 | 0.2 | 2025-12-11 | Producto entregable, alcance MVP, STAGE-01…08, decisiones de distribución, datos, contenido y post-MVP |
+| 0.2.1 | 2026-12-12 | STAGE-02 **completed**; enlace cierre SPEC-02; §5 operativo STAGE-03. |

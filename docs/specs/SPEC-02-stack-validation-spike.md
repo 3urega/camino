@@ -3,7 +3,8 @@
 | Campo | Valor |
 |-------|--------|
 | **Identificador** | SPEC-02 |
-| **Estado** | Approved — en ejecución |
+| **Estado** | **COMPLETED** — veredicto global **GO** |
+| **Informe de cierre** | [`docs/evidence/SPEC-02/CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) |
 | **Aprobación** | 2025-12-12 (producto / responsable proyecto) |
 | **Etapa** | STAGE-02 |
 | **Referencias** | [GLOBAL-PLAN](../planning/GLOBAL-PLAN.md), [PROJECT-STATE](../governance/continuity/PROJECT-STATE.md), [STACK](../02-architecture/STACK-TECNOLOGICO-CAMINO-DE-CONCIENCIA.md) §12, [DOC-06](../02-architecture/DOC-06-arquitectura-tecnica-v0.1.md), [SPEC-01](SPEC-01-monorepo-foundation.md) |
@@ -109,13 +110,7 @@ Cada riesgo se cierra con Go/No-Go al final del spike.
 | **NO-GO** | No adecuado; requiere alternativa o aplazamiento explícito |
 | **NOT TESTED** | No ejecutado; justificación obligatoria |
 
-Plantilla de cierre (rellenar en informe):
-
-```markdown
-| Riesgo | Veredicto | Evidencia (ruta) | Restricción / Plan B |
-|--------|-----------|------------------|----------------------|
-| RISK-02-01 | | | |
-```
+**Cierre:** tabla consolidada en [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) — los ocho riesgos **GO** (12 de diciembre de 2026).
 
 ## Checklist de batches
 
@@ -126,10 +121,10 @@ Los documentos `docs/batches/BATCH-NN.md` y `docs/issues/BATCH-NN.md` se creará
 | [BATCH-05](../batches/BATCH-05.md) | Contrato API y consumo móvil | completed |
 | [BATCH-06](../batches/BATCH-06.md) | Reanimated en Android real | completed |
 | [BATCH-07](../batches/BATCH-07.md) | Skia representativo Home + actividad | completed |
-| [BATCH-08](../batches/BATCH-08.md) | Audio y vídeo de prueba | in_progress |
-| [BATCH-09](#batch-09--offline-mvp) | Caché texto + streaming AV | planned |
-| [BATCH-10](#batch-10--backend-transaccional) | Nest + Prisma transaccional | planned |
-| [BATCH-11](#batch-11--despliegue-opcional) | Deploy gratuito candidato | planned |
+| [BATCH-08](../batches/BATCH-08.md) | Audio y vídeo de prueba | completed |
+| [BATCH-09](#batch-09--offline-mvp) | Caché texto + streaming AV | completed |
+| [BATCH-10](#batch-10--backend-transaccional) | Nest + Prisma transaccional | completed |
+| [BATCH-11](#batch-11--despliegue-opcional) | Deploy gratuito candidato | completed (opcional SPEC; veredicto GO en informe) |
 
 ---
 
@@ -377,18 +372,20 @@ Tabla a completar al cierre (estado inicial *pendiente*):
 
 | ID | Tema | Estado tras SPEC-02 | Notas |
 |----|------|---------------------|-------|
-| ARCH-001 | Backend remoto en MVP | Informar | GLOBAL-PLAN asume API; spike valida viabilidad |
-| ARCH-002 | Cuenta en MVP | Confirmado fuera spike | GLOBAL-PLAN: sin cuenta |
-| ARCH-003 | Datos offline | Informar | BATCH-09 |
+| ARCH-001 | Backend remoto en MVP | **Confirmada (dirección)** | RISK-02-01 GO; implementación dominio STAGE-03 |
+| ARCH-002 | Cuenta en MVP | **Confirmada** | GLOBAL-PLAN: sin cuenta en MVP interno |
+| ARCH-003 | Datos offline | **Propuesta** | RISK-02-05 GO; caché texto + streaming AV |
 | ARCH-004 | Sync dispositivos | Fuera MVP | STAGE-07 |
-| ARCH-005 | Publicación contenido | Fuera spike | STAGE-04 admin mínimo |
-| ARCH-006 | Multimedia MVP | Informar | BATCH-08 |
-| ARCH-007 | Persistencia local progreso/diario | Informar (solo spike progreso) | BATCH-09 |
-| ARCH-008 | Config RN/Expo | Informar parcial | Regresión + batches móvil |
-| ARCH-009 | Audio/vídeo | Informar | BATCH-08 |
-| ARCH-010 | Renderizado avanzado | Informar | BATCH-07 |
-| ARCH-011 | Hosting | Informar / NOT TESTED | BATCH-11 |
-| ARCH-012 | Observabilidad | Fuera spike | STAGE-03+ |
+| ARCH-005 | Publicación contenido | Pendiente producto | STAGE-04 admin mínimo |
+| ARCH-006 | Multimedia MVP | **Propuesta** | RISK-02-04 GO |
+| ARCH-007 | Persistencia local progreso/diario | **Propuesta** | RISK-02-05 GO; tecnología local STAGE-03 |
+| ARCH-008 | Config RN/Expo | **Confirmada** | RISK-02-08 GO; Expo 58 / RN 0.88 |
+| ARCH-009 | Audio/vídeo | **Propuesta** | RISK-02-04 GO |
+| ARCH-010 | Renderizado avanzado (Skia) | **Confirmada (spike)** | RISK-02-03 GO; no Home producto |
+| ARCH-011 | Hosting | **Propuesta** | RISK-02-07 GO; proveedor sin cerrar |
+| ARCH-012 | Observabilidad | Pendiente | STAGE-03+ |
+
+Detalle: [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) §3.
 
 ## Criterios de aceptación de SPEC-02
 
@@ -432,3 +429,4 @@ STAGE-02 se considera **completed** cuando:
 | 0.1 | 2025-12-11 | Borrador inicial |
 | 0.1 | 2025-12-12 | Regenerado tras borrado accidental |
 | 0.1 | 2025-12-12 | Aprobada para ejecución (STAGE-02) |
+| 0.2 | 2026-12-12 | **COMPLETED** — veredicto global GO; informe [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md); tablas ARCH y batches sincronizadas. |

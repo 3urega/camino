@@ -4,24 +4,24 @@
 project: Camino de Conciencia
 global_planning: docs/planning/GLOBAL-PLAN.md
 current:
-  stage_id: STAGE-02
+  stage_id: STAGE-03
   stage_document: docs/planning/GLOBAL-PLAN.md
-  spec_id: SPEC-02
-  spec_document: docs/specs/SPEC-02-stack-validation-spike.md
-  batch_id: BATCH-08
-  batch_document: docs/batches/BATCH-08.md
-  issue_id: BATCH-08-ISSUE-01
-  issue_document: docs/issues/BATCH-08.md
-  next_action: execute_issue
+  spec_id: null
+  spec_document: null
+  batch_id: null
+  batch_document: null
+  issue_id: null
+  issue_document: null
+  next_action: next_spec
 status:
   stage: in_progress
-  spec: approved
-  batch: in_progress
-  issue: pending
+  spec: null
+  batch: null
+  issue: null
 ```
 
-**STAGE-02** — SPEC-02 spike. **BATCH-07** cerrado; **RISK-02-03** registrado **Go** en evidencia batch-07 (validación responsable proyecto, 2026-12-12).
+**STAGE-02** — **completada.** [**SPEC-02**](../../specs/SPEC-02-stack-validation-spike.md) **COMPLETED** (veredicto global **GO**; informe [`CLOSURE-REPORT.md`](../../evidence/SPEC-02/CLOSURE-REPORT.md)).
 
-**Activo:** **BATCH-08** (audio + vídeo). Primera issue: **BATCH-08-ISSUE-01**.
+**Etapa activa:** **STAGE-03** — vertical primer programa (Muladhara); planning/spec por iniciar según GLOBAL-PLAN §3.
 
-**Siguiente paso:** `/next-issue` — spike de audio en `apps/mobile`.
+**Siguiente paso:** `/next-etapa` (si falta `STAGE-03.md`) o `/next-spec` para la primera SPEC de STAGE-03.

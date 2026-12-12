@@ -1,7 +1,7 @@
 # BATCH-08 — Multimedia (audio y vídeo)
 
 - **SPEC:** [SPEC-02](../specs/SPEC-02-stack-validation-spike.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Validar reproducción de **audio** y **vídeo** con el stack candidato Expo en Android (RISK-02-04).
 
 ## Alcance
