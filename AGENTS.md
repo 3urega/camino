@@ -94,6 +94,7 @@ Archivo: [`docs/governance/continuity/WORKING-CONTEXT.md`](docs/governance/conti
 | **UX, pantallas y navegación** | `DOC-07-experiencia-e-interaccion.md` | §5 navegación, §6 Home, §7 actividad, §9 progreso, §13 pendientes |
 | **Mockups / PDF propuestas** | `docs/design/README.md` | `proposals/v1.2/`; no editar PDFs; DOC-07 §14 |
 | **Entidades y datos** (dominio) | `DOC-05-modelo-de-informacion.md` | Programa, etapa, bloques, progreso, reflexión; §12 pendientes |
+| **Mapa del dominio y BC** | `01-domain/DOMAIN-MAP.md`, `CONTEXT-MAP.md` | Áreas conceptuales; contextos candidatos (no = apps ni módulos Nest) |
 | **Pedagogía y lección diaria** | `modelo-pedagogico.md` | 4 modalidades, estructura día (§5), audio (§11), privacidad (§10.3) |
 | **Contenido del programa 1** (inventario) | `DOC-03.1.md` | §3 organización, §4 inventario masivo, §5 días pendientes, §7 decisiones |
 | **Elegir stack / arquitectura** | `STACK-TECNOLOGICO-….md` | §4 stack, §5 arquitectura lógica, §6 monorepo, §12 spike validación |

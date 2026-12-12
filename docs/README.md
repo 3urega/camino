@@ -317,6 +317,26 @@ Subcarpetas previstas (`wireframes/`, `design-system/`, …) — ver [`design/RE
 
 ### `01-domain/`
 
+#### `DOMAIN-MAP.md`
+
+- **Estado:** Borrador v0.1
+- **Qué es:** Mapa **general del dominio** (áreas conceptuales, lenguaje ubicuo, límites semánticos; no tablas ni módulos técnicos).
+- **Buscar aquí:**
+  - Relación con DOC-04, DOC-05, DOC-06
+  - Conceptos: programa, día/jornada, nivel, progreso, diario, editorial vs uso
+  - Tensiones entre fuentes (p. ej. GLOBAL-PLAN vs DOC-06)
+  - Preparación de trazabilidad hacia aplicaciones (sin APPLICATION-CATALOG)
+
+#### `CONTEXT-MAP.md`
+
+- **Estado:** Borrador v0.1
+- **Qué es:** Mapa de **Bounded Contexts candidatos** (hipótesis de corte del dominio; no NestJS ni apps).
+- **Buscar aquí:**
+  - Criterios de identificación de contextos
+  - BC-1…BC-7 (recorrido, contenido, publicación, progreso, diario, multimedia, identidad)
+  - Relaciones upstream/downstream y traducciones ilustrativas
+  - Correspondencia **no** 1:1 con módulos DOC-06 §7.3
+
 #### `DOC-05-modelo-de-informacion.md`
 
 - **Estado:** Borrador v0.2
