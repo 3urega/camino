@@ -20,7 +20,7 @@
 
 ## Issues
 
-- [BATCH-12-ISSUE-01](../issues/BATCH-12.md#batch-12-issue-01-design-tokens-theme-and-motion-criteria) — Design tokens, theme, and motion criteria
+- [BATCH-12-ISSUE-01](../issues/BATCH-12.md#batch-12-issue-01-design-tokens-theme-and-motion-criteria) — Design tokens, theme, and motion criteria — [GitHub #8](https://github.com/3urega/camino/issues/8) (done)
 - [BATCH-12-ISSUE-02](../issues/BATCH-12.md#batch-12-issue-02-base-ui-components-on-tokens) — Base UI components on tokens
 - [BATCH-12-ISSUE-03](../issues/BATCH-12.md#batch-12-issue-03-skia-background-and-reanimated-showcase) — Skia background and Reanimated showcase
 

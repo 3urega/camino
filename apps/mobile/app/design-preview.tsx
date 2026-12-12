@@ -1,6 +1,7 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 
+import { CaminoButton, CaminoStack, CaminoSurface, CaminoText } from '@/components/ui';
 import { colorPalette } from '@/theme/tokens/colors';
 import { useCaminoTheme } from '@/theme';
 
@@ -19,7 +20,7 @@ const TYPE_VARIANTS = ['display', 'title', 'subtitle', 'body', 'caption', 'label
 
 export default function DesignPreviewScreen() {
   const { theme } = useCaminoTheme();
-  const { colors, spacing, radii, typography, elevation } = theme;
+  const { colors, spacing, radii, elevation } = theme;
 
   return (
     <>
@@ -28,119 +29,135 @@ export default function DesignPreviewScreen() {
         style={[styles.flex, { backgroundColor: colors.background }]}
         contentContainerStyle={{
           padding: spacing.xl,
-          gap: spacing['2xl'],
           paddingBottom: spacing['5xl'],
         }}>
-        <Text style={typography.title}>Camino design tokens</Text>
-        <Text style={typography.caption}>
-          SPEC-03 BATCH-12 · scheme {theme.scheme} · v1.2 reference
-        </Text>
+        <CaminoStack gap="2xl">
+          <CaminoStack gap="sm">
+            <CaminoText variant="title">Camino design tokens</CaminoText>
+            <CaminoText variant="caption">
+              SPEC-03 BATCH-12 · scheme {theme.scheme} · v1.2 reference
+            </CaminoText>
+          </CaminoStack>
 
-        <Section label="Semantic colors" themeLabelStyle={typography.label}>
-          <View style={[styles.swatchGrid, { gap: spacing.sm }]}>
-            {SWATCH_KEYS.map((key) => (
-              <View
-                key={key}
-                style={[
-                  styles.swatch,
-                  {
-                    backgroundColor: colors[key],
-                    borderRadius: radii.md,
-                    borderColor: colors.border,
-                    padding: spacing.sm,
-                    ...elevation('sm'),
-                  },
-                ]}>
-                <Text style={[typography.caption, { color: colors.text }]}>{key}</Text>
-              </View>
-            ))}
-          </View>
-        </Section>
+          <PreviewSection label="UI components">
+            <CaminoSurface>
+              <CaminoStack gap="md">
+                <CaminoText variant="subtitle">Buttons</CaminoText>
+                <CaminoStack gap="sm" horizontal>
+                  <CaminoButton label="Primary" variant="primary" />
+                  <CaminoButton label="Secondary" variant="secondary" />
+                </CaminoStack>
+                <CaminoButton label="Disabled primary" variant="primary" disabled />
+              </CaminoStack>
+            </CaminoSurface>
+            <CaminoSurface muted elevation="none">
+              <CaminoText variant="body">
+                Surface muted: contenedor para bloques de contenido editorial.
+              </CaminoText>
+            </CaminoSurface>
+            <CaminoSurface elevated elevation="md">
+              <CaminoText variant="caption">Surface elevated + elevation md</CaminoText>
+            </CaminoSurface>
+          </PreviewSection>
 
-        <Section label="Palette samples" themeLabelStyle={typography.label}>
-          <View style={[styles.row, { gap: spacing.sm }]}>
-            {(['slate900', 'amber400', 'rose400', 'indigo400'] as const).map((key) => (
-              <View
-                key={key}
-                style={{
-                  width: spacing['4xl'],
-                  height: spacing['4xl'],
-                  borderRadius: radii.full,
-                  backgroundColor: colorPalette[key],
-                }}
-              />
-            ))}
-          </View>
-        </Section>
+          <PreviewSection label="Semantic colors">
+            <View style={[styles.swatchGrid, { gap: spacing.sm }]}>
+              {SWATCH_KEYS.map((key) => (
+                <CaminoSurface
+                  key={key}
+                  elevation="sm"
+                  style={[
+                    styles.swatch,
+                    {
+                      backgroundColor: colors[key],
+                      padding: spacing.sm,
+                      borderColor: colors.border,
+                    },
+                  ]}>
+                  <CaminoText variant="caption" color="text">
+                    {key}
+                  </CaminoText>
+                </CaminoSurface>
+              ))}
+            </View>
+          </PreviewSection>
 
-        <Section label="Typography scale" themeLabelStyle={typography.label}>
-          <View style={{ gap: spacing.md }}>
-            {TYPE_VARIANTS.map((variant) => (
-              <Text key={variant} style={typography[variant]}>
-                {variant}: El camino de la conciencia
-              </Text>
-            ))}
-          </View>
-        </Section>
-
-        <Section label="Spacing scale" themeLabelStyle={typography.label}>
-          <View style={{ gap: spacing.sm }}>
-            {SPACING_KEYS.map((key) => (
-              <View key={key} style={[styles.row, { gap: spacing.sm }]}>
+          <PreviewSection label="Palette samples">
+            <CaminoStack gap="sm" horizontal>
+              {(['slate900', 'amber400', 'rose400', 'indigo400'] as const).map((key) => (
                 <View
+                  key={key}
                   style={{
-                    width: theme.spacing[key],
-                    height: spacing.lg,
-                    backgroundColor: colors.accent,
-                    borderRadius: radii.sm,
+                    width: spacing['4xl'],
+                    height: spacing['4xl'],
+                    borderRadius: radii.full,
+                    backgroundColor: colorPalette[key],
                   }}
                 />
-                <Text style={typography.caption}>
-                  {key} = {theme.spacing[key]}px
-                </Text>
-              </View>
-            ))}
-          </View>
-        </Section>
+              ))}
+            </CaminoStack>
+          </PreviewSection>
 
-        <Section label="Radii & elevation" themeLabelStyle={typography.label}>
-          <View style={[styles.row, { gap: spacing.md, flexWrap: 'wrap' }]}>
-            {(['sm', 'md', 'lg', 'xl'] as const).map((r) => (
-              <View
-                key={r}
-                style={{
-                  width: spacing['5xl'],
-                  height: spacing['5xl'],
-                  borderRadius: radii[r],
-                  backgroundColor: colors.surface,
-                  borderWidth: 1,
-                  borderColor: colors.border,
-                  ...elevation('md'),
-                }}
-              />
-            ))}
-          </View>
-        </Section>
+          <PreviewSection label="Typography scale">
+            <CaminoStack gap="md">
+              {TYPE_VARIANTS.map((variant) => (
+                <CaminoText key={variant} variant={variant}>
+                  {variant}: El camino de la conciencia
+                </CaminoText>
+              ))}
+            </CaminoStack>
+          </PreviewSection>
+
+          <PreviewSection label="Spacing scale">
+            <CaminoStack gap="sm">
+              {SPACING_KEYS.map((key) => (
+                <CaminoStack key={key} gap="sm" horizontal>
+                  <View
+                    style={{
+                      width: theme.spacing[key],
+                      height: spacing.lg,
+                      backgroundColor: colors.accent,
+                      borderRadius: radii.sm,
+                    }}
+                  />
+                  <CaminoText variant="caption">
+                    {key} = {theme.spacing[key]}px
+                  </CaminoText>
+                </CaminoStack>
+              ))}
+            </CaminoStack>
+          </PreviewSection>
+
+          <PreviewSection label="Radii and elevation">
+            <CaminoStack gap="md" horizontal style={styles.wrap}>
+              {(['sm', 'md', 'lg', 'xl'] as const).map((r) => (
+                <View
+                  key={r}
+                  style={{
+                    width: spacing['5xl'],
+                    height: spacing['5xl'],
+                    borderRadius: radii[r],
+                    backgroundColor: colors.surface,
+                    borderWidth: 1,
+                    borderColor: colors.border,
+                    ...elevation('md'),
+                  }}
+                />
+              ))}
+            </CaminoStack>
+          </PreviewSection>
+        </CaminoStack>
       </ScrollView>
     </>
   );
 }
 
-function Section({
-  label,
-  themeLabelStyle,
-  children,
-}: {
-  label: string;
-  themeLabelStyle: import('react-native').TextStyle;
-  children: React.ReactNode;
-}) {
-  const { theme } = useCaminoTheme();
+function PreviewSection({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <View style={{ gap: theme.spacing.md }}>
-      <Text style={themeLabelStyle}>{label}</Text>
-      {children}
-    </View>
+    <CaminoStack gap="md">
+      <CaminoText variant="label">{label}</CaminoText>
+      <CaminoStack gap="md">{children}</CaminoStack>
+    </CaminoStack>
   );
 }
 
@@ -152,10 +169,8 @@ const styles = StyleSheet.create({
   },
   swatch: {
     minWidth: '45%',
-    borderWidth: 1,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  wrap: {
+    flexWrap: 'wrap',
   },
 });

@@ -7,16 +7,17 @@
 
 ## List
 
-- [ ] BATCH-12-ISSUE-01 Design tokens, theme, and motion criteria
+- [x] BATCH-12-ISSUE-01 Design tokens, theme, and motion criteria
 - [ ] BATCH-12-ISSUE-02 Base UI components on tokens
 - [ ] BATCH-12-ISSUE-03 Skia background and Reanimated showcase
 
 ## BATCH-12-ISSUE-01 Design tokens, theme, and motion criteria
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-12
 - Depends on: none
+- GitHub: https://github.com/3urega/camino/issues/8
 
 ### Result
 
@@ -36,10 +37,10 @@ None
 
 ### Acceptance criteria
 
-- [ ] Token modules export values used by the design preview screen (no hardcoded magic numbers on that screen except demo labels).
-- [ ] Motion criteria document exists and references DOC-07 and proposals v1.2.
-- [ ] Design preview route is reachable in Expo dev build and displays at least colors, typography scale, and spacing examples.
-- [ ] DF-03-03 decision (mobile-local vs shared package) is written down.
+- [x] Token modules export values used by the design preview screen (no hardcoded magic numbers on that screen except demo labels).
+- [x] Motion criteria document exists and references DOC-07 and proposals v1.2.
+- [x] Design preview route is reachable in Expo dev build and displays at least colors, typography scale, and spacing examples.
+- [x] DF-03-03 decision (mobile-local vs shared package) is written down.
 
 ### Verification
 
