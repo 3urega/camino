@@ -1,25 +1,24 @@
 import { SymbolView } from 'expo-symbols';
-import {
-  Pressable,
-  type PressableProps,
-  type PressableStateCallbackType,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { Platform, Pressable, type PressableProps, type PressableStateCallbackType, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { CaminoText } from '@/components/ui/CaminoText';
+import { colorPalette } from '@/theme/tokens/colors';
 import { useCaminoTheme } from '@/theme';
+
+const CTA_LABEL_COLOR = '#1A1008';
+const CTA_GRADIENT_TOP = colorPalette.cinematic.gold;
+const CTA_GRADIENT_BOTTOM = '#9E6534';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export type HeroCtaButtonProps = Omit<PressableProps, 'children'> & {
-  label: string;
+  label?: string;
 };
 
-/** Pastilla dorada translúcida con play — CTA hero mockup v1.2. */
+/** CTA hero mockup v1.2 — pastilla bronce, play + chevron. */
 export function HeroCtaButton({
-  label,
+  label = 'Continuar mi camino',
   disabled,
   style,
   accessibilityLabel,
@@ -28,12 +27,12 @@ export function HeroCtaButton({
   ...rest
 }: HeroCtaButtonProps) {
   const { theme } = useCaminoTheme();
-  const { colors, spacing, radii, elevation } = theme;
   const pressed = useSharedValue(0);
+  const isWeb = Platform.OS === 'web';
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: pressed.value ? 0.98 : 1 }],
-    opacity: pressed.value ? 0.9 : 1,
+    opacity: pressed.value ? 0.92 : 1,
   }));
 
   return (
@@ -42,7 +41,7 @@ export function HeroCtaButton({
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
-      android_ripple={{ color: colors.borderHairline }}
+      android_ripple={{ color: 'rgba(26, 16, 8, 0.12)' }}
       onPressIn={(e) => {
         pressed.value = 1;
         onPressIn?.(e);
@@ -52,49 +51,93 @@ export function HeroCtaButton({
         onPressOut?.(e);
       }}
       style={(state: PressableStateCallbackType) => [
-        styles.root,
+        styles.outer,
+        isWeb ? styles.outerWeb : null,
         {
-          paddingVertical: spacing.md,
-          paddingHorizontal: spacing.lg,
-          borderRadius: radii.full,
-          backgroundColor: `${colors.accent}E8`,
-          borderColor: colors.border,
-          minHeight: spacing['3xl'],
+          borderRadius: theme.radii.full,
+          shadowColor: colorPalette.cinematic.goldDeep,
           opacity: disabled ? 0.5 : 1,
-          ...elevation('sm'),
         },
         animatedStyle,
         typeof style === 'function' ? style(state) : style,
       ]}
       {...rest}>
+      {!isWeb ? (
+        <>
+          <View style={[styles.fillTop, { borderRadius: theme.radii.full }]} />
+          <View style={[styles.fillBottom, { borderRadius: theme.radii.full }]} />
+        </>
+      ) : null}
       <View style={styles.row}>
-        <SymbolView
-          name={{ ios: 'play.fill', android: 'play_arrow', web: 'play_arrow' }}
-          size={20}
-          tintColor={colors.onAccent}
-        />
-        <CaminoText variant="button" color="onAccent" style={styles.label}>
+        <View style={styles.playRing}>
+          <SymbolView
+            name={{ ios: 'play.fill', android: 'play_arrow', web: 'play_arrow' }}
+            size={16}
+            tintColor={CTA_LABEL_COLOR}
+          />
+        </View>
+        <CaminoText variant="button" style={styles.label} numberOfLines={1}>
           {label}
         </CaminoText>
+        <SymbolView
+          name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+          size={18}
+          tintColor={CTA_LABEL_COLOR}
+          style={{ opacity: 0.85 }}
+        />
       </View>
     </AnimatedPressable>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
-    alignSelf: 'stretch',
-    alignItems: 'center',
-    justifyContent: 'center',
+  outer: {
+    overflow: 'hidden',
+    alignSelf: 'flex-start',
+    minHeight: 48,
     borderWidth: 1,
+    borderColor: 'rgba(213, 164, 92, 0.55)',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 6,
+    zIndex: 5,
+  },
+  outerWeb: {
+    backgroundColor: CTA_GRADIENT_TOP,
+    backgroundImage: `linear-gradient(180deg, ${CTA_GRADIENT_TOP} 0%, ${CTA_GRADIENT_BOTTOM} 100%)`,
+  },
+  fillTop: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: CTA_GRADIENT_TOP,
+    height: '58%',
+  },
+  fillBottom: {
+    ...StyleSheet.absoluteFill,
+    top: '42%',
+    backgroundColor: CTA_GRADIENT_BOTTOM,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     gap: 10,
+    paddingVertical: 10,
+    paddingLeft: 10,
+    paddingRight: 14,
+  },
+  playRing: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: 'rgba(26, 16, 8, 0.35)',
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   label: {
+    color: CTA_LABEL_COLOR,
     flexShrink: 1,
+    paddingRight: 2,
   },
 });

@@ -1,16 +1,19 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
-import { ChakraProgramIcon } from '@/components/ui/ChakraProgramIcon';
+import { ChakraJourneySymbol } from '@/features/home/components/ChakraJourneySymbol';
 import { CHAKRA_CATALOG } from '@/features/home/catalog/chakraCatalog';
+import type { HomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { useCaminoTheme } from '@/theme';
 import type { ProgramId } from '@/theme/tokens/program-themes';
 
 export type ChakraJourneySectionProps = {
   activeProgramId: ProgramId;
   onSelectProgram: (id: ProgramId) => void;
+  journeyTileWidth: HomeLayout['journeyTileWidth'];
+  journeySymbolSizeActive: HomeLayout['journeySymbolSizeActive'];
+  journeySymbolSizeInactive: HomeLayout['journeySymbolSizeInactive'];
 };
 
 function essenceShort(essence: string): string {
@@ -18,11 +21,17 @@ function essenceShort(essence: string): string {
   return token.charAt(0).toUpperCase() + token.slice(1);
 }
 
+const SYMBOL_ROW_HEIGHT = 76;
+
 export function ChakraJourneySection({
   activeProgramId,
   onSelectProgram,
+  journeyTileWidth,
+  journeySymbolSizeActive,
+  journeySymbolSizeInactive,
 }: ChakraJourneySectionProps) {
   const { theme } = useCaminoTheme();
+  const connectorY = SYMBOL_ROW_HEIGHT / 2;
 
   return (
     <CaminoSurface glass bordered style={styles.card}>
@@ -33,55 +42,62 @@ export function ChakraJourneySection({
         </CaminoText>
       </View>
 
-      <View style={[styles.timeline, { backgroundColor: theme.colors.borderHairline }]} />
+      <View style={styles.railHost}>
+        <View
+          pointerEvents="none"
+          style={[
+            styles.connector,
+            {
+              top: connectorY,
+              left: journeyTileWidth * 0.5,
+              right: journeyTileWidth * 0.5,
+              backgroundColor: theme.colors.borderHairline,
+            },
+          ]}
+        />
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.rail}
+          style={styles.scroll}>
+          {CHAKRA_CATALOG.map((entry) => {
+            const active = entry.id === activeProgramId;
+            const symbolSize = active ? journeySymbolSizeActive : journeySymbolSizeInactive;
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.rail}>
-        {CHAKRA_CATALOG.map((entry) => {
-          const active = entry.id === activeProgramId;
-
-          return (
-            <Pressable
-              key={entry.id}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              accessibilityLabel={`${entry.name}, ${entry.essence}`}
-              onPress={() => onSelectProgram(entry.id)}
-              style={styles.tile}>
-              <View
-                style={[
-                  styles.iconWrap,
-                  active && {
-                    borderColor: entry.colors.accent,
-                    shadowColor: entry.colors.glow,
-                    shadowOpacity: 0.9,
-                    shadowRadius: 12,
-                  },
-                ]}>
-                <ChakraProgramIcon programId={entry.id} active={active} size={active ? 'md' : 'sm'} />
-              </View>
-              <CaminoText
-                variant="caption"
-                style={{
-                  marginTop: 8,
-                  textAlign: 'center',
-                  color: active ? entry.colors.accent : theme.colors.textSecondary,
-                  fontWeight: active ? '600' : '400',
-                }}>
-                {entry.name}
-              </CaminoText>
-              <CaminoText
-                variant="caption"
-                color="textMuted"
-                style={{ marginTop: 2, textAlign: 'center', fontSize: 10 }}>
-                {essenceShort(entry.essence)}
-              </CaminoText>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+            return (
+              <Pressable
+                key={entry.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`${entry.name}, ${entry.essence}`}
+                onPress={() => onSelectProgram(entry.id)}
+                style={[styles.tile, { width: journeyTileWidth }]}>
+                <View style={[styles.symbolRow, { height: SYMBOL_ROW_HEIGHT }]}>
+                  <ChakraJourneySymbol entry={entry} active={active} size={symbolSize} />
+                </View>
+                <CaminoText
+                  variant="caption"
+                  numberOfLines={1}
+                  style={{
+                    marginTop: 4,
+                    textAlign: 'center',
+                    color: active ? entry.colors.accent : theme.colors.textSecondary,
+                    fontWeight: active ? '600' : '400',
+                  }}>
+                  {entry.name}
+                </CaminoText>
+                <CaminoText
+                  variant="caption"
+                  color="textMuted"
+                  numberOfLines={1}
+                  style={{ marginTop: 2, textAlign: 'center', fontSize: 10 }}>
+                  {essenceShort(entry.essence)}
+                </CaminoText>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
     </CaminoSurface>
   );
 }
@@ -103,24 +119,31 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     maxWidth: '52%',
   },
-  timeline: {
+  railHost: {
+    position: 'relative',
+    marginHorizontal: -4,
+  },
+  connector: {
+    position: 'absolute',
     height: 1,
-    opacity: 0.5,
-    marginBottom: 4,
+    opacity: 0.55,
+    zIndex: 0,
+  },
+  scroll: {
+    zIndex: 1,
   },
   rail: {
-    gap: 8,
-    paddingVertical: 4,
-    paddingRight: 4,
+    gap: 4,
+    paddingVertical: 2,
+    paddingHorizontal: 4,
+    alignItems: 'flex-start',
   },
   tile: {
     alignItems: 'center',
-    width: 72,
   },
-  iconWrap: {
-    borderRadius: 999,
-    borderWidth: 2,
-    borderColor: 'transparent',
-    padding: 2,
+  symbolRow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
   },
 });

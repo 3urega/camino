@@ -1,10 +1,9 @@
 import type { EditorialDayDetailResponse } from '@camino/contracts';
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
-import { CaminoButton } from '@/components/ui/CaminoButton';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
@@ -105,40 +104,81 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
         ) : null}
         {phase.kind === 'empty' ? (
           <View style={styles.emptyBlock}>
-            <CaminoText variant="body" color="textSecondary">
-              Aún no hay una jornada publicada para {program.label} en este entorno.
-            </CaminoText>
-            <CaminoText variant="caption" color="textSecondary" style={{ marginTop: 8 }}>
-              Cuando la API tenga el día {SUGGESTED_DAY_ORDINAL}, aparecerá aquí el título y un adelanto
-              de la enseñanza.
-            </CaminoText>
+            <View style={[styles.readyShell, { borderColor: theme.colors.borderHairline }]}>
+              <View
+                style={[
+                  styles.thumb,
+                  { backgroundColor: program.accentMuted, borderColor: theme.colors.borderHairline },
+                ]}>
+                <SymbolView
+                  name={{ ios: 'sun.max', android: 'wb_sunny', web: 'wb_sunny' }}
+                  size={22}
+                  tintColor={theme.colors.textMuted}
+                />
+              </View>
+              <View style={styles.readyCopy}>
+                <CaminoText variant="caption" color="textMuted">
+                  Próximamente
+                </CaminoText>
+                <CaminoText variant="body" color="textSecondary" style={{ marginTop: 4 }}>
+                  La jornada de hoy se mostrará aquí cuando el contenido esté publicado para{' '}
+                  {program.label}.
+                </CaminoText>
+              </View>
+            </View>
           </View>
         ) : null}
         {phase.kind === 'ready' ? (
-          <>
-            <CaminoText variant="caption" color="textSecondary">
-              {meta}
-            </CaminoText>
-            <CaminoText variant="editorialTitle">
-              {phase.day.title ?? `Día ${phase.day.ordinal}`}
-            </CaminoText>
-            {phase.stale ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Ir a la práctica de hoy"
+            onPress={onOpenPractice}
+            style={({ pressed }) => [
+              styles.readyShell,
+              {
+                borderColor: theme.colors.borderHairline,
+                opacity: pressed ? 0.92 : 1,
+              },
+            ]}>
+            <View
+              style={[
+                styles.thumb,
+                { backgroundColor: program.accentMuted, borderColor: program.accent },
+              ]}>
+              <SymbolView
+                name={{ ios: 'play.fill', android: 'play_arrow', web: 'play_arrow' }}
+                size={24}
+                tintColor={theme.colors.accent}
+              />
+            </View>
+            <View style={styles.readyCopy}>
               <CaminoText variant="caption" color="textSecondary">
-                Mostrando caché local
+                {meta}
               </CaminoText>
-            ) : null}
-            {pickTeaser(phase.day) ? (
-              <CaminoText variant="body" color="textSecondary" numberOfLines={3} style={{ lineHeight: 22 }}>
-                {pickTeaser(phase.day)}
+              <CaminoText variant="editorialTitle" numberOfLines={2} style={{ marginTop: 4 }}>
+                {phase.day.title ?? `Día ${phase.day.ordinal}`}
               </CaminoText>
-            ) : null}
-            <CaminoButton
-              label="Ir a la práctica"
-              variant="secondary"
-              onPress={onOpenPractice}
-              style={styles.cta}
+              {phase.stale ? (
+                <CaminoText variant="caption" color="textMuted" style={{ marginTop: 4 }}>
+                  Caché local
+                </CaminoText>
+              ) : null}
+              {pickTeaser(phase.day) ? (
+                <CaminoText
+                  variant="body"
+                  color="textSecondary"
+                  numberOfLines={2}
+                  style={{ marginTop: 6, lineHeight: 20 }}>
+                  {pickTeaser(phase.day)}
+                </CaminoText>
+              ) : null}
+            </View>
+            <SymbolView
+              name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+              size={20}
+              tintColor={theme.colors.textMuted}
             />
-          </>
+          </Pressable>
         ) : null}
       </CaminoStack>
     </CaminoSurface>
@@ -155,9 +195,27 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   emptyBlock: {
-    paddingVertical: 8,
+    paddingVertical: 4,
   },
-  cta: {
-    alignSelf: 'flex-start',
+  readyShell: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+  },
+  thumb: {
+    width: 56,
+    height: 56,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  readyCopy: {
+    flex: 1,
+    minWidth: 0,
   },
 });

@@ -1,6 +1,7 @@
 import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 import { useCaminoTheme } from '@/theme';
@@ -8,6 +9,9 @@ import { useCaminoTheme } from '@/theme';
 export default function TabLayout() {
   const { theme } = useCaminoTheme();
   const { colors, spacing } = theme;
+  const insets = useSafeAreaInsets();
+  const tabBarContentHeight = Platform.OS === 'ios' ? 56 : 52;
+  const tabBarHeight = tabBarContentHeight + insets.bottom;
 
   return (
     <Tabs
@@ -16,15 +20,19 @@ export default function TabLayout() {
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
-          backgroundColor: colors.surfaceGlass,
+          backgroundColor: Platform.OS === 'web' ? colors.backgroundElevated : colors.surfaceGlass,
           borderTopColor: colors.borderHairline,
           borderTopWidth: 1,
           paddingTop: spacing.xs,
-          height: Platform.OS === 'ios' ? 88 : 64,
+          paddingBottom: Math.max(insets.bottom, spacing.xs),
+          height: tabBarHeight,
         },
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: '500',
+        },
+        tabBarItemStyle: {
+          paddingVertical: 2,
         },
       }}>
       <Tabs.Screen

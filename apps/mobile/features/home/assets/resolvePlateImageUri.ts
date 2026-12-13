@@ -12,7 +12,7 @@ export function resolvePlateImageUri(source: ImageSourcePropType): string {
   if (typeof source === 'number') {
     const resolve = Image.resolveAssetSource;
     if (typeof resolve === 'function') {
-      return resolve(source).uri ?? '';
+      return resolve(source)?.uri ?? '';
     }
   }
   return '';
