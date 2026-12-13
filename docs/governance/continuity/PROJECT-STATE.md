@@ -8,18 +8,18 @@ current:
   stage_document: docs/planning/stages/STAGE-03.md
   spec_id: SPEC-03
   spec_document: docs/specs/SPEC-03-product-foundations.md
-  batch_id: BATCH-15
-  batch_document: docs/batches/BATCH-15.md
-  issue_id: null
-  issue_document: docs/issues/BATCH-15.md
-  next_action: plan_next_batch
+  batch_id: BATCH-16
+  batch_document: docs/batches/BATCH-16.md
+  issue_id: BATCH-16-ISSUE-01
+  issue_document: docs/issues/BATCH-16.md
+  next_action: execute_issue
 status:
   stage: in_progress
   spec: approved
-  batch: completed
-  issue: completed
+  batch: in_progress
+  issue: pending
 ```
 
-**BATCH-15:** cerrado (ISSUE-01…03 + evidencia `docs/evidence/SPEC-03/batch-15/`).
+**BATCH-16:** integración y cierre SPEC-03 (3 issues en GitHub #18, #20, #19).
 
-**Siguiente:** `/next-batch` para generar **BATCH-16** (integración y cierre SPEC-03).
+**Siguiente:** `/next-issue` → ISSUE-01 (pantalla Fundamentos + API editorial).
