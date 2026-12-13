@@ -2,18 +2,18 @@
 
 - SPEC: [SPEC-03](../specs/SPEC-03-product-foundations.md)
 - Batch: [BATCH-16](../batches/BATCH-16.md)
-- Status: draft
+- Status: completed
 - Publication: published
 
 ## List
 
-- [ ] BATCH-16-ISSUE-01 Fundamentals screen: editorial day from API
-- [ ] BATCH-16-ISSUE-02 Persistence demo and editorial media on Fundamentals
-- [ ] BATCH-16-ISSUE-03 SPEC-03 closure, evidence, and architecture docs
+- [x] BATCH-16-ISSUE-01 Fundamentals screen: editorial day from API
+- [x] BATCH-16-ISSUE-02 Persistence demo and editorial media on Fundamentals
+- [x] BATCH-16-ISSUE-03 SPEC-03 closure, evidence, and architecture docs
 
 ## BATCH-16-ISSUE-01 Fundamentals screen: editorial day from API
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-16
 - Depends on: none
@@ -37,10 +37,10 @@ None (consumes existing `packages/contracts` content DTOs only).
 
 ### Acceptance criteria
 
-- [ ] From **Inicio**, user opens Fundamentos and sees loading then editorial content for program `muladhara` day `1` when API is running and seeded.
-- [ ] With API stopped after a successful load, user can still see cached content or a documented error path without crash.
-- [ ] At least two modalities from the fixture are visibly listed with their blocks.
-- [ ] Evidence file describes dev setup (`dev:api`, `db:seed`, `dev:mobile`) and navigation path.
+- [x] From **Inicio**, user opens Fundamentos and sees loading then editorial content for program `muladhara` day `1` when API is running and seeded.
+- [x] With API stopped after a successful load, user can still see cached content or a documented error path without crash.
+- [x] At least two modalities from the fixture are visibly listed with their blocks.
+- [x] Evidence file describes dev setup (`dev:api`, `db:seed`, `dev:mobile`) and navigation path.
 
 ### Verification
 
@@ -56,7 +56,7 @@ None (consumes existing `packages/contracts` content DTOs only).
 
 ## BATCH-16-ISSUE-02 Persistence demo and editorial media on Fundamentals
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-16
 - Depends on: BATCH-16-ISSUE-01
@@ -80,10 +80,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] User action on Fundamentos writes a value to local storage; after force-stop and reopen, the value is shown again.
-- [ ] At least one seeded `mediaRefs` entry is presented with a working HTTPS URL when API serves `/media` fixtures.
-- [ ] Evidence includes restart steps and media URL example.
-- [ ] Mobile typecheck and lint pass.
+- [x] User action on Fundamentos writes a value to local storage; after force-stop and reopen, the value is shown again.
+- [x] At least one seeded `mediaRefs` entry is presented with a working HTTPS URL when API serves `/media` fixtures.
+- [x] Evidence includes restart steps and media URL example.
+- [x] Mobile typecheck and lint pass.
 
 ### Verification
 
@@ -99,7 +99,7 @@ None.
 
 ## BATCH-16-ISSUE-03 SPEC-03 closure, evidence, and architecture docs
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-16
 - Depends on: BATCH-16-ISSUE-02
@@ -123,11 +123,11 @@ None (documentation and governance only).
 
 ### Acceptance criteria
 
-- [ ] Closure report lists SPEC-03 criteria 1–7, 9–10 with pass/fail and evidence links.
-- [ ] BATCH-16 marked completed in batch file and SPEC checklist.
-- [ ] DOC-06 or APPLICATION-CATALOG updated where a DF-03 or pillar outcome was only in evidence before.
-- [ ] Root `pnpm lint` and `pnpm typecheck` recorded in closure report with date.
-- [ ] `PROJECT-STATE` updated for post–SPEC-03 handoff.
+- [x] Closure report lists SPEC-03 criteria 1–7, 9–10 with pass/fail and evidence links.
+- [x] BATCH-16 marked completed in batch file and SPEC checklist.
+- [x] DOC-06 or APPLICATION-CATALOG updated where a DF-03 or pillar outcome was only in evidence before.
+- [x] Root `pnpm lint` and `pnpm typecheck` recorded in closure report with date.
+- [x] `PROJECT-STATE` updated for post–SPEC-03 handoff.
 
 ### Verification
 

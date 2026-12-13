@@ -565,9 +565,9 @@ Este escenario no implica que el producto deba permanecer offline-first a largo 
 | Hosting backend | Proveedor de coste cero o muy bajo | **Propuesta** — RISK-02-07 GO sin proveedor cerrado |
 | CI/CD | Por definir | **Pendiente** |
 
-## 18. Decisiones arquitectónicas (ARCH) — estado tras SPEC-02
+## 18. Decisiones arquitectónicas (ARCH) — estado tras SPEC-02 y SPEC-03
 
-Fuente consolidada: [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) §3; [`SPEC-02`](../specs/SPEC-02-stack-validation-spike.md) entregable C.
+Fuentes: [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) (spikes); [`SPEC-03/CLOSURE-REPORT.md`](../evidence/SPEC-03/CLOSURE-REPORT.md) (fundamentos producto).
 
 | ID | Decisión | Estado DOC-06 | Notas |
 |---|---|---|---|
@@ -577,7 +577,7 @@ Fuente consolidada: [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md)
 | ARCH-004 | Sync entre dispositivos | Fuera MVP | STAGE-07 |
 | ARCH-005 | Publicación contenido | Pendiente producto | STAGE-04 |
 | ARCH-006 | Multimedia MVP | **Propuesta** | RISK-02-04 GO |
-| ARCH-007 | Persistencia local progreso/diario | **Propuesta** | Local en dispositivo; tecnología STAGE-03 |
+| ARCH-007 | Persistencia local progreso/diario | **Implementada (fundamentos)** | DF-03-02: Async Storage + fachada JSON; demo Fundamentos STAGE-03 — [`issue-01-df-03-02`](../evidence/SPEC-03/batch-15/issue-01-df-03-02-persistence.md) |
 | ARCH-008 | Config RN / Expo | **Confirmada** | Expo 58, pnpm monorepo |
 | ARCH-009 | Audio / vídeo | **Propuesta** | Stack Expo candidato viable |
 | ARCH-010 | Renderizado avanzado (Skia) | **Confirmada (spike)** | Spikes Home/actividad; no DOC-07 completo |

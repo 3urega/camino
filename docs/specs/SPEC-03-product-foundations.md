@@ -3,7 +3,7 @@
 | Campo | Valor |
 |-------|--------|
 | **Identificador** | SPEC-03 |
-| **Estado** | **Approved** |
+| **Estado** | **Completed** |
 | **Etapa** | STAGE-03 |
 | **Aprobación** | 2026-12-12 (responsable proyecto) |
 | **Referencias** | [GLOBAL-PLAN](../planning/GLOBAL-PLAN.md) v0.3 §3, [STAGE-03](../planning/stages/STAGE-03.md), [PROJECT-STATE](../governance/continuity/PROJECT-STATE.md), [CLOSURE-REPORT SPEC-02](../evidence/SPEC-02/CLOSURE-REPORT.md), [DOC-06](../02-architecture/DOC-06-arquitectura-tecnica-v0.1.md), [APPLICATION-CATALOG](../02-architecture/APPLICATION-CATALOG.md) |
@@ -121,7 +121,7 @@ Al cerrar SPEC-03 (y STAGE-03):
 | BATCH-13 | Política y pipeline multimedia + asset E2E prueba | [BATCH-13](../batches/BATCH-13.md) | completed |
 | BATCH-14 | Modelo contenido, contracts, API lectura, seed mínimo | [BATCH-14](../batches/BATCH-14.md) | completed |
 | BATCH-15 | Shell app: nav, API client, persistencia, caché, estados | [BATCH-15](../batches/BATCH-15.md) | completed |
-| BATCH-16 | Integración y cierre SPEC-03 | [BATCH-16](../batches/BATCH-16.md) | in_progress |
+| BATCH-16 | Integración y cierre SPEC-03 | [BATCH-16](../batches/BATCH-16.md) | completed |
 
 Los archivos `docs/batches/BATCH-NN.md` se crean con `/next-batch` tras **aprobación** de esta SPEC.
 

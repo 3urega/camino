@@ -23,4 +23,5 @@ export async function clearPreference(key: string): Promise<void> {
 export const PreferenceKeys = {
   lastOpenedProgramSlug: 'lastOpenedProgramSlug',
   spikeStorageCheck: 'spikeStorageCheck',
+  fundamentalsLastViewedAt: 'fundamentalsLastViewedAt',
 } as const;

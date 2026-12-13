@@ -1,7 +1,7 @@
 # BATCH-16 — Integración y cierre SPEC-03
 
 - **SPEC:** [SPEC-03](../specs/SPEC-03-product-foundations.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Componer en la app móvil la pantalla de integración «Fundamentos» que demuestra design system + consumo de la jornada de prueba vía API + persistencia local verificable, y ejecutar el checklist de cierre de SPEC-03 / STAGE-03 con evidencia consolidada.
 
 ## Alcance

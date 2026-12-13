@@ -8,18 +8,18 @@ current:
   stage_document: docs/planning/stages/STAGE-03.md
   spec_id: SPEC-03
   spec_document: docs/specs/SPEC-03-product-foundations.md
-  batch_id: BATCH-16
-  batch_document: docs/batches/BATCH-16.md
-  issue_id: BATCH-16-ISSUE-01
-  issue_document: docs/issues/BATCH-16.md
-  next_action: execute_issue
+  batch_id: null
+  batch_document: null
+  issue_id: null
+  issue_document: null
+  next_action: plan_next_spec
 status:
-  stage: in_progress
-  spec: approved
-  batch: in_progress
-  issue: pending
+  stage: completed
+  spec: completed
+  batch: null
+  issue: null
 ```
 
-**BATCH-16:** integración y cierre SPEC-03 (3 issues en GitHub #18, #20, #19).
+**STAGE-03 / SPEC-03:** cerradas — informe [`docs/evidence/SPEC-03/CLOSURE-REPORT.md`](../../evidence/SPEC-03/CLOSURE-REPORT.md).
 
-**Siguiente:** `/next-issue` → ISSUE-01 (pantalla Fundamentos + API editorial).
+**Siguiente:** `/next-spec` para **STAGE-04 (Muladhara)** o `/next-etapa` si falta planning formal de STAGE-04 en disco.

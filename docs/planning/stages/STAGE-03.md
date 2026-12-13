@@ -4,7 +4,7 @@
 |-------|--------|
 | **Etapa** | STAGE-03 |
 | **Planning global** | [GLOBAL-PLAN.md](../GLOBAL-PLAN.md) v0.3 |
-| **Estado** | in_progress |
+| **Estado** | completed |
 | **Versión** | 0.2 |
 | **Fecha** | 2026-12-12 |
 
@@ -77,7 +77,7 @@
 
 | SPEC | Título | Documento | Estado |
 |------|--------|-----------|--------|
-| SPEC-03 | Fundamentos de producto (diseño, media, contenido, infra app) | [SPEC-03-product-foundations.md](../../specs/SPEC-03-product-foundations.md) | draft |
+| SPEC-03 | Fundamentos de producto (diseño, media, contenido, infra app) | [SPEC-03-product-foundations.md](../../specs/SPEC-03-product-foundations.md) | completed |
 
 Referencia etapas cerradas:
 

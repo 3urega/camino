@@ -134,20 +134,20 @@
 
 #### `SPEC-03-product-foundations.md`
 
-- **Estado:** **Approved** (2026-12-12)
+- **Estado:** **Completed** (cierre 2026-12-13 — [`evidence/SPEC-03/CLOSURE-REPORT.md`](evidence/SPEC-03/CLOSURE-REPORT.md))
 - **Etapa:** STAGE-03 (fundamentos de producto)
 - **Qué es:** Capa transversal antes de Muladhara: diseño RN, multimedia, contenido/API, shell móvil — no 21×4 ni Home producto final
 - **Buscar aquí:**
   - Pilares → batches **BATCH-12…16** (visual, media, contenido, infra app, integración)
   - Decisiones DF-03-01…04; criterios de aceptación
   - Exclusiones (STAGE-04 Muladhara)
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → BATCH-15 / `execute_issue`
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → STAGE-03 cerrada; `plan_next_spec` (STAGE-04)
 
 ---
 
 ### `batches/`
 
-SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md). SPEC-03: **BATCH-12–14** completed; **BATCH-15** in_progress; **BATCH-16** planned.
+SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md). SPEC-03 **completed** — [`evidence/SPEC-03/CLOSURE-REPORT.md`](evidence/SPEC-03/CLOSURE-REPORT.md); batches **12–16** completed.
 
 | Archivo | Objetivo | Notas |
 |---------|----------|--------|
@@ -158,7 +158,8 @@ SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con [`CLOSUR
 | [`BATCH-12.md`](batches/BATCH-12.md) | Sistema visual RN (tokens, Skia) | SPEC-03, **completed** |
 | [`BATCH-13.md`](batches/BATCH-13.md) | Política media + pipeline + spike móvil | SPEC-03, **completed** |
 | [`BATCH-14.md`](batches/BATCH-14.md) | Modelo contenido, seed, API lectura | SPEC-03, **completed** |
-| [`BATCH-15.md`](batches/BATCH-15.md) | Shell móvil: nav, API client, persistencia | SPEC-03, **in_progress** |
+| [`BATCH-15.md`](batches/BATCH-15.md) | Shell móvil: nav, API client, persistencia | SPEC-03, **completed** |
+| [`BATCH-16.md`](batches/BATCH-16.md) | Integración Fundamentos + cierre SPEC-03 | SPEC-03, **completed** |
 | [`BATCH-01.md`](batches/BATCH-01.md) | Workspace PNPM, packages compartidos, TypeScript y tooling común | Fundación |
 | [`BATCH-02.md`](batches/BATCH-02.md) | Scaffold `apps/mobile` (Expo), `apps/api` (NestJS), `apps/admin` (Next.js) | Aplicaciones |
 | [`BATCH-03.md`](batches/BATCH-03.md) | Docker Compose + PostgreSQL, Prisma en API, health con DB | Infraestructura |

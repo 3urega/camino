@@ -166,15 +166,18 @@ Referencia funcional; distinguir de lo **existente** / **validado** en §5.4.
 | Elemento | Estado | Notas |
 |---|---|---|
 | Proyecto Expo / Router | **Existente** | `apps/mobile/` |
-| Pantalla Home producto | **Existente** (placeholder) | `app/(tabs)/index.tsx` — no implementa recorrido |
+| Pantalla Home producto | **Existente** (shell Inicio) | `app/(tabs)/index.tsx` — entrada producto; recorrido Muladhara STAGE-04 |
+| Pantalla integración Fundamentos | **Existente** | `app/(tabs)/fundamentals.tsx` — contenido editorial API + persistencia demo ([`CLOSURE-REPORT.md`](../evidence/SPEC-03/CLOSURE-REPORT.md)) |
 | Hub spikes SPEC-02 | **Existente** | `app/(tabs)/spikes/` (stack; pestaña **Spikes**) |
 | Spike API (RISK-02-01) | **Existente** | `app/(tabs)/spikes/two.tsx`, `lib/spike-api.ts` |
 | Spike Reanimated (RISK-02-02) | **Existente** | `app/(tabs)/spikes/reanimated.tsx` |
 | Spike AV (RISK-02-04) | **Validado** | `spikes/spike-audio.tsx`, `spikes/spike-video.tsx` — **GO** batch-08 |
-| Consumo API dominio pedagógico | — | **Planificado** |
-| Persistencia local progreso/diario | — | **Hipótesis pendiente** (tecnología no decidida; BATCH-09 SPEC-02 acotado) |
-| Skia / fondos DOC-07 | — | **Hipótesis pendiente**; BATCH-07 |
-| `@camino/contracts` en mobile | — | **Existente** paquete en monorepo; **no** enlazado en mobile aún |
+| Consumo API contenido editorial | **Existente** | `lib/content-api.ts`, Fundamentos + spike Content API — STAGE-03 |
+| Persistencia local (fundamentos) | **Existente** | Async Storage + `local-store` / `preferences` (DF-03-02); demo Fundamentos |
+| Persistencia progreso/diario producto | — | **Planificado** STAGE-04+ |
+| Skia / fondos DOC-07 producto | — | Spikes GO; Home producto STAGE-04 |
+| `@camino/contracts` en mobile | **Existente** | Dependencia mobile; tipos contenido sin Zod en cliente |
+| Media editorial desde API `/media` | **Existente** (dev) | `lib/media-url.ts`; política [`MEDIA-ASSET-POLICY.md`](../03-engineering/MEDIA-ASSET-POLICY.md) |
 
 **SPEC-02 COMPLETED:** veredictos **GO** consolidados en [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md). Spikes en repo (API, Reanimated, Skia, audio…) **no** son capacidades de producto.
 
