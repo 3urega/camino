@@ -135,7 +135,7 @@ docs/
 ├── specs/
 │   ├── SPEC-01-monorepo-foundation.md   # STAGE-01 completed
 │   ├── SPEC-02-stack-validation-spike.md  # STAGE-02 COMPLETED — informe docs/evidence/SPEC-02/CLOSURE-REPORT.md
-│   └── SPEC-03-product-foundations.md    # STAGE-03 Draft — fundamentos producto; batches 12–16 previstos
+│   └── SPEC-03-product-foundations.md    # STAGE-03 completed — fundamentos; batches 12–16; CLOSURE evidence/SPEC-03/
 │
 ├── batches/
 │   ├── BATCH-01.md                   # Fundación workspace/packages/tooling — completed

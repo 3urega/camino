@@ -29,7 +29,7 @@ export default function ProductHomeScreen() {
         </CaminoText>
 
         <Link href="/fundamentals" asChild>
-          <CaminoButton variant="secondary" label="Fundamentos (stub BATCH-16)" />
+          <CaminoButton variant="secondary" label="Fundamentos" />
         </Link>
 
         <View style={styles.section}>

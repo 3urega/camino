@@ -158,8 +158,7 @@ SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con [`CLOSUR
 | [`BATCH-12.md`](batches/BATCH-12.md) | Sistema visual RN (tokens, Skia) | SPEC-03, **completed** |
 | [`BATCH-13.md`](batches/BATCH-13.md) | Política media + pipeline + spike móvil | SPEC-03, **completed** |
 | [`BATCH-14.md`](batches/BATCH-14.md) | Modelo contenido, seed, API lectura | SPEC-03, **completed** |
-| [`BATCH-15.md`](batches/BATCH-15.md) | Shell móvil: nav, API client, persistencia | SPEC-03, **completed** |
-| [`BATCH-16.md`](batches/BATCH-16.md) | Integración Fundamentos + cierre SPEC-03 | SPEC-03, **completed** |
+| [`BATCH-15.md`](batches/BATCH-15.md) | Shell móvil: nav, API client, persistencia | SPEC-03, **in_progress** |
 | [`BATCH-01.md`](batches/BATCH-01.md) | Workspace PNPM, packages compartidos, TypeScript y tooling común | Fundación |
 | [`BATCH-02.md`](batches/BATCH-02.md) | Scaffold `apps/mobile` (Expo), `apps/api` (NestJS), `apps/admin` (Next.js) | Aplicaciones |
 | [`BATCH-03.md`](batches/BATCH-03.md) | Docker Compose + PostgreSQL, Prisma en API, health con DB | Infraestructura |
@@ -231,6 +230,11 @@ Generación y publicación GitHub: [`.agents/skills/create-batch-issues/`](../.a
 - **Buscar aquí:** veredictos definitivos antes de abrir DOC-06 o APPLICATION-CATALOG.
 
 #### `DOC-06-arquitectura-tecnica-v0.1.md`
+#### `evidence/SPEC-03/CLOSURE-REPORT.md`
+
+- **Qué es:** Cierre SPEC-03 / STAGE-03 — criterios 1–7 y 9–10, enlaces a evidencia batches 12–16.
+- **Buscar aquí:** trazabilidad Fundamentos (`apps/mobile/app/(tabs)/fundamentals.tsx`), handoff STAGE-04.
+
 
 - **Estado:** Revisado v0.2 (decisiones ARCH post SPEC-02)
 - **Qué es:** Arquitectura técnica de referencia (reglas §7.2, módulos lógicos §7.3, backend/persistencia por validar).
