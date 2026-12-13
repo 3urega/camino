@@ -1,6 +1,7 @@
-import { Image, Platform, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
+import { SymbolView } from 'expo-symbols';
 
 import { CaminoButton } from '@/components/ui/CaminoButton';
 import { CaminoStack } from '@/components/ui/CaminoStack';
@@ -8,15 +9,16 @@ import { CaminoText } from '@/components/ui/CaminoText';
 import { CinematicBackground } from '@/components/visual';
 import { HeroScrimOverlay } from '@/features/home/components/HeroScrimOverlay';
 import { getChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
-import { useHomeLayout, programHasEnergyFx } from '@/features/home/hooks/useHomeLayout';
+import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { programThemes, type ProgramId } from '@/theme/tokens/program-themes';
-import { ChakraEnergyVisual } from '@/visuals/chakra-energy';
+import { useCaminoTheme } from '@/theme';
 
 export type HomeHeroSectionProps = {
   programId: ProgramId;
   heroSource: ImageSourcePropType | null;
   backgroundSource?: ImageSourcePropType | null;
   glowBoost?: SharedValue<number>;
+  topInset?: number;
   onContinuePress: () => void;
   onContinuePressIn?: () => void;
   onContinuePressOut?: () => void;
@@ -27,30 +29,36 @@ export function HomeHeroSection({
   heroSource,
   backgroundSource,
   glowBoost,
+  topInset = 0,
   onContinuePress,
   onContinuePressIn,
   onContinuePressOut,
 }: HomeHeroSectionProps) {
-  const layout = useHomeLayout();
-  const program = programThemes[programId];
   const catalog = getChakraCatalogEntry(programId);
+  const layout = useHomeLayout(catalog.scene.photoPlateAspect);
+  const { theme } = useCaminoTheme();
+  const program = programThemes[programId];
   const progressLabel = `${String(catalog.order).padStart(2, '0')} / 07 · ${program.label.toUpperCase()}`;
 
-  const heroWidth = layout.width;
+  const plateAspect = catalog.scene.photoPlateAspect;
+  const heroWidth = layout.heroFrameWidth;
   const heroHeight = layout.heroHeight;
-  const useSkiaYantra =
-    Platform.OS !== 'web' && programHasEnergyFx(programId) && heroSource != null;
+  const photoBackground = Boolean(backgroundSource);
+  const photoPlate = layout.photoPlateHero && photoBackground;
 
-  const yantraSlotWidth = layout.isWideHero ? heroWidth * 0.46 : heroWidth;
-  const yantraSlotHeight = layout.isWideHero ? heroHeight : heroHeight * 0.58;
+  const frameStyle = photoPlate
+    ? { width: heroWidth, aspectRatio: plateAspect }
+    : { width: heroWidth, height: heroHeight };
+
+  const scrimHeight = heroHeight;
 
   return (
-    <View style={[styles.root, { height: heroHeight, width: heroWidth }]}>
+    <View style={[styles.root, frameStyle]}>
       {backgroundSource ? (
         <Image
           source={backgroundSource}
-          style={StyleSheet.absoluteFill}
-          resizeMode="cover"
+          style={styles.plateImage}
+          resizeMode="contain"
           accessibilityIgnoresInvertColors
           accessibilityLabel={`Paisaje ${program.label}`}
         />
@@ -58,67 +66,70 @@ export function HomeHeroSection({
         <CinematicBackground programId={programId} glowBoost={glowBoost} />
       )}
 
-      <View
-        style={[
-          styles.yantraLayer,
-          layout.isWideHero
-            ? { right: 0, width: yantraSlotWidth, height: heroHeight }
-            : { left: 0, right: 0, top: 0, height: yantraSlotHeight },
-        ]}
-        pointerEvents="none">
-        {useSkiaYantra ? (
-          <ChakraEnergyVisual
-            programId={programId}
-            intensity="definitive"
-            width={yantraSlotWidth}
-            height={yantraSlotHeight}
-            includeBackground={!backgroundSource}
-          />
-        ) : heroSource ? (
-          <View style={styles.staticYantraWrap}>
-            <View
-              style={[
-                styles.yantraGlow,
-                { shadowColor: program.accent, backgroundColor: program.glow },
-              ]}
-            />
-            <Image
-              source={heroSource}
-              style={styles.staticYantra}
-              resizeMode="contain"
-              accessibilityIgnoresInvertColors
-              accessibilityLabel={`Yantra ${program.label}`}
-            />
-          </View>
-        ) : null}
-      </View>
+      {!photoBackground && heroSource ? (
+        <Image
+          source={heroSource}
+          style={styles.fallbackYantra}
+          resizeMode="contain"
+          accessibilityIgnoresInvertColors
+          accessibilityLabel={`Yantra ${program.label}`}
+        />
+      ) : null}
 
-      <HeroScrimOverlay width={heroWidth} height={heroHeight} />
+      <HeroScrimOverlay width={heroWidth} height={scrimHeight} photoPlate={photoPlate} />
+
+      {photoPlate ? (
+        <View style={[styles.brandRow, { top: topInset + 10, left: layout.gutter }]}>
+          <SymbolView
+            name={{ ios: 'sparkle', android: 'auto_awesome', web: 'auto_awesome' }}
+            size={20}
+            tintColor={theme.colors.accent}
+          />
+          <CaminoText variant="programName" color="text">
+            Camino de Conciencia
+          </CaminoText>
+        </View>
+      ) : null}
 
       <View
         style={[
           styles.copyColumn,
-          layout.isWideHero
-            ? { width: heroWidth * 0.5, paddingLeft: layout.gutter, paddingRight: 16 }
-            : { width: heroWidth, paddingHorizontal: layout.gutter },
+          photoPlate
+            ? {
+                top: topInset + 56,
+                bottom: undefined,
+                width: heroWidth * 0.88,
+                paddingHorizontal: layout.gutter,
+              }
+            : {
+                bottom: 0,
+                width: layout.isWideHero ? heroWidth * 0.5 : heroWidth,
+                paddingHorizontal: layout.gutter,
+              },
         ]}>
-        <CaminoStack gap="sm" style={styles.copyStack}>
-          <CaminoText variant="label">Tu viaje interior</CaminoText>
-          <CaminoText variant="display" style={styles.displayLine}>
-            Tu camino comienza aquí
+        <CaminoStack gap="xs" style={styles.copyStack}>
+          <CaminoText variant="label" color="textSecondary">
+            TU VIAJE INTERIOR
           </CaminoText>
-          <CaminoText variant="caption" color="textSecondary">
+          <CaminoText variant="display" color="text" accessibilityRole="header">
+            {`Tu camino\ncomienza aquí`}
+          </CaminoText>
+          <CaminoText variant="caption" color="accent" style={styles.progressLine}>
             {progressLabel}
           </CaminoText>
-          <CaminoText variant="programName" style={{ color: program.accent }}>
-            {program.label}
-          </CaminoText>
-          <CaminoText variant="body" color="textSecondary" numberOfLines={2}>
-            {catalog.essence}
-          </CaminoText>
+          {!photoPlate ? (
+            <>
+              <CaminoText variant="programName" style={{ color: program.accent }}>
+                {program.label}
+              </CaminoText>
+              <CaminoText variant="body" color="textSecondary" numberOfLines={2}>
+                {catalog.essence}
+              </CaminoText>
+            </>
+          ) : null}
           <View style={styles.ctaWrap}>
             <CaminoButton
-              label="Continuar mi camino →"
+              label="Continuar mi camino"
               variant="primary"
               onPress={onContinuePress}
               onPressIn={onContinuePressIn}
@@ -136,54 +147,43 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     overflow: 'hidden',
     backgroundColor: '#08040a',
+    maxWidth: '100%',
   },
-  yantraLayer: {
-    position: 'absolute',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  staticYantraWrap: {
-    flex: 1,
+  plateImage: {
+    ...StyleSheet.absoluteFill,
     width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
+    height: '100%',
   },
-  yantraGlow: {
+  fallbackYantra: {
     position: 'absolute',
-    width: '58%',
-    aspectRatio: 1,
-    borderRadius: 999,
-    opacity: 0.35,
-    shadowOpacity: 0.9,
-    shadowRadius: 48,
-    shadowOffset: { width: 0, height: 0 },
+    alignSelf: 'center',
+    top: '14%',
+    width: '68%',
+    height: '52%',
   },
-  staticYantra: {
-    width: '72%',
-    height: '78%',
+  brandRow: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    zIndex: 2,
   },
   copyColumn: {
     position: 'absolute',
     left: 0,
-    bottom: 0,
-    paddingBottom: 28,
-    paddingTop: 24,
-    justifyContent: 'flex-end',
+    paddingBottom: 24,
+    justifyContent: 'flex-start',
+    zIndex: 2,
   },
   copyStack: {
-    maxWidth: 400,
+    maxWidth: 320,
   },
-  displayLine: {
-    fontSize: 32,
-    lineHeight: 38,
+  progressLine: {
+    letterSpacing: 0.6,
+    marginTop: 4,
   },
   ctaWrap: {
-    marginTop: 8,
+    marginTop: 12,
     alignSelf: 'flex-start',
-    shadowColor: '#000',
-    shadowOpacity: 0.45,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 6,
   },
 });

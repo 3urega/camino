@@ -35,12 +35,14 @@ export function CoreRadianceLayer({
   const half = layout.size / 2;
   const coreR = half * ringRadius.core;
 
-  const coreGlow = useDerivedValue(() =>
-    coreVolumetricOpacity(breath.value, coreIntensity, centerBrightnessScale),
-  );
-  const outerPulse = useDerivedValue(() =>
-    coreRadianceOuterPulse(breath.value, auraIntensity),
-  );
+  const coreGlow = useDerivedValue(() => {
+    'worklet';
+    return coreVolumetricOpacity(breath.value, coreIntensity, centerBrightnessScale);
+  });
+  const outerPulse = useDerivedValue(() => {
+    'worklet';
+    return coreRadianceOuterPulse(breath.value, auraIntensity);
+  });
 
   const blurTight = Math.max(6, bloomIntensity * 0.28);
   const blurWide = Math.max(10, bloomIntensity * 0.55);

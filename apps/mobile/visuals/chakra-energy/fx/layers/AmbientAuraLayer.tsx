@@ -22,11 +22,18 @@ export function AmbientAuraLayer({
   goldColor,
   breath,
 }: Props) {
-  const outerOpacity = useDerivedValue(() =>
-    auraOuterOpacity(breath.value, auraIntensity),
-  );
-  const midOpacity = useDerivedValue(() => auraMidOpacity(breath.value, auraIntensity));
-  const goldOpacity = useDerivedValue(() => auraGoldOpacity(breath.value, auraIntensity));
+  const outerOpacity = useDerivedValue(() => {
+    'worklet';
+    return auraOuterOpacity(breath.value, auraIntensity);
+  });
+  const midOpacity = useDerivedValue(() => {
+    'worklet';
+    return auraMidOpacity(breath.value, auraIntensity);
+  });
+  const goldOpacity = useDerivedValue(() => {
+    'worklet';
+    return auraGoldOpacity(breath.value, auraIntensity);
+  });
 
   const outerR = layout.size * 0.72;
   const midR = layout.size * 0.54;

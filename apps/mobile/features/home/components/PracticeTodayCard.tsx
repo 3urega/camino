@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoButton } from '@/components/ui/CaminoButton';
 import { CaminoStack } from '@/components/ui/CaminoStack';
+import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { programThemes, type ProgramId } from '@/theme/tokens/program-themes';
@@ -87,7 +88,7 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
   const meta = `Día ${String(SUGGESTED_DAY_ORDINAL).padStart(2, '0')} · ${program.label}`;
 
   return (
-    <View style={[styles.shell, { borderLeftColor: program.accent }]}>
+    <CaminoSurface glass bordered style={styles.shell}>
       <CaminoStack gap="md">
         <View style={styles.headerRow}>
           <CaminoText variant="label">Práctica de hoy</CaminoText>
@@ -140,15 +141,13 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
           </>
         ) : null}
       </CaminoStack>
-    </View>
+    </CaminoSurface>
   );
 }
 
 const styles = StyleSheet.create({
   shell: {
-    borderLeftWidth: 3,
-    paddingLeft: 18,
-    paddingVertical: 4,
+    padding: 16,
   },
   headerRow: {
     flexDirection: 'row',

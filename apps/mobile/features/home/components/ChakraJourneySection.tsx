@@ -1,10 +1,11 @@
-import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { CaminoStack } from '@/components/ui/CaminoStack';
+import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
 import { ChakraProgramIcon } from '@/components/ui/ChakraProgramIcon';
 import { CHAKRA_CATALOG } from '@/features/home/catalog/chakraCatalog';
-import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
+import { useCaminoTheme } from '@/theme';
 import type { ProgramId } from '@/theme/tokens/program-themes';
 
 export type ChakraJourneySectionProps = {
@@ -12,32 +13,34 @@ export type ChakraJourneySectionProps = {
   onSelectProgram: (id: ProgramId) => void;
 };
 
+function essenceShort(essence: string): string {
+  const token = essence.split(' ')[0];
+  return token.charAt(0).toUpperCase() + token.slice(1);
+}
+
 export function ChakraJourneySection({
   activeProgramId,
   onSelectProgram,
 }: ChakraJourneySectionProps) {
-  const layout = useHomeLayout();
+  const { theme } = useCaminoTheme();
 
   return (
-    <CaminoStack gap="md">
-      <View>
-        <CaminoText variant="label">Tu recorrido</CaminoText>
-        <CaminoText variant="subtitle" style={{ marginTop: 4 }}>
-          Siete programas
-        </CaminoText>
-        <CaminoText variant="caption" color="textSecondary" style={{ marginTop: 6, lineHeight: 20 }}>
-          Cada etapa abre un chakra y 21 días de práctica. Elige un programa para cambiar el foco del
-          portal.
+    <CaminoSurface glass bordered style={styles.card}>
+      <View style={styles.headerRow}>
+        <CaminoText variant="editorialTitle">Tu recorrido</CaminoText>
+        <CaminoText variant="caption" color="textSecondary" style={styles.headerMeta}>
+          7 programas · 21 días por chakra
         </CaminoText>
       </View>
+
+      <View style={[styles.timeline, { backgroundColor: theme.colors.borderHairline }]} />
+
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.rail}>
         {CHAKRA_CATALOG.map((entry) => {
           const active = entry.id === activeProgramId;
-          const hasArt = entry.illustration.availability === 'available';
-          const tileWidth = active ? (layout.kind === 'compact' ? 108 : 128) : 88;
 
           return (
             <Pressable
@@ -46,86 +49,78 @@ export function ChakraJourneySection({
               accessibilityState={{ selected: active }}
               accessibilityLabel={`${entry.name}, ${entry.essence}`}
               onPress={() => onSelectProgram(entry.id)}
-              style={[
-                styles.tile,
-                {
-                  width: tileWidth,
-                  borderColor: active ? entry.colors.accent : 'transparent',
-                  backgroundColor: active ? `${entry.colors.accent}18` : 'transparent',
-                },
-              ]}>
+              style={styles.tile}>
               <View
                 style={[
-                  styles.iconRing,
-                  active
-                    ? {
-                        borderColor: entry.colors.accent,
-                        shadowColor: entry.colors.glow,
-                      }
-                    : { borderColor: `${entry.colors.accent}55` },
+                  styles.iconWrap,
+                  active && {
+                    borderColor: entry.colors.accent,
+                    shadowColor: entry.colors.glow,
+                    shadowOpacity: 0.9,
+                    shadowRadius: 12,
+                  },
                 ]}>
-                {hasArt && entry.illustration.heroSource ? (
-                  <Image
-                    source={entry.illustration.heroSource}
-                    style={styles.heroThumb}
-                    resizeMode="cover"
-                  />
-                ) : (
-                  <ChakraProgramIcon programId={entry.id} active={active} size={active ? 'md' : 'sm'} />
-                )}
+                <ChakraProgramIcon programId={entry.id} active={active} size={active ? 'md' : 'sm'} />
               </View>
               <CaminoText
-                variant={active ? 'body' : 'caption'}
+                variant="caption"
                 style={{
-                  marginTop: 10,
+                  marginTop: 8,
                   textAlign: 'center',
+                  color: active ? entry.colors.accent : theme.colors.textSecondary,
                   fontWeight: active ? '600' : '400',
-                  color: active ? entry.colors.accent : undefined,
                 }}>
                 {entry.name}
               </CaminoText>
               <CaminoText
                 variant="caption"
-                color="textSecondary"
-                numberOfLines={2}
-                style={{ marginTop: 4, textAlign: 'center', lineHeight: 16, fontSize: 11 }}>
-                {entry.essence}
+                color="textMuted"
+                style={{ marginTop: 2, textAlign: 'center', fontSize: 10 }}>
+                {essenceShort(entry.essence)}
               </CaminoText>
             </Pressable>
           );
         })}
       </ScrollView>
-    </CaminoStack>
+    </CaminoSurface>
   );
 }
 
 const styles = StyleSheet.create({
-  rail: {
+  card: {
+    padding: 16,
     gap: 12,
-    paddingVertical: 6,
-    paddingRight: 8,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: 12,
+    flexWrap: 'wrap',
+  },
+  headerMeta: {
+    textAlign: 'right',
+    flexShrink: 1,
+    maxWidth: '52%',
+  },
+  timeline: {
+    height: 1,
+    opacity: 0.5,
+    marginBottom: 4,
+  },
+  rail: {
+    gap: 8,
+    paddingVertical: 4,
+    paddingRight: 4,
   },
   tile: {
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 8,
-    borderRadius: 16,
-    borderWidth: 1,
+    width: 72,
   },
-  iconRing: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+  iconWrap: {
+    borderRadius: 999,
     borderWidth: 2,
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowOpacity: 0.85,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 0 },
-  },
-  heroThumb: {
-    width: 64,
-    height: 64,
+    borderColor: 'transparent',
+    padding: 2,
   },
 });

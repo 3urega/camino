@@ -71,8 +71,9 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
         showsVerticalScrollIndicator={false}>
         <HomeHeroSection
           programId={activeProgramId}
-          heroSource={heroSource}
+          heroSource={backgroundSource ? null : heroSource}
           backgroundSource={backgroundSource}
+          topInset={insets.top}
           glowBoost={backgroundSource ? undefined : glowBoost}
           onContinuePress={onContinue}
           onContinuePressIn={() => bumpGlow(true)}
@@ -90,11 +91,11 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
             },
           ]}>
           <CaminoStack gap="xl" style={{ paddingTop: theme.spacing.xl }}>
-            <PracticeTodayCard programId={activeProgramId} onOpenPractice={onContinue} />
             <ChakraJourneySection
               activeProgramId={activeProgramId}
               onSelectProgram={(id) => void selectProgram(id)}
             />
+            <PracticeTodayCard programId={activeProgramId} onOpenPractice={onContinue} />
             <GrowthDimensionsSection />
           </CaminoStack>
         </View>

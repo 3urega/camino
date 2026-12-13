@@ -1,32 +1,23 @@
 /**
  * Iluminación compartida **energy-fx** (todos los chakras).
- * Ajusta el núcleo (bindu) y la aura respirante aquí — un solo lugar.
+ * Funciones con `'worklet'` — se invocan desde `useDerivedValue` en capas Skia.
  */
 
-export const CHAKRA_ENERGY_LIGHTING = {
-  core: {
-    /** Techo de opacidad del bindu con breath=1 (antes ~1.35; ahora mitad). */
-    centerPeakScale: 0.5,
-    volumetricBase: 0.72,
-    volumetricBreath: 0.28,
-    volumetricCoreGain: 0.35,
-    hotspotWeightedSum: 0.55 + 0.35 + 0.45,
-    surfaceGleamMax: 0.14,
-  },
-  aura: {
-    outerBase: 0.3,
-    outerBreathGain: 0.26,
-    midBase: 0.2,
-    midBreathGain: 0.2,
-    goldBase: 0.14,
-    goldBreathGain: 0.16,
-    coreRadianceOuterBase: 0.26,
-    coreRadianceOuterBreathGain: 0.22,
-  },
-} as const;
+const CENTER_PEAK_SCALE = 0.5;
+const VOLUMETRIC_BASE = 0.72;
+const VOLUMETRIC_BREATH = 0.28;
+const VOLUMETRIC_CORE_GAIN = 0.35;
+const HOTSPOT_WEIGHTED_SUM = 0.55 + 0.35 + 0.45;
+const SURFACE_GLEAM_MAX = 0.14;
 
-const C = CHAKRA_ENERGY_LIGHTING.core;
-const A = CHAKRA_ENERGY_LIGHTING.aura;
+const AURA_OUTER_BASE = 0.3;
+const AURA_OUTER_BREATH_GAIN = 0.26;
+const AURA_MID_BASE = 0.2;
+const AURA_MID_BREATH_GAIN = 0.2;
+const AURA_GOLD_BASE = 0.14;
+const AURA_GOLD_BREATH_GAIN = 0.16;
+const CORE_RADIANCE_OUTER_BASE = 0.26;
+const CORE_RADIANCE_OUTER_BREATH_GAIN = 0.22;
 
 /** Opacidad volumétrica bajo el PNG (CoreRadianceLayer). */
 export function coreVolumetricOpacity(
@@ -34,9 +25,10 @@ export function coreVolumetricOpacity(
   coreIntensity: number,
   centerBrightnessScale: number,
 ): number {
-  const scale = C.centerPeakScale * centerBrightnessScale;
+  'worklet';
+  const scale = CENTER_PEAK_SCALE * centerBrightnessScale;
   return (
-    breath * scale * (C.volumetricBase + C.volumetricBreath + coreIntensity * C.volumetricCoreGain)
+    breath * scale * (VOLUMETRIC_BASE + VOLUMETRIC_BREATH + coreIntensity * VOLUMETRIC_CORE_GAIN)
   );
 }
 
@@ -46,30 +38,58 @@ export function coreHotspotOpacity(
   coreIntensity: number,
   centerBrightnessScale: number,
 ): number {
-  const scale = C.centerPeakScale * centerBrightnessScale;
-  return breath * scale * C.hotspotWeightedSum * coreIntensity;
+  'worklet';
+  const scale = CENTER_PEAK_SCALE * centerBrightnessScale;
+  return breath * scale * HOTSPOT_WEIGHTED_SUM * coreIntensity;
 }
 
 /** Gleam en superficie del arte (EmissiveArtworkLayer). */
-export function coreSurfaceGleamOpacity(
-  breath: number,
-  centerBrightnessScale: number,
-): number {
-  return breath * C.surfaceGleamMax * centerBrightnessScale;
+export function coreSurfaceGleamOpacity(breath: number, centerBrightnessScale: number): number {
+  'worklet';
+  return breath * SURFACE_GLEAM_MAX * centerBrightnessScale;
 }
 
 export function auraOuterOpacity(breath: number, auraIntensity: number): number {
-  return A.outerBase * auraIntensity + breath * A.outerBreathGain * auraIntensity;
+  'worklet';
+  return AURA_OUTER_BASE * auraIntensity + breath * AURA_OUTER_BREATH_GAIN * auraIntensity;
 }
 
 export function auraMidOpacity(breath: number, auraIntensity: number): number {
-  return A.midBase * auraIntensity + breath * A.midBreathGain * auraIntensity;
+  'worklet';
+  return AURA_MID_BASE * auraIntensity + breath * AURA_MID_BREATH_GAIN * auraIntensity;
 }
 
 export function auraGoldOpacity(breath: number, auraIntensity: number): number {
-  return A.goldBase * auraIntensity + breath * A.goldBreathGain * auraIntensity;
+  'worklet';
+  return AURA_GOLD_BASE * auraIntensity + breath * AURA_GOLD_BREATH_GAIN * auraIntensity;
 }
 
 export function coreRadianceOuterPulse(breath: number, auraIntensity: number): number {
-  return A.coreRadianceOuterBase * auraIntensity + breath * A.coreRadianceOuterBreathGain * auraIntensity;
+  'worklet';
+  return (
+    CORE_RADIANCE_OUTER_BASE * auraIntensity +
+    breath * CORE_RADIANCE_OUTER_BREATH_GAIN * auraIntensity
+  );
 }
+
+/** Referencia estática (presets / documentación). */
+export const CHAKRA_ENERGY_LIGHTING = {
+  core: {
+    centerPeakScale: CENTER_PEAK_SCALE,
+    volumetricBase: VOLUMETRIC_BASE,
+    volumetricBreath: VOLUMETRIC_BREATH,
+    volumetricCoreGain: VOLUMETRIC_CORE_GAIN,
+    hotspotWeightedSum: HOTSPOT_WEIGHTED_SUM,
+    surfaceGleamMax: SURFACE_GLEAM_MAX,
+  },
+  aura: {
+    outerBase: AURA_OUTER_BASE,
+    outerBreathGain: AURA_OUTER_BREATH_GAIN,
+    midBase: AURA_MID_BASE,
+    midBreathGain: AURA_MID_BREATH_GAIN,
+    goldBase: AURA_GOLD_BASE,
+    goldBreathGain: AURA_GOLD_BREATH_GAIN,
+    coreRadianceOuterBase: CORE_RADIANCE_OUTER_BASE,
+    coreRadianceOuterBreathGain: CORE_RADIANCE_OUTER_BREATH_GAIN,
+  },
+} as const;

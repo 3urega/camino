@@ -1,4 +1,4 @@
-import { Link, useRouter } from 'expo-router';
+import { Link, type Href, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -34,7 +34,7 @@ export default function ModalScreen() {
             <CaminoButton
               variant="secondary"
               label="Abrir Spikes (ingeniería)"
-              onPress={() => router.push('/spikes')}
+              onPress={() => router.push('/(tabs)/spikes/index' as Href)}
             />
           </CaminoStack>
         </CaminoSurface>

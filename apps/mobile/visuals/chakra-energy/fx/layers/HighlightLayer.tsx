@@ -48,10 +48,14 @@ export function HighlightLayer({
   const ringLineInner = useDerivedValue(
     () => (0.42 + (1 - ringWave.value) * 0.38) * coreIntensity,
   );
-  const coreHotspot = useDerivedValue(() =>
-    coreHotspotOpacity(breath.value, coreIntensity, centerBrightnessScale),
-  );
-  const petalEmber = useDerivedValue(() => 0.22 + breath.value * 0.14);
+  const coreHotspot = useDerivedValue(() => {
+    'worklet';
+    return coreHotspotOpacity(breath.value, coreIntensity, centerBrightnessScale);
+  });
+  const petalEmber = useDerivedValue(() => {
+    'worklet';
+    return 0.22 + breath.value * 0.14;
+  });
 
   const blurRing = Math.max(3, bloomIntensity * 0.2);
   const blurCore = Math.max(4, bloomIntensity * 0.26);

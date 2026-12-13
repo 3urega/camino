@@ -41,12 +41,14 @@ export function EmissiveArtworkLayer({
   const half = size / 2;
   const coreR = half * ringRadius.core;
 
-  const haloStrength = useDerivedValue(
-    () => 0.42 + breath.value * 0.18 + coreIntensity * 0.25 + coreFlicker.value * 0.12,
-  );
-  const surfaceGleam = useDerivedValue(() =>
-    coreSurfaceGleamOpacity(breath.value, centerBrightnessScale),
-  );
+  const haloStrength = useDerivedValue(() => {
+    'worklet';
+    return 0.42 + breath.value * 0.18 + coreIntensity * 0.25 + coreFlicker.value * 0.12;
+  });
+  const surfaceGleam = useDerivedValue(() => {
+    'worklet';
+    return coreSurfaceGleamOpacity(breath.value, centerBrightnessScale);
+  });
 
   const b1 = Math.max(4, bloomIntensity * 0.32);
   const b2 = Math.max(8, bloomIntensity * 0.58);
