@@ -120,7 +120,7 @@ Al cerrar SPEC-03 (y STAGE-03):
 | BATCH-12 | Sistema visual RN (tokens, componentes, tema, motion) | [BATCH-12](../batches/BATCH-12.md) | completed |
 | BATCH-13 | Política y pipeline multimedia + asset E2E prueba | [BATCH-13](../batches/BATCH-13.md) | completed |
 | BATCH-14 | Modelo contenido, contracts, API lectura, seed mínimo | [BATCH-14](../batches/BATCH-14.md) | completed |
-| BATCH-15 | Shell app: nav, API client, persistencia, caché, estados | [BATCH-15](../batches/BATCH-15.md) | in_progress |
+| BATCH-15 | Shell app: nav, API client, persistencia, caché, estados | [BATCH-15](../batches/BATCH-15.md) | completed |
 | BATCH-16 | Integración y cierre SPEC-03 | *por generar* | planned |
 
 Los archivos `docs/batches/BATCH-NN.md` se crean con `/next-batch` tras **aprobación** de esta SPEC.

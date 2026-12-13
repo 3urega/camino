@@ -9,7 +9,7 @@
 
 - [x] BATCH-15-ISSUE-01 Local persistence layer and DF-03-02
 - [x] BATCH-15-ISSUE-02 Typed content API client and JSON cache
-- [ ] BATCH-15-ISSUE-03 Product navigation shell and async UI states
+- [x] BATCH-15-ISSUE-03 Product navigation shell and async UI states
 
 ## BATCH-15-ISSUE-01 Local persistence layer and DF-03-02
 
@@ -97,7 +97,7 @@ Consumes OpenAPI/content HTTP contracts from `packages/contracts` (read response
 
 ## BATCH-15-ISSUE-03 Product navigation shell and async UI states
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-15
 - Depends on: BATCH-15-ISSUE-02
@@ -121,9 +121,9 @@ None
 
 ### Acceptance criteria
 
-- [ ] App opens to product shell by default in dev build; Spikes still reachable.
-- [ ] Loading / Error / Empty components exist and appear in at least one product or dev screen demo.
-- [ ] Evidence describes navigation paths for product vs spikes.
+- [x] App opens to product shell by default in dev build; Spikes still reachable.
+- [x] Loading / Error / Empty components exist and appear in at least one product or dev screen demo.
+- [x] Evidence describes navigation paths for product vs spikes.
 
 ### Verification
 

@@ -1,7 +1,7 @@
 # BATCH-15 — Shell app: navegación, cliente API, persistencia y estados
 
 - **SPEC:** [SPEC-03](../specs/SPEC-03-product-foundations.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Preparar la infraestructura móvil reutilizable antes de la pantalla de integración (BATCH-16): navegación producto separada de spikes, cliente HTTP tipado sobre contratos de contenido, persistencia local, caché de JSON, preferencias y patrones loading/error/empty.
 
 ## Alcance
