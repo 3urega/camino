@@ -9,48 +9,52 @@ type Props = {
   photoPlate?: boolean;
 };
 
-/** Velo ligero sobre el plate (sin paneles sólidos). */
+/** Velo sobre el hero: atenúa la foto; refuerza arriba-izq donde va la copia (mockup v1.2). */
 export function HeroScrimOverlay({ width, height, photoPlate = false }: Props) {
   const { theme } = useCaminoTheme();
 
   if (photoPlate) {
-    const bottomBand = height * 0.22;
-    const topBand = height * 0.1;
+    const plateDimOpacity = 0.3;
+    const bottomBand = height * 0.26;
+    const topBand = height * 0.42;
+
     if (Platform.OS === 'web') {
       return (
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <View
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: bottomBand,
+        <View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
               backgroundColor: theme.colors.scrimHeavy,
-              opacity: 0.28,
-            }}
-          />
-          <View
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              top: 0,
-              height: topBand,
-              backgroundColor: theme.colors.scrimHeavy,
-              opacity: 0.18,
-            }}
-          />
-        </View>
+              opacity: 0.36,
+            },
+          ]}
+        />
       );
     }
+
     return (
       <Canvas style={[StyleSheet.absoluteFill, { width, height }]} pointerEvents="none">
+        <Rect
+          x={0}
+          y={0}
+          width={width}
+          height={height}
+          color={theme.colors.scrimHeavy}
+          opacity={plateDimOpacity}
+        />
+        <Rect x={0} y={0} width={width} height={topBand}>
+          <LinearGradient
+            start={vec(0, 0)}
+            end={vec(width * 0.85, topBand)}
+            colors={[theme.colors.scrimHeavy, theme.colors.scrimFade]}
+          />
+        </Rect>
         <Rect x={0} y={height - bottomBand} width={width} height={bottomBand}>
           <LinearGradient
             start={vec(0, 0)}
             end={vec(0, bottomBand)}
-            colors={[theme.colors.scrimFade, `${theme.colors.scrimHeavy}88`]}
+            colors={[theme.colors.scrimFade, `${theme.colors.scrimHeavy}99`]}
           />
         </Rect>
       </Canvas>

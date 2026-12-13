@@ -88,9 +88,11 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
               maxWidth: layout.contentMaxWidth,
               alignSelf: 'center',
               width: '100%',
+              marginTop: backgroundSource ? -112 : 4,
+              zIndex: 3,
             },
           ]}>
-          <CaminoStack gap="xl" style={{ paddingTop: theme.spacing.xl }}>
+          <CaminoStack gap="lg" style={{ paddingTop: 0 }}>
             <ChakraJourneySection
               activeProgramId={activeProgramId}
               onSelectProgram={(id) => void selectProgram(id)}
@@ -105,9 +107,7 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  body: {
-    marginTop: 4,
-  },
+  body: {},
   infoButton: {
     position: 'absolute',
     right: 16,

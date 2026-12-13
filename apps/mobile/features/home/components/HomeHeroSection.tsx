@@ -1,13 +1,15 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { createElement } from 'react';
+import { Image, Platform, StyleSheet, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 import { SymbolView } from 'expo-symbols';
 
-import { CaminoButton } from '@/components/ui/CaminoButton';
+import { HomeHeroContinueButton } from '@/features/home/components/HomeHeroContinueButton';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoText } from '@/components/ui/CaminoText';
 import { CinematicBackground } from '@/components/visual';
 import { HeroScrimOverlay } from '@/features/home/components/HeroScrimOverlay';
+import { resolvePlateImageUri } from '@/features/home/assets/resolvePlateImageUri';
 import { getChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { programThemes, type ProgramId } from '@/theme/tokens/program-themes';
@@ -47,21 +49,43 @@ export function HomeHeroSection({
   const photoPlate = layout.photoPlateHero && photoBackground;
 
   const frameStyle = photoPlate
-    ? { width: heroWidth, aspectRatio: plateAspect }
+    ? {
+        width: '100%' as const,
+        maxWidth: heroWidth,
+        height: heroHeight,
+      }
     : { width: heroWidth, height: heroHeight };
 
   const scrimHeight = heroHeight;
+  const webPlateUri =
+    Platform.OS === 'web' && backgroundSource ? resolvePlateImageUri(backgroundSource) : '';
 
   return (
     <View style={[styles.root, frameStyle]}>
       {backgroundSource ? (
-        <Image
-          source={backgroundSource}
-          style={styles.plateImage}
-          resizeMode="contain"
-          accessibilityIgnoresInvertColors
-          accessibilityLabel={`Paisaje ${program.label}`}
-        />
+        webPlateUri ? (
+          createElement('img', {
+            src: webPlateUri,
+            alt: `Paisaje ${program.label}`,
+            style: {
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              objectPosition: 'top center',
+            },
+          })
+        ) : (
+          <Image
+            source={backgroundSource}
+            style={styles.plateImage}
+            resizeMode="contain"
+            accessibilityIgnoresInvertColors
+            accessibilityLabel={`Paisaje ${program.label}`}
+          />
+        )
       ) : (
         <CinematicBackground programId={programId} glowBoost={glowBoost} />
       )}
@@ -128,9 +152,7 @@ export function HomeHeroSection({
             </>
           ) : null}
           <View style={styles.ctaWrap}>
-            <CaminoButton
-              label="Continuar mi camino"
-              variant="primary"
+            <HomeHeroContinueButton
               onPress={onContinuePress}
               onPressIn={onContinuePressIn}
               onPressOut={onContinuePressOut}
@@ -151,8 +173,6 @@ const styles = StyleSheet.create({
   },
   plateImage: {
     ...StyleSheet.absoluteFill,
-    width: '100%',
-    height: '100%',
   },
   fallbackYantra: {
     position: 'absolute',
@@ -183,7 +203,8 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   ctaWrap: {
-    marginTop: 12,
+    marginTop: 16,
     alignSelf: 'flex-start',
+    maxWidth: '100%',
   },
 });
