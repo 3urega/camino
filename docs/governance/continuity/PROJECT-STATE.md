@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-03-product-foundations.md
   batch_id: BATCH-15
   batch_document: docs/batches/BATCH-15.md
-  issue_id: BATCH-15-ISSUE-01
+  issue_id: BATCH-15-ISSUE-03
   issue_document: docs/issues/BATCH-15.md
   next_action: execute_issue
 status:
@@ -20,6 +20,6 @@ status:
   issue: pending
 ```
 
-**BATCH-15:** infra móvil (persistencia, cliente API, nav producto).
+**BATCH-15:** ISSUE-02 cerrada (content-api + caché). **Activa:** ISSUE-03 (nav producto + estados UI).
 
-**Siguiente:** `/next-issue` → BATCH-15-ISSUE-01.
+**Siguiente:** `/next-issue`.

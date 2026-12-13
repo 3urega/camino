@@ -2,6 +2,6 @@
 
 | Issue | Artefacto | Estado |
 |-------|-----------|--------|
-| ISSUE-01 | DF-03-02 + persistencia local | Pendiente |
-| ISSUE-02 | Cliente API contenido + caché JSON | Pendiente |
+| ISSUE-01 | [`issue-01-df-03-02-persistence.md`](issue-01-df-03-02-persistence.md) | Hecho |
+| ISSUE-02 | [`issue-02-content-api.md`](issue-02-content-api.md) | Hecho |
 | ISSUE-03 | Nav producto + estados loading/error/empty | Pendiente |

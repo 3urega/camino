@@ -15,6 +15,8 @@ export default function SpikesStackLayout() {
       <Stack.Screen name="spike-audio" options={{ title: 'Spike audio' }} />
       <Stack.Screen name="spike-video" options={{ title: 'Spike video' }} />
       <Stack.Screen name="media-api" options={{ title: 'Media API' }} />
+      <Stack.Screen name="storage-check" options={{ title: 'Storage check' }} />
+      <Stack.Screen name="content-api" options={{ title: 'Content API' }} />
     </Stack>
   );
 }

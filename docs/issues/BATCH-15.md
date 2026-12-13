@@ -7,13 +7,13 @@
 
 ## List
 
-- [ ] BATCH-15-ISSUE-01 Local persistence layer and DF-03-02
-- [ ] BATCH-15-ISSUE-02 Typed content API client and JSON cache
+- [x] BATCH-15-ISSUE-01 Local persistence layer and DF-03-02
+- [x] BATCH-15-ISSUE-02 Typed content API client and JSON cache
 - [ ] BATCH-15-ISSUE-03 Product navigation shell and async UI states
 
 ## BATCH-15-ISSUE-01 Local persistence layer and DF-03-02
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-15
 - Depends on: none
@@ -37,9 +37,9 @@ None (internal mobile storage API only).
 
 ### Acceptance criteria
 
-- [ ] DF-03-02 written with chosen stack and Plan B.
-- [ ] `getItem` / `setItem` (or equivalent) works for arbitrary JSON-serializable prefs keys.
-- [ ] Evidence notes how to verify persistence across app reload.
+- [x] DF-03-02 written with chosen stack and Plan B.
+- [x] `getItem` / `setItem` (or equivalent) works for arbitrary JSON-serializable prefs keys.
+- [x] Evidence notes how to verify persistence across app reload.
 
 ### Verification
 
@@ -55,7 +55,7 @@ None (internal mobile storage API only).
 
 ## BATCH-15-ISSUE-02 Typed content API client and JSON cache
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-15
 - Depends on: BATCH-15-ISSUE-01
@@ -79,9 +79,9 @@ Consumes OpenAPI/content HTTP contracts from `packages/contracts` (read response
 
 ### Acceptance criteria
 
-- [ ] Successful fetch against local API returns parsed program and day matching BATCH-14 seed (`muladhara` day 1).
-- [ ] Invalid base URL or stopped API surfaces a structured error without crashing.
-- [ ] Cache store and retrieve at least one content response JSON.
+- [x] Successful fetch against local API returns parsed program and day matching BATCH-14 seed (`muladhara` day 1).
+- [x] Invalid base URL or stopped API surfaces a structured error without crashing.
+- [x] Cache store and retrieve at least one content response JSON.
 
 ### Verification
 

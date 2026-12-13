@@ -109,7 +109,7 @@ Al cerrar SPEC-03 (y STAGE-03):
 | ID | Tema | Opciones | Plan B si bloquea |
 |----|------|----------|-------------------|
 | DF-03-01 | Almacenamiento media prod | **Cerrado:** dev = `apps/api/public/media/` + Nest static; prod candidato = object storage 0€ (R2 u homólogo); Plan B = URLs en DB + estático API/bucket simple — ver [MEDIA-ASSET-POLICY](../03-engineering/MEDIA-ASSET-POLICY.md#df-03-01-almacenamiento-media) | Solo HTTPS estático dev + API URLs en DB |
-| DF-03-02 | Persistencia local | SQLite (expo-sqlite) / MMKV+JSON / async-storage acotado | async-storage solo metadatos pequeños |
+| DF-03-02 | Persistencia local | **Cerrado:** Async Storage + fachada JSON (`local-store` / `preferences`); Plan B SQLite — ver [issue-01-df-03-02](../evidence/SPEC-03/batch-15/issue-01-df-03-02-persistence.md) | async-storage solo metadatos pequeños |
 | DF-03-03 | Ubicación design system | `apps/mobile/components` + `theme/` vs `packages/ui` | Módulo en mobile hasta STAGE-04 |
 | DF-03-04 | Profundidad modelo contenido | **Cerrado:** MVP normalizado Prisma (programa, día, modalidad, bloques, refs media); Plan B STAGE-04 ampliación — ver [issue-01-df-03-04](../evidence/SPEC-03/batch-14/issue-01-df-03-04-editorial-schema.md) | Recorte documentado en Prisma + ampliación STAGE-04 |
 
