@@ -46,23 +46,16 @@ export function HomeHeroSection({
   const progressProgram = program.label.toUpperCase();
 
   const heroWidth = layout.heroFrameWidth;
-  const heroHeight = layout.heroHeight;
+  const imageBandHeight = layout.heroHeight;
   const photoBackground = Boolean(backgroundSource);
   const photoPlate = layout.photoPlateHero && photoBackground;
-
-  const frameStyle = photoPlate
-    ? {
-        width: '100%' as const,
-        maxWidth: heroWidth,
-        height: heroHeight,
-      }
-    : { width: heroWidth, height: heroHeight };
+  const plateFillsFrame = photoPlate && layout.heroPlateCropped;
 
   const webPlateUri =
     Platform.OS === 'web' && backgroundSource ? resolvePlateImageUri(backgroundSource) : '';
 
   const copyBlock = (
-    <CaminoStack gap="xs" style={{ maxWidth: layout.heroCopyMaxWidth }}>
+    <CaminoStack gap="xs" style={{ maxWidth: photoPlate ? '100%' : layout.heroCopyMaxWidth }}>
       <CaminoText variant="label" color="textMuted">
         Tu viaje interior
       </CaminoText>
@@ -89,17 +82,73 @@ export function HomeHeroSection({
         onPress={onContinuePress}
         onPressIn={onContinuePressIn}
         onPressOut={onContinuePressOut}
-        style={{ marginTop: 14 }}
+        fullWidth={photoPlate}
+        style={{ marginTop: photoPlate ? 12 : 14 }}
       />
     </CaminoStack>
   );
 
+  if (photoPlate) {
+    return (
+      <View
+        style={[
+          styles.heroSection,
+          { width: '100%', maxWidth: heroWidth, alignSelf: 'center', marginBottom: theme.spacing.xs },
+        ]}>
+        <View style={[styles.imageBand, { height: imageBandHeight, backgroundColor: theme.colors.background }]}>
+          {backgroundSource ? (
+            webPlateUri ? (
+              createElement('img', {
+                src: webPlateUri,
+                alt: `Paisaje ${program.label}`,
+                style: {
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: plateFillsFrame ? 'cover' : 'contain',
+                  objectPosition: plateFillsFrame ? '50% 18%' : 'top center',
+                },
+              })
+            ) : (
+              <Image
+                source={backgroundSource}
+                style={styles.plateImage}
+                resizeMode={plateFillsFrame ? 'cover' : 'contain'}
+                accessibilityIgnoresInvertColors
+                accessibilityLabel={`Paisaje ${program.label}`}
+              />
+            )
+          ) : null}
+          <HeroScrimOverlay width={heroWidth} height={imageBandHeight} photoPlate />
+          <HomeHeroChrome
+            topInset={topInset}
+            horizontalPadding={layout.gutter}
+            onDevInfoPress={onDevInfoPress}
+          />
+        </View>
+        <View
+          style={[
+            styles.copyDeck,
+            {
+              marginHorizontal: layout.gutter,
+              marginTop: theme.spacing.sm,
+              borderColor: theme.colors.borderHairline,
+              backgroundColor: theme.colors.surfaceGlass,
+            },
+          ]}>
+          {copyBlock}
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View
       style={[
-        styles.root,
-        frameStyle,
-        { backgroundColor: photoPlate ? theme.colors.background : '#08040a' },
+        styles.heroSection,
+        { width: heroWidth, height: imageBandHeight, backgroundColor: '#08040a' },
       ]}>
       {backgroundSource ? (
         webPlateUri ? (
@@ -139,33 +188,29 @@ export function HomeHeroSection({
         />
       ) : null}
 
-      <HeroScrimOverlay width={heroWidth} height={heroHeight} photoPlate={photoPlate} />
+      <HeroScrimOverlay width={heroWidth} height={imageBandHeight} photoPlate={false} />
 
-      <View style={styles.foreground} pointerEvents="box-none">
-        {photoPlate ? (
-          <>
-            <HomeHeroChrome
-              topInset={topInset}
-              horizontalPadding={layout.gutter}
-              onDevInfoPress={onDevInfoPress}
-            />
-            <View style={[styles.copyPad, { paddingHorizontal: layout.gutter }]}>{copyBlock}</View>
-          </>
-        ) : (
-          <View style={[styles.copyPad, { paddingHorizontal: layout.gutter, paddingBottom: 24 }]}>
-            {copyBlock}
-          </View>
-        )}
+      <View style={[styles.copyPad, { paddingHorizontal: layout.gutter, paddingBottom: 24 }]}>
+        <HomeHeroChrome
+          topInset={topInset}
+          horizontalPadding={0}
+          onDevInfoPress={onDevInfoPress}
+        />
+        {copyBlock}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
+  heroSection: {
     alignSelf: 'center',
-    overflow: 'hidden',
     maxWidth: '100%',
+  },
+  imageBand: {
+    width: '100%',
+    overflow: 'hidden',
+    position: 'relative',
   },
   plateImage: {
     ...StyleSheet.absoluteFill,
@@ -177,13 +222,17 @@ const styles = StyleSheet.create({
     width: '68%',
     height: '52%',
   },
-  foreground: {
-    ...StyleSheet.absoluteFill,
-    justifyContent: 'flex-start',
-    zIndex: 3,
+  copyDeck: {
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    borderRadius: 16,
+    borderWidth: 1,
   },
   copyPad: {
     paddingTop: 4,
+    ...StyleSheet.absoluteFill,
+    justifyContent: 'flex-start',
+    zIndex: 3,
   },
   progressRow: {
     flexDirection: 'row',

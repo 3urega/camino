@@ -103,28 +103,23 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
           <AsyncError message={phase.message} onRetry={() => void load()} title="Sin conexión con el contenido" />
         ) : null}
         {phase.kind === 'empty' ? (
-          <View style={styles.emptyBlock}>
-            <View style={[styles.readyShell, { borderColor: theme.colors.borderHairline }]}>
-              <View
-                style={[
-                  styles.thumb,
-                  { backgroundColor: program.accentMuted, borderColor: theme.colors.borderHairline },
-                ]}>
-                <SymbolView
-                  name={{ ios: 'sun.max', android: 'wb_sunny', web: 'wb_sunny' }}
-                  size={22}
-                  tintColor={theme.colors.textMuted}
-                />
-              </View>
-              <View style={styles.readyCopy}>
-                <CaminoText variant="caption" color="textMuted">
-                  Próximamente
-                </CaminoText>
-                <CaminoText variant="body" color="textSecondary" style={{ marginTop: 4 }}>
-                  La jornada de hoy se mostrará aquí cuando el contenido esté publicado para{' '}
-                  {program.label}.
-                </CaminoText>
-              </View>
+          <View
+            style={[
+              styles.emptyEditorial,
+              {
+                borderColor: theme.colors.borderHairline,
+                backgroundColor: theme.colors.surfaceMuted,
+              },
+            ]}>
+            <View style={[styles.emptyAccent, { backgroundColor: theme.colors.accent }]} />
+            <View style={styles.emptyCopy}>
+              <CaminoText variant="caption" color="textMuted">
+                Próximamente
+              </CaminoText>
+              <CaminoText variant="body" color="textSecondary" style={{ marginTop: 8, lineHeight: 22 }}>
+                La jornada de hoy se mostrará aquí cuando el contenido esté publicado para{' '}
+                {program.label}.
+              </CaminoText>
             </View>
           </View>
         ) : null}
@@ -194,8 +189,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  emptyBlock: {
-    paddingVertical: 4,
+  emptyEditorial: {
+    flexDirection: 'row',
+    borderRadius: 12,
+    borderWidth: 1,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    gap: 12,
+  },
+  emptyAccent: {
+    width: 3,
+    borderRadius: 2,
+    alignSelf: 'stretch',
+    opacity: 0.65,
+  },
+  emptyCopy: {
+    flex: 1,
+    minWidth: 0,
   },
   readyShell: {
     flexDirection: 'row',

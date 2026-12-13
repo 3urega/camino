@@ -74,8 +74,8 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
               maxWidth: layout.contentMaxWidth,
               alignSelf: 'center',
               width: '100%',
-              marginTop: resolvedBackground ? -layout.journeyOverlap : 4,
-              zIndex: 3,
+              marginTop: layout.sectionGap,
+              zIndex: 1,
             },
           ]}>
           <CaminoStack gap="lg" style={{ paddingTop: 0 }}>

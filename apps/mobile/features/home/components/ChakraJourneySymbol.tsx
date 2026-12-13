@@ -1,6 +1,5 @@
 import { Image, Platform, StyleSheet, View } from 'react-native';
 
-import { CaminoText } from '@/components/ui/CaminoText';
 import { resolvePlateImageUri } from '@/features/home/assets/resolvePlateImageUri';
 import type { ChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { useCaminoTheme } from '@/theme';
@@ -11,9 +10,55 @@ export type ChakraJourneySymbolProps = {
   size: number;
 };
 
-function shortProgramName(name: string): string {
-  const token = name.split(/\s+/)[0] ?? name;
-  return token.length > 9 ? `${token.slice(0, 8)}…` : token;
+/** Medallón ornamental sin texto (assets 3–7 pendientes de entrega). */
+function OrnamentalMedallion({
+  size,
+  accent,
+  accentMuted,
+  muted,
+}: {
+  size: number;
+  accent: string;
+  accentMuted: string;
+  muted: boolean;
+}) {
+  const ring = size * 0.46;
+  const core = size * 0.18;
+  return (
+    <View style={[styles.ornament, { width: size, height: size }]}>
+      <View
+        style={{
+          width: ring,
+          height: ring,
+          borderRadius: ring / 2,
+          borderWidth: 2,
+          borderColor: accent,
+          opacity: muted ? 0.45 : 0.75,
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          width: ring * 0.62,
+          height: ring * 0.62,
+          borderRadius: (ring * 0.62) / 2,
+          borderWidth: 1,
+          borderColor: accentMuted,
+          opacity: muted ? 0.35 : 0.55,
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          width: core,
+          height: core,
+          borderRadius: core / 2,
+          backgroundColor: accent,
+          opacity: muted ? 0.35 : 0.65,
+        }}
+      />
+    </View>
+  );
 }
 
 export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbolProps) {
@@ -36,6 +81,7 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
           shadowOpacity: active ? 0.85 : 0,
           shadowRadius: active ? 10 : 0,
           elevation: active ? 4 : 0,
+          opacity: active ? 1 : 0.82,
         },
       ]}>
       <View
@@ -45,7 +91,7 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             width: size,
             height: size,
             borderRadius: size / 2,
-            backgroundColor: hasHero ? theme.colors.background : entry.colors.accentMuted,
+            backgroundColor: hasHero ? theme.colors.background : theme.colors.surfaceMuted,
           },
         ]}>
         {hasHero ? (
@@ -56,32 +102,25 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
               style={{
                 width: size,
                 height: size,
-                objectFit: 'cover',
+                objectFit: 'contain',
                 borderRadius: size / 2,
               }}
             />
           ) : (
             <Image
               source={entry.illustration.heroSource!}
-              style={{ width: size, height: size, borderRadius: size / 2 }}
-              resizeMode="cover"
+              style={{ width: size, height: size }}
+              resizeMode="contain"
               accessibilityIgnoresInvertColors
             />
           )
         ) : (
-          <CaminoText
-            variant="caption"
-            numberOfLines={2}
-            style={{
-              color: theme.colors.onAccent,
-              fontSize: size < 50 ? 9 : 10,
-              fontWeight: '600',
-              textAlign: 'center',
-              lineHeight: size < 50 ? 11 : 12,
-              paddingHorizontal: 4,
-            }}>
-            {shortProgramName(entry.name)}
-          </CaminoText>
+          <OrnamentalMedallion
+            size={size}
+            accent={entry.colors.accent}
+            accentMuted={entry.colors.accentMuted}
+            muted={!active}
+          />
         )}
       </View>
     </View>
@@ -96,6 +135,10 @@ const styles = StyleSheet.create({
   },
   inner: {
     overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ornament: {
     alignItems: 'center',
     justifyContent: 'center',
   },

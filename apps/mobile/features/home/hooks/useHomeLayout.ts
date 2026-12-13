@@ -9,18 +9,21 @@ export type HomeLayout = {
   gutter: number;
   contentMaxWidth: number;
   heroFrameWidth: number;
+  /** Altura del marco de imagen (plate) dentro del hero. */
   heroHeight: number;
   isWideHero: boolean;
   photoPlateHero: boolean;
   photoPlateAspect?: number;
-  /** Solape de «Tu recorrido» sobre el hero (px). */
-  journeyOverlap: number;
+  /** Plate recortado (altura cap) → imagen en cover para llenar el marco. */
+  heroPlateCropped: boolean;
   heroCopyMaxWidth: number;
   /** Reserva inferior para tab bar + scroll (Fase 3). */
   tabBarClearance: number;
   journeyTileWidth: number;
   journeySymbolSizeActive: number;
   journeySymbolSizeInactive: number;
+  /** Separación hero → cuerpo (sin solape negativo). */
+  sectionGap: number;
 };
 
 const CONTENT_MAX = 720;
@@ -44,8 +47,19 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
       : width
     : width;
 
+  const photoPlateNaturalHeight = photoPlateHero ? heroFrameWidth / photoPlateAspect! : 0;
+  const photoPlateMaxHeight =
+    kind === 'compact'
+      ? height * 0.38
+      : kind === 'tablet'
+        ? height * 0.36
+        : Math.min(height * 0.34, 480);
+
+  const heroPlateCropped =
+    photoPlateHero && photoPlateNaturalHeight > photoPlateMaxHeight + 1;
+
   const heroHeight = photoPlateHero
-    ? heroFrameWidth / photoPlateAspect!
+    ? Math.min(photoPlateNaturalHeight, photoPlateMaxHeight)
     : (() => {
         if (kind === 'wide') {
           return Math.min(height * 0.72, 640);
@@ -56,15 +70,12 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
         return Math.min(Math.max(height * 0.52, 360), 480);
       })();
 
-  const journeyOverlap = photoPlateHero
-    ? Math.round(Math.min(heroHeight * 0.08, 72))
-    : 0;
-
   const heroCopyMaxWidth = Math.min(width * 0.88, 340);
 
-  const journeySymbolSizeActive = kind === 'compact' ? 58 : 64;
-  const journeySymbolSizeInactive = kind === 'compact' ? 46 : 50;
-  const journeyTileWidth = kind === 'compact' ? 80 : 88;
+  const journeySymbolSizeActive = kind === 'compact' ? 56 : 64;
+  const journeySymbolSizeInactive = kind === 'compact' ? 44 : 50;
+  const journeyTileWidth = kind === 'compact' ? 96 : 100;
+  const sectionGap = kind === 'compact' ? 20 : 24;
 
   return {
     kind,
@@ -77,12 +88,13 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
     isWideHero,
     photoPlateHero,
     photoPlateAspect,
-    journeyOverlap,
+    heroPlateCropped,
     heroCopyMaxWidth,
     tabBarClearance: TAB_BAR_BASE + 8,
     journeyTileWidth,
     journeySymbolSizeActive,
     journeySymbolSizeInactive,
+    sectionGap,
   };
 }
 

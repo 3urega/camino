@@ -14,9 +14,8 @@ export function HeroScrimOverlay({ width, height, photoPlate = false }: Props) {
   const { theme } = useCaminoTheme();
 
   if (photoPlate) {
-    const leftBandWidth = width * 0.52;
-    const copyBandHeight = height * 0.48;
-    const bottomBand = height * 0.2;
+    const leftBandWidth = width * 0.62;
+    const bottomBand = height * 0.58;
 
     if (Platform.OS === 'web') {
       return (
@@ -27,8 +26,8 @@ export function HeroScrimOverlay({ width, height, photoPlate = false }: Props) {
               left: 0,
               top: 0,
               width: leftBandWidth,
-              height: copyBandHeight,
-              backgroundImage: `linear-gradient(90deg, rgba(16, 13, 13, 0.62) 0%, rgba(16, 13, 13, 0.28) 70%, rgba(16, 13, 13, 0) 100%)`,
+              height,
+              backgroundImage: `linear-gradient(90deg, rgba(16, 13, 13, 0.72) 0%, rgba(16, 13, 13, 0.35) 55%, rgba(16, 13, 13, 0) 100%)`,
             }}
           />
           <View
@@ -38,7 +37,7 @@ export function HeroScrimOverlay({ width, height, photoPlate = false }: Props) {
               right: 0,
               bottom: 0,
               height: bottomBand,
-              backgroundImage: `linear-gradient(0deg, rgba(16, 13, 13, 0.45) 0%, rgba(16, 13, 13, 0) 100%)`,
+              backgroundImage: `linear-gradient(0deg, rgba(16, 13, 13, 0.82) 0%, rgba(16, 13, 13, 0.35) 45%, rgba(16, 13, 13, 0) 100%)`,
             }}
           />
         </View>
@@ -47,10 +46,10 @@ export function HeroScrimOverlay({ width, height, photoPlate = false }: Props) {
 
     return (
       <Canvas style={[StyleSheet.absoluteFill, { width, height }]} pointerEvents="none">
-        <Rect x={0} y={0} width={leftBandWidth} height={copyBandHeight}>
+        <Rect x={0} y={0} width={leftBandWidth} height={height}>
           <LinearGradient
-            start={vec(0, height * 0.25)}
-            end={vec(leftBandWidth, height * 0.25)}
+            start={vec(0, height * 0.35)}
+            end={vec(leftBandWidth, height * 0.35)}
             colors={[theme.colors.scrimHeavy, theme.colors.scrimFade]}
           />
         </Rect>
@@ -58,7 +57,7 @@ export function HeroScrimOverlay({ width, height, photoPlate = false }: Props) {
           <LinearGradient
             start={vec(0, 0)}
             end={vec(0, bottomBand)}
-            colors={[theme.colors.scrimFade, `${theme.colors.scrimHeavy}88`]}
+            colors={[theme.colors.scrimHeavy, theme.colors.scrimFade]}
           />
         </Rect>
       </Canvas>
