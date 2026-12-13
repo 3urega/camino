@@ -49,6 +49,7 @@ Las carpetas vacías se crean cuando haya primer artefacto; no hace falta rellen
 | Iconografía chakra | [`design-system/CHAKRA-ICONOGRAPHY.md`](design-system/CHAKRA-ICONOGRAPHY.md) | Placeholder RN |
 | Tab bar preview | [`design-system/TAB-BAR-SPEC.md`](design-system/TAB-BAR-SPEC.md) | Shell producto BATCH-15 |
 | Criterios animación | [`motion/SPEC-03-animation-criteria.md`](motion/SPEC-03-animation-criteria.md) | Borrador SPEC-03 |
+| **Hero chakra (exports)** | [`assets/chakra-yantras/README.md`](assets/chakra-yantras/README.md) | Muladhara + Svadhisthana en app; 5 placeholders |
 
 ## Para agentes
 

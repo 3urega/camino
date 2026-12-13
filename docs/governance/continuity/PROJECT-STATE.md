@@ -22,4 +22,6 @@ status:
 
 **STAGE-03 / SPEC-03:** cerradas — informe [`docs/evidence/SPEC-03/CLOSURE-REPORT.md`](../../evidence/SPEC-03/CLOSURE-REPORT.md).
 
-**Siguiente:** `/next-spec` para **STAGE-04 (Muladhara)** o `/next-etapa` si falta planning formal de STAGE-04 en disco.
+**HOME-01:** Home producto implementada — evidencia [`docs/evidence/STAGE-04/HOME-01-implementation.md`](../../evidence/STAGE-04/HOME-01-implementation.md).
+
+**Siguiente:** `/next-spec` o `/next-etapa` para formalizar **STAGE-04**; capturas Android HOME-01 en evidencia.

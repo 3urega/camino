@@ -1,19 +1,31 @@
 import { SymbolView } from 'expo-symbols';
 import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Platform, Pressable } from 'react-native';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { useCaminoTheme } from '@/theme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { theme } = useCaminoTheme();
+  const { colors, spacing } = theme;
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
         headerShown: useClientOnlyValue(false, true),
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.textMuted,
+        tabBarStyle: {
+          backgroundColor: colors.surfaceGlass,
+          borderTopColor: colors.borderHairline,
+          borderTopWidth: 1,
+          paddingTop: spacing.xs,
+          height: Platform.OS === 'ios' ? 88 : 64,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '500',
+        },
       }}>
       <Tabs.Screen
         name="fundamentals"
@@ -28,9 +40,16 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="spikes"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
         name="index"
         options={{
           title: 'Inicio',
+          headerShown: false,
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
@@ -39,39 +58,61 @@ export default function TabLayout() {
                 web: 'home',
               }}
               tintColor={color}
-              size={28}
+              size={24}
             />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
           ),
         }}
       />
       <Tabs.Screen
-        name="spikes"
+        name="mi-camino"
         options={{
-          title: 'Spikes',
+          title: 'Mi camino',
           headerShown: false,
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
-                ios: 'flask',
-                android: 'code',
-                web: 'code',
+                ios: 'map.fill',
+                android: 'map',
+                web: 'map',
               }}
               tintColor={color}
-              size={28}
+              size={24}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="diario"
+        options={{
+          title: 'Diario',
+          headerShown: false,
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'book.fill',
+                android: 'menu_book',
+                web: 'menu_book',
+              }}
+              tintColor={color}
+              size={24}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="biblioteca"
+        options={{
+          title: 'Biblioteca',
+          headerShown: false,
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'books.vertical.fill',
+                android: 'library_books',
+                web: 'library_books',
+              }}
+              tintColor={color}
+              size={24}
             />
           ),
         }}

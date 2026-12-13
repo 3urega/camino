@@ -1,35 +1,55 @@
-import { StatusBar } from 'expo-status-bar';
-import { Platform, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
+import { ScrollView, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import { CaminoButton } from '@/components/ui/CaminoButton';
+import { CaminoStack } from '@/components/ui/CaminoStack';
+import { CaminoSurface } from '@/components/ui/CaminoSurface';
+import { CaminoText } from '@/components/ui/CaminoText';
+import { useCaminoTheme } from '@/theme';
 
 export default function ModalScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Modal</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/modal.tsx" />
+  const { theme } = useCaminoTheme();
+  const insets = useSafeAreaInsets();
 
-      {/* Use a light status bar on iOS to account for the black space above the modal */}
-      <StatusBar style={Platform.OS === 'ios' ? 'light' : 'auto'} />
-    </View>
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: theme.colors.background }}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 },
+      ]}>
+      <CaminoStack gap="md">
+        <CaminoText variant="editorialTitle">Camino de Conciencia</CaminoText>
+        <CaminoText variant="body" color="textSecondary">
+          Información de la app y accesos de desarrollo.
+        </CaminoText>
+        <CaminoSurface muted bordered>
+          <CaminoStack gap="sm">
+            <CaminoText variant="label">Desarrollo</CaminoText>
+            <CaminoText variant="caption">
+              El hub de spikes SPEC-02 no aparece en la tab bar de producto.
+            </CaminoText>
+            <Link href="/spikes/" asChild>
+              <CaminoButton variant="secondary" label="Abrir Spikes (ingeniería)" />
+            </Link>
+          </CaminoStack>
+        </CaminoSurface>
+        <Link href="/" dismissTo style={styles.link}>
+          <CaminoText variant="body" color="accent">
+            Volver a Inicio
+          </CaminoText>
+        </Link>
+      </CaminoStack>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  content: {
+    padding: 24,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  link: {
+    alignSelf: 'flex-start',
   },
 });
