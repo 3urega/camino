@@ -7,12 +7,17 @@ export type CaminoSurfaceProps = ViewProps & {
   elevated?: boolean;
   elevation?: ElevationLevel;
   muted?: boolean;
+  glass?: boolean;
+  /** Subtle gold hairline (glass defaults to false). */
+  bordered?: boolean;
 };
 
 export function CaminoSurface({
   elevated = false,
   elevation = 'sm',
   muted = false,
+  glass = false,
+  bordered,
   style,
   children,
   ...rest
@@ -20,11 +25,17 @@ export function CaminoSurface({
   const { theme } = useCaminoTheme();
   const { colors, radii, spacing } = theme;
 
-  const backgroundColor = muted
-    ? colors.surfaceMuted
-    : elevated
-      ? colors.backgroundElevated
-      : colors.surface;
+  const showBorder = bordered ?? !glass;
+
+  const backgroundColor = glass
+    ? colors.surfaceGlass
+    : muted
+      ? colors.surfaceMuted
+      : elevated
+        ? colors.backgroundElevated
+        : colors.surface;
+
+  const borderColor = glass && !showBorder ? 'transparent' : colors.borderHairline;
 
   return (
     <View
@@ -32,11 +43,12 @@ export function CaminoSurface({
         {
           backgroundColor,
           borderRadius: radii.md,
-          borderWidth: 1,
-          borderColor: colors.border,
+          borderWidth: showBorder ? 1 : 0,
+          borderColor,
           padding: spacing.lg,
+          overflow: 'hidden',
         },
-        theme.elevation(elevation),
+        !glass && theme.elevation(elevation),
         style,
       ]}
       {...rest}>

@@ -5,3 +5,12 @@ export const healthResponseSchema = z.object({
   api: z.literal('up'),
   database: z.enum(['up', 'down', 'unknown']),
 });
+
+export {
+  editorialContentBlockSchema,
+  editorialDayDetailResponseSchema,
+  editorialDayModalitySchema,
+  editorialDaySummarySchema,
+  editorialMediaRefSchema,
+  editorialProgramResponseSchema,
+} from './content';

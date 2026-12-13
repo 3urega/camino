@@ -13,3 +13,99 @@ model InfrastructureProbe {
   id        Int      @id @default(autoincrement())
   createdAt DateTime @default(now())
 }
+
+// --- Editorial read model (SPEC-03 BATCH-14, DF-03-04) ---
+
+enum EditorialModalitySlug {
+  principiante
+  medio
+  avanzado
+  experto
+}
+
+enum EditorialBlockKind {
+  teaching
+  practice
+  affirmation
+  challenge
+  meditation
+  other
+}
+
+enum EditorialMediaType {
+  image
+  audio
+  video
+}
+
+/// Program in the editorial catalog (maps to DOC-05 Programa).
+model EditorialProgram {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  title       String
+  description String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  days        EditorialDay[]
+}
+
+/// Journey unit / jornada within a program (ordinal 1..21 in product).
+model EditorialDay {
+  id         String                 @id @default(cuid())
+  programId  String
+  program    EditorialProgram       @relation(fields: [programId], references: [id], onDelete: Cascade)
+  ordinal    Int
+  title      String?
+  createdAt  DateTime               @default(now())
+  updatedAt  DateTime               @updatedAt
+  modalities EditorialDayModality[]
+
+  @@unique([programId, ordinal])
+  @@index([programId])
+}
+
+/// One depth level for a day (DOC-04 modalidades).
+model EditorialDayModality {
+  id        String                  @id @default(cuid())
+  dayId     String
+  day       EditorialDay            @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  slug      EditorialModalitySlug
+  title     String?
+  createdAt DateTime                @default(now())
+  updatedAt DateTime                @updatedAt
+  blocks    EditorialContentBlock[]
+
+  @@unique([dayId, slug])
+  @@index([dayId])
+}
+
+/// Pedagogical block or section within a modality instance.
+model EditorialContentBlock {
+  id         String                    @id @default(cuid())
+  modalityId String
+  modality   EditorialDayModality      @relation(fields: [modalityId], references: [id], onDelete: Cascade)
+  kind       EditorialBlockKind
+  sortOrder  Int                       @default(0)
+  title      String?
+  body       String?                   @db.Text
+  createdAt  DateTime                  @default(now())
+  updatedAt  DateTime                  @updatedAt
+  mediaRefs  EditorialMediaReference[]
+
+  @@index([modalityId, sortOrder])
+}
+
+/// Published media path relative to API `/media` prefix (MEDIA-ASSET-POLICY).
+model EditorialMediaReference {
+  id           String               @id @default(cuid())
+  blockId      String
+  block        EditorialContentBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  mediaType    EditorialMediaType
+  relativePath String
+  version      String               @default("v1")
+  label        String?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@index([blockId])
+}

@@ -8,6 +8,10 @@ Procedimientos de desarrollo, estándares e infraestructura local.
 
 - [SPEC-01 — Cimentación del monorepo](../specs/SPEC-01-monorepo-foundation.md)
 
+## Políticas y decisiones
+
+- [Política de assets multimedia (MEDIA-ASSET-POLICY.md)](MEDIA-ASSET-POLICY.md) — rutas, formatos, pipeline published, DF-03-01, caché MVP (SPEC-03 BATCH-13)
+
 ## Referencias
 
 - [Stack tecnológico](../02-architecture/STACK-TECNOLOGICO-CAMINO-DE-CONCIENCIA.md)

@@ -20,7 +20,8 @@
     "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
     "db:migrate": "pnpm --filter @camino/api db:migrate",
     "db:migrate:deploy": "pnpm --filter @camino/api db:migrate:deploy",
-    "db:studio": "pnpm --filter @camino/api db:studio"
+    "db:studio": "pnpm --filter @camino/api db:studio",
+    "db:seed": "pnpm --filter @camino/api db:seed"
   },
   "devDependencies": {
     "@camino/tooling": "workspace:*",

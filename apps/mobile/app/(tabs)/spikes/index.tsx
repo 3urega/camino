@@ -9,6 +9,7 @@ const SPIKE_LINKS = [
   { href: '/spikes/skia-activity', label: 'Skia Actividad', batch: 'BATCH-07' },
   { href: '/spikes/spike-audio', label: 'Spike audio', batch: 'BATCH-08' },
   { href: '/spikes/spike-video', label: 'Spike video', batch: 'BATCH-08' },
+  { href: '/spikes/media-api', label: 'Media API (fixtures)', batch: 'BATCH-13' },
 ] as const;
 
 /**

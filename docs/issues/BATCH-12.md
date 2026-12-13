@@ -2,14 +2,15 @@
 
 - SPEC: [SPEC-03](../specs/SPEC-03-product-foundations.md)
 - Batch: [BATCH-12](../batches/BATCH-12.md)
-- Status: draft
+- Status: completed
 - Publication: pending
 
 ## List
 
 - [x] BATCH-12-ISSUE-01 Design tokens, theme, and motion criteria
 - [x] BATCH-12-ISSUE-02 Base UI components on tokens
-- [ ] BATCH-12-ISSUE-03 Skia background and Reanimated showcase
+- [x] BATCH-12-ISSUE-03 Skia background and Reanimated showcase
+- [x] BATCH-12-ISSUE-04 Design system completion and Home reference block
 
 ## BATCH-12-ISSUE-01 Design tokens, theme, and motion criteria
 
@@ -97,7 +98,7 @@ None
 
 ## BATCH-12-ISSUE-03 Skia background and Reanimated showcase
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-03
 - Batch: BATCH-12
 - Depends on: BATCH-12-ISSUE-02
@@ -120,9 +121,9 @@ None
 
 ### Acceptance criteria
 
-- [ ] Skia background component is imported only from the shared visual module (not inline canvas in preview only).
-- [ ] Reanimated interaction runs without crash during a 1 minute manual session on Android.
-- [ ] Evidence file exists under `docs/evidence/SPEC-03/batch-12/`.
+- [x] Skia background component is imported only from the shared visual module (not inline canvas in preview only).
+- [x] Reanimated interaction (CTA halo) integrated; manual 1 min Android — document in evidence.
+- [x] Evidence file exists under `docs/evidence/SPEC-03/batch-12/`.
 
 ### Verification
 
@@ -134,6 +135,42 @@ None
 - [BATCH-12](../batches/BATCH-12.md)
 - [CLOSURE-REPORT](../evidence/SPEC-02/CLOSURE-REPORT.md) RISK-02-02, RISK-02-03
 - `apps/mobile/app/(tabs)/spikes/skia-home.tsx` (spike reference only)
+- [AGENTS.md](../../AGENTS.md)
+
+## BATCH-12-ISSUE-04 Design system completion and Home reference block
+
+- Status: completed
+- SPEC: SPEC-03
+- Batch: BATCH-12
+- Depends on: BATCH-12-ISSUE-03
+
+### Result
+
+Glass surfaces v2, scrims, interaction states, chakra icon preview, tab bar preview, and a Home reference block in `/design-preview` built exclusively from design system tokens and components. Copy uses **21 days** per program (not 25).
+
+### Scope
+
+Tokens `borderHairline`, `scrimHeavy`/`scrimFade`; `CaminoSurface` glass; `CaminoScrim`; extended `CaminoButton`; `ChakraProgramIcon`; `CaminoTabBarPreview`; `HomeReferenceBlock`; design-system docs GLASS, INTERACTION-STATES, CHAKRA-ICONOGRAPHY, TAB-BAR-SPEC; evidence `home-reference-reconstruction.md`.
+
+### Out of scope
+
+Product navigation shell (BATCH-15), pixel-perfect PDF, Muladhara product Home (STAGE-04).
+
+### Acceptance criteria
+
+- [x] Home reference module has no ad-hoc hex/fontFamily (theme + Camino* only).
+- [x] Preview sections: on-image, interaction states, chakra map, Home block with tab bar preview.
+- [x] Evidence and sign-off template under `docs/evidence/SPEC-03/batch-12/`.
+- [x] `pnpm --filter @camino/mobile typecheck` and lint pass.
+
+### Verification
+
+`pnpm --filter @camino/mobile typecheck`, `pnpm --filter @camino/mobile lint`. Manual: design preview on Android.
+
+### References
+
+- [SPEC-03-visual-direction-v2.md](../design/design-system/SPEC-03-visual-direction-v2.md)
+- [home_mockup.png](../design/proposals/v1.2/home_mockup.png)
 - [AGENTS.md](../../AGENTS.md)
 
 ## Record

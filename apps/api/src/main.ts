@@ -1,9 +1,14 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { configureCors } from './cors/configure-cors';
+import { configureMediaStatic } from './media/configure-media-static';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  configureCors(app);
+  configureMediaStatic(app);
 
   const config = new DocumentBuilder()
     .setTitle('Camino API')
@@ -14,6 +19,7 @@ async function bootstrap() {
   SwaggerModule.setup('docs', app, document);
 
   const port = Number(process.env.API_PORT ?? process.env.PORT ?? 3000);
-  await app.listen(port);
+  const host = process.env.API_HOST ?? '0.0.0.0';
+  await app.listen(port, host);
 }
 bootstrap();

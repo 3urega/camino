@@ -141,13 +141,13 @@
   - Pilares → batches **BATCH-12…16** (visual, media, contenido, infra app, integración)
   - Decisiones DF-03-01…04; criterios de aceptación
   - Exclusiones (STAGE-04 Muladhara)
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → BATCH-12 / `execute_issue`
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → BATCH-15 / `execute_issue`
 
 ---
 
 ### `batches/`
 
-SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con informe [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md). SPEC-03 prevé **BATCH-12…16** (aún sin archivos; tras aprobar SPEC-03).
+SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con [`CLOSURE-REPORT.md`](evidence/SPEC-02/CLOSURE-REPORT.md). SPEC-03: **BATCH-12–14** completed; **BATCH-15** in_progress; **BATCH-16** planned.
 
 | Archivo | Objetivo | Notas |
 |---------|----------|--------|
@@ -155,6 +155,10 @@ SPEC-01 batches **completed**. SPEC-02 batches **05–11** cerrados con informe 
 | [`BATCH-06.md`](batches/BATCH-06.md) | Reanimated en Android (RISK-02-02) | SPEC-02, **completed** |
 | [`BATCH-07.md`](batches/BATCH-07.md) | Skia Home + actividad | SPEC-02, **completed** |
 | [`BATCH-08.md`](batches/BATCH-08.md) | Audio y vídeo spike | SPEC-02, **completed** |
+| [`BATCH-12.md`](batches/BATCH-12.md) | Sistema visual RN (tokens, Skia) | SPEC-03, **completed** |
+| [`BATCH-13.md`](batches/BATCH-13.md) | Política media + pipeline + spike móvil | SPEC-03, **completed** |
+| [`BATCH-14.md`](batches/BATCH-14.md) | Modelo contenido, seed, API lectura | SPEC-03, **completed** |
+| [`BATCH-15.md`](batches/BATCH-15.md) | Shell móvil: nav, API client, persistencia | SPEC-03, **in_progress** |
 | [`BATCH-01.md`](batches/BATCH-01.md) | Workspace PNPM, packages compartidos, TypeScript y tooling común | Fundación |
 | [`BATCH-02.md`](batches/BATCH-02.md) | Scaffold `apps/mobile` (Expo), `apps/api` (NestJS), `apps/admin` (Next.js) | Aplicaciones |
 | [`BATCH-03.md`](batches/BATCH-03.md) | Docker Compose + PostgreSQL, Prisma en API, health con DB | Infraestructura |
@@ -239,6 +243,11 @@ Generación y publicación GitHub: [`.agents/skills/create-batch-issues/`](../.a
 
 - Índice de ingeniería; enlace a SPEC-01 y stack.
 - **Aviso:** materiales en `docs/requisitos-cliente/` no migrados — no son requisitos confirmados.
+
+#### `MEDIA-ASSET-POLICY.md`
+
+- **Qué es:** Política de rutas, formatos, pipeline published, caché/streaming MVP y decisión **DF-03-01** (SPEC-03 BATCH-13).
+- **Buscar aquí:** convención `{program}/{day}/{modality}/{type}/{version}`, fixture E2E Muladhara día 01, Plan B almacenamiento.
 
 #### `INFORME-INICIALIZACION-MONOREPO.md`
 
@@ -346,7 +355,16 @@ Artefactos de **diseño visual e interacción** (evolución y versiones propias)
 - **Buscar aquí:** [`proposals/v1.2/README.md`](design/proposals/v1.2/README.md) — tabla identificador DOC-07 ↔ PDF en disco.
 - **En repo:** Home y Pantalla de Actividad (PDF sin alterar); Muladhara pendiente de fichero.
 
-Subcarpetas previstas (`wireframes/`, `design-system/`, …) — ver [`design/README.md`](design/README.md).
+#### `design/design-system/`
+
+- **Qué es:** Tokens y dirección visual SPEC-03 (implementación en `apps/mobile/theme/`).
+- **Buscar aquí:**
+  - [`SPEC-03-visual-direction-v2.md`](design/design-system/SPEC-03-visual-direction-v2.md) — paleta cinematográfica, glass, programas/chakra.
+  - [`TYPOGRAPHY.md`](design/design-system/TYPOGRAPHY.md) — Cormorant + Inter (aprobado).
+  - [`GLASS-AND-OVERLAYS.md`](design/design-system/GLASS-AND-OVERLAYS.md), [`INTERACTION-STATES.md`](design/design-system/INTERACTION-STATES.md), [`CHAKRA-ICONOGRAPHY.md`](design/design-system/CHAKRA-ICONOGRAPHY.md), [`TAB-BAR-SPEC.md`](design/design-system/TAB-BAR-SPEC.md).
+- **Pantalla de muestra:** ruta `/design-preview` en la app móvil.
+
+Otras subcarpetas (`wireframes/`, `components/`, …) — ver [`design/README.md`](design/README.md).
 
 ---
 

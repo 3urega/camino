@@ -8,10 +8,10 @@ current:
   stage_document: docs/planning/stages/STAGE-03.md
   spec_id: SPEC-03
   spec_document: docs/specs/SPEC-03-product-foundations.md
-  batch_id: BATCH-12
-  batch_document: docs/batches/BATCH-12.md
-  issue_id: BATCH-12-ISSUE-03
-  issue_document: docs/issues/BATCH-12.md
+  batch_id: BATCH-15
+  batch_document: docs/batches/BATCH-15.md
+  issue_id: BATCH-15-ISSUE-01
+  issue_document: docs/issues/BATCH-15.md
   next_action: execute_issue
 status:
   stage: in_progress
@@ -20,6 +20,6 @@ status:
   issue: pending
 ```
 
-**BATCH-12:** ISSUE-01 y ISSUE-02 completadas. **Activa:** **BATCH-12-ISSUE-03** (Skia + Reanimated en design preview).
+**BATCH-15:** infra móvil (persistencia, cliente API, nav producto).
 
-**Siguiente:** `/next-issue`.
+**Siguiente:** `/next-issue` → BATCH-15-ISSUE-01.

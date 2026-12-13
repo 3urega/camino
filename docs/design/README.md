@@ -21,7 +21,7 @@ docs/design/
 ├── proposals/                # Propuestas y entregas versionadas (p. ej. v1.2 cliente)
 ├── wireframes/               # Flujos y pantallas (cuando existan)
 ├── visual-direction/         # Dirección por programa / universo
-├── design-system/            # Tokens, tipografía, componentes base
+├── design-system/            # SPEC-03-visual-direction-v2.md, TYPOGRAPHY.md
 ├── components/               # Specs por componente de UI
 ├── motion/                   # Storyboards y criterios de animación
 └── assets/                   # Briefs de export (no reemplaza assets en apps/mobile)
@@ -39,9 +39,16 @@ Las carpetas vacías se crean cuando haya primer artefacto; no hace falta rellen
 
 ## Inventario actual
 
-| Versión | Índice | Estado |
-|---------|--------|--------|
-| **v1.2** (propuestas cliente) | [`proposals/v1.2/README.md`](proposals/v1.2/README.md) | PDF Home + Actividad; PNG `home_mockup`, `pantalla_actividad_mockup`; Muladhara PDF pendiente |
+| Artefacto | Ruta | Estado |
+|-----------|------|--------|
+| **v1.2** mockups cliente | [`proposals/v1.2/README.md`](proposals/v1.2/README.md) | PDF Home + Actividad; PNG; Muladhara PDF pendiente |
+| Dirección visual v2 (SPEC-03) | [`design-system/SPEC-03-visual-direction-v2.md`](design-system/SPEC-03-visual-direction-v2.md) | Oscuro cinematográfico; sign-off pendiente |
+| Tipografía (Cormorant + Inter) | [`design-system/TYPOGRAPHY.md`](design-system/TYPOGRAPHY.md) | Aprobada |
+| Glass y overlays | [`design-system/GLASS-AND-OVERLAYS.md`](design-system/GLASS-AND-OVERLAYS.md) | SPEC-03 BATCH-12 |
+| Estados UI | [`design-system/INTERACTION-STATES.md`](design-system/INTERACTION-STATES.md) | SPEC-03 BATCH-12 |
+| Iconografía chakra | [`design-system/CHAKRA-ICONOGRAPHY.md`](design-system/CHAKRA-ICONOGRAPHY.md) | Placeholder RN |
+| Tab bar preview | [`design-system/TAB-BAR-SPEC.md`](design-system/TAB-BAR-SPEC.md) | Shell producto BATCH-15 |
+| Criterios animación | [`motion/SPEC-03-animation-criteria.md`](motion/SPEC-03-animation-criteria.md) | Borrador SPEC-03 |
 
 ## Para agentes
 

@@ -39,7 +39,8 @@ export default function SpikeApiScreen() {
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={styles.title}>Spike API (BATCH-05)</Text>
       <Text style={styles.hint}>
-        Base URL configurable. Emulador Android: suele ser http://10.0.2.2:3000 con la API en el PC.
+        Base URL configurable. Web (Metro en el navegador): http://localhost:3000 con la API en el PC
+        (CORS habilitado en dev). Emulador Android: http://10.0.2.2:3000.
       </Text>
 
       <Text style={styles.label}>API base URL</Text>

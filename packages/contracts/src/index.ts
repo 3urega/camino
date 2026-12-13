@@ -4,3 +4,12 @@ export type HealthResponse = {
   api: 'up';
   database: 'up' | 'down' | 'unknown';
 };
+
+export type {
+  EditorialContentBlock,
+  EditorialDayDetailResponse,
+  EditorialDayModality,
+  EditorialDaySummary,
+  EditorialMediaRef,
+  EditorialProgramResponse,
+} from './content';

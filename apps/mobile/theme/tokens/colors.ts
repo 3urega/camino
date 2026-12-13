@@ -1,32 +1,36 @@
 /**
- * Semantic colors aligned to proposals v1.2 (deep space backgrounds, warm CTA accents).
- * Source: docs/design/proposals/v1.2/, DOC-07.
+ * Semantic colors — v2 cinematic dark (SPEC-03 visual direction).
+ * Source: docs/design/design-system/SPEC-03-visual-direction-v2.md, proposals v1.2.
  */
 export const colorPalette = {
-  slate950: '#0B1020',
-  slate900: '#121829',
-  slate800: '#1E293B',
-  slate600: '#64748B',
-  slate400: '#94A3B8',
-  slate200: '#E2E8F0',
-  white: '#FFFFFF',
-  amber400: '#FBBF24',
-  amber500: '#F59E0B',
-  rose400: '#FB7185',
-  indigo400: '#818CF8',
-  success: '#34D399',
-  warning: '#FBBF24',
-  danger: '#F87171',
+  cinematic: {
+    background: '#100D0D',
+    surface: '#1B1514',
+    elevated: '#30221D',
+    gold: '#D5A45C',
+    goldDeep: '#C45A20',
+    text: '#F0D8B5',
+    muted: '#A99A8D',
+  },
+  status: {
+    success: '#6BBF8A',
+    warning: '#D5A45C',
+    danger: '#E57373',
+  },
 } as const;
 
-export type ColorSchemeName = 'light' | 'dark';
+export type ColorSchemeName = 'dark' | 'light';
 
 export type SemanticColors = {
   background: string;
   backgroundElevated: string;
   surface: string;
   surfaceMuted: string;
+  surfaceGlass: string;
   border: string;
+  borderHairline: string;
+  scrimHeavy: string;
+  scrimFade: string;
   text: string;
   textSecondary: string;
   textMuted: string;
@@ -38,42 +42,51 @@ export type SemanticColors = {
   danger: string;
 };
 
-export const lightColors: SemanticColors = {
-  background: colorPalette.slate200,
-  backgroundElevated: colorPalette.white,
-  surface: colorPalette.white,
-  surfaceMuted: '#F1F5F9',
-  border: '#CBD5E1',
-  text: colorPalette.slate950,
-  textSecondary: colorPalette.slate800,
-  textMuted: colorPalette.slate600,
-  accent: colorPalette.amber500,
-  accentMuted: colorPalette.amber400,
-  onAccent: colorPalette.slate950,
-  success: colorPalette.success,
-  warning: colorPalette.warning,
-  danger: colorPalette.danger,
+/** Product default: dark cinematic (client mockups). */
+export const darkColors: SemanticColors = {
+  background: colorPalette.cinematic.background,
+  backgroundElevated: colorPalette.cinematic.elevated,
+  surface: colorPalette.cinematic.surface,
+  surfaceMuted: '#241C1A',
+  surfaceGlass: 'rgba(27, 21, 20, 0.38)',
+  border: 'rgba(213, 164, 92, 0.22)',
+  borderHairline: 'rgba(213, 164, 92, 0.08)',
+  scrimHeavy: 'rgba(16, 13, 13, 0.72)',
+  scrimFade: 'rgba(16, 13, 13, 0)',
+  text: colorPalette.cinematic.text,
+  textSecondary: colorPalette.cinematic.text,
+  textMuted: colorPalette.cinematic.muted,
+  accent: colorPalette.cinematic.gold,
+  accentMuted: colorPalette.cinematic.goldDeep,
+  onAccent: colorPalette.cinematic.background,
+  success: colorPalette.status.success,
+  warning: colorPalette.status.warning,
+  danger: colorPalette.status.danger,
 };
 
-/** Dark scheme: default product look closer to Home mockup (night sky). */
-export const darkColors: SemanticColors = {
-  background: colorPalette.slate950,
-  backgroundElevated: colorPalette.slate900,
-  surface: colorPalette.slate900,
-  surfaceMuted: colorPalette.slate800,
-  border: '#334155',
-  text: colorPalette.slate200,
-  textSecondary: colorPalette.slate400,
-  textMuted: colorPalette.slate600,
-  accent: colorPalette.amber400,
-  accentMuted: colorPalette.amber500,
-  onAccent: colorPalette.slate950,
-  success: colorPalette.success,
-  warning: colorPalette.warning,
-  danger: colorPalette.danger,
+/** Secondary: admin / docs only until a light mockup exists. */
+export const lightColors: SemanticColors = {
+  background: '#F5F0EB',
+  backgroundElevated: '#FFFFFF',
+  surface: '#FFFFFF',
+  surfaceMuted: '#EDE6DE',
+  surfaceGlass: 'rgba(255, 255, 255, 0.72)',
+  border: 'rgba(48, 34, 29, 0.12)',
+  borderHairline: 'rgba(48, 34, 29, 0.06)',
+  scrimHeavy: 'rgba(27, 21, 20, 0.65)',
+  scrimFade: 'rgba(27, 21, 20, 0)',
+  text: '#1B1514',
+  textSecondary: '#30221D',
+  textMuted: '#A99A8D',
+  accent: colorPalette.cinematic.gold,
+  accentMuted: colorPalette.cinematic.goldDeep,
+  onAccent: colorPalette.cinematic.background,
+  success: colorPalette.status.success,
+  warning: colorPalette.status.warning,
+  danger: colorPalette.status.danger,
 };
 
 export const colorsByScheme: Record<ColorSchemeName, SemanticColors> = {
-  light: lightColors,
   dark: darkColors,
+  light: lightColors,
 };

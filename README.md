@@ -36,7 +36,10 @@ pnpm install
 ```bash
 pnpm --filter @camino/api db:generate
 pnpm db:migrate:deploy
+pnpm db:seed
 ```
+
+(`db:seed` carga el fixture editorial SPEC-03: programa `muladhara`, 1 jornada.)
 
 **Con Docker local:**
 
@@ -65,9 +68,13 @@ Flujo habitual con **dos terminales** en la raíz del monorepo (`camino/`).
 pnpm dev:api
 ```
 
+(`dev:api` compila antes `@camino/schemas` a `dist/`; la API importa Zod en runtime.)
+
 - URL en el PC: `http://localhost:3000`
 - Health: `http://localhost:3000/health` (espera `database: up` si PostgreSQL está bien configurado)
 - Swagger / spike: `http://localhost:3000/docs` → rutas bajo `/spike/items`
+- Media estática (dev): `http://localhost:3000/media/...` — ver [`apps/api/public/media/README.md`](apps/api/public/media/README.md)
+- Expo **web** (`localhost:8081`): la API permite CORS desde `localhost` en desarrollo (spikes REST).
 
 Si `health` muestra la base caída: revisa `apps/api/.env`, ejecuta `pnpm db:migrate:deploy` y que no tengas un `DATABASE_URL` antiguo exportado en la shell del sistema (puede pisar el `.env`).
 

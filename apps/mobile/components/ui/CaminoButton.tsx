@@ -1,28 +1,43 @@
-import { Pressable, type PressableProps, type ViewStyle } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  type PressableProps,
+  type PressableStateCallbackType,
+  type ViewStyle,
+} from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { useCaminoTheme } from '@/theme';
 
 import { CaminoText } from './CaminoText';
 
-export type CaminoButtonVariant = 'primary' | 'secondary';
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+export type CaminoButtonVariant = 'primary' | 'secondary' | 'selected';
 
 export type CaminoButtonProps = Omit<PressableProps, 'children'> & {
   label: string;
   variant?: CaminoButtonVariant;
+  loading?: boolean;
 };
 
 export function CaminoButton({
   label,
   variant = 'primary',
   disabled,
+  loading,
   style,
   accessibilityLabel,
+  onPressIn,
+  onPressOut,
   ...rest
 }: CaminoButtonProps) {
   const { theme } = useCaminoTheme();
-  const { colors, spacing, radii } = theme;
+  const { colors, spacing, radii, elevation } = theme;
+  const pressed = useSharedValue(0);
 
   const isPrimary = variant === 'primary';
+  const isSelected = variant === 'selected';
 
   const baseStyle: ViewStyle = {
     paddingVertical: spacing.md,
@@ -30,30 +45,57 @@ export function CaminoButton({
     borderRadius: radii.md,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: isPrimary ? colors.accent : 'transparent',
-    borderWidth: isPrimary ? 0 : 1,
-    borderColor: isPrimary ? undefined : colors.border,
+    minHeight: spacing['3xl'],
+    backgroundColor: isPrimary
+      ? colors.accent
+      : isSelected
+        ? colors.accentMuted
+        : 'transparent',
+    borderWidth: 1,
+    borderColor: isPrimary
+      ? colors.border
+      : isSelected
+        ? colors.border
+        : colors.borderHairline,
+    ...elevation(isPrimary ? 'sm' : 'none'),
     opacity: disabled ? 0.5 : 1,
   };
 
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: pressed.value ? 0.98 : 1 }],
+    opacity: pressed.value ? 0.88 : 1,
+  }));
+
+  const busy = loading || false;
+
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      style={(state) => [
+      accessibilityState={{ disabled: !!disabled, busy }}
+      disabled={disabled || busy}
+      android_ripple={{ color: colors.borderHairline }}
+      onPressIn={(e) => {
+        pressed.value = 1;
+        onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        pressed.value = 0;
+        onPressOut?.(e);
+      }}
+      style={(state: PressableStateCallbackType) => [
         baseStyle,
-        state.pressed && !disabled ? { opacity: 0.85 } : null,
+        animatedStyle,
         typeof style === 'function' ? style(state) : style,
       ]}
       {...rest}>
-      <CaminoText
-        variant="subtitle"
-        color={isPrimary ? 'onAccent' : 'text'}
-        style={{ fontSize: theme.typography.subtitle.fontSize }}>
-        {label}
-      </CaminoText>
-    </Pressable>
+      {busy ? (
+        <ActivityIndicator color={isPrimary ? colors.onAccent : colors.text} />
+      ) : (
+        <CaminoText variant="button" color={isPrimary ? 'onAccent' : 'text'}>
+          {label}
+        </CaminoText>
+      )}
+    </AnimatedPressable>
   );
 }

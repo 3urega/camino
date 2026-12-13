@@ -108,19 +108,19 @@ Al cerrar SPEC-03 (y STAGE-03):
 
 | ID | Tema | Opciones | Plan B si bloquea |
 |----|------|----------|-------------------|
-| DF-03-01 | Almacenamiento media prod | Object storage 0€ / estático API / híbrido | Solo HTTPS estático dev + API URLs en DB |
+| DF-03-01 | Almacenamiento media prod | **Cerrado:** dev = `apps/api/public/media/` + Nest static; prod candidato = object storage 0€ (R2 u homólogo); Plan B = URLs en DB + estático API/bucket simple — ver [MEDIA-ASSET-POLICY](../03-engineering/MEDIA-ASSET-POLICY.md#df-03-01-almacenamiento-media) | Solo HTTPS estático dev + API URLs en DB |
 | DF-03-02 | Persistencia local | SQLite (expo-sqlite) / MMKV+JSON / async-storage acotado | async-storage solo metadatos pequeños |
 | DF-03-03 | Ubicación design system | `apps/mobile/components` + `theme/` vs `packages/ui` | Módulo en mobile hasta STAGE-04 |
-| DF-03-04 | Profundidad modelo contenido | Normalizado completo DOC-05 vs recorte MVP | Recorte documentado en Prisma + ampliación STAGE-04 |
+| DF-03-04 | Profundidad modelo contenido | **Cerrado:** MVP normalizado Prisma (programa, día, modalidad, bloques, refs media); Plan B STAGE-04 ampliación — ver [issue-01-df-03-04](../evidence/SPEC-03/batch-14/issue-01-df-03-04-editorial-schema.md) | Recorte documentado en Prisma + ampliación STAGE-04 |
 
 ## Checklist de batches
 
 | Batch | Objetivo | Documento | Estado |
 |-------|----------|-----------|--------|
-| BATCH-12 | Sistema visual RN (tokens, componentes, tema, motion) | [BATCH-12](../batches/BATCH-12.md) | in_progress |
-| BATCH-13 | Política y pipeline multimedia + asset E2E prueba | *por generar* | planned |
-| BATCH-14 | Modelo contenido, contracts, API lectura, seed mínimo | *por generar* | planned |
-| BATCH-15 | Shell app: nav, API client, persistencia, caché, estados | *por generar* | planned |
+| BATCH-12 | Sistema visual RN (tokens, componentes, tema, motion) | [BATCH-12](../batches/BATCH-12.md) | completed |
+| BATCH-13 | Política y pipeline multimedia + asset E2E prueba | [BATCH-13](../batches/BATCH-13.md) | completed |
+| BATCH-14 | Modelo contenido, contracts, API lectura, seed mínimo | [BATCH-14](../batches/BATCH-14.md) | completed |
+| BATCH-15 | Shell app: nav, API client, persistencia, caché, estados | [BATCH-15](../batches/BATCH-15.md) | in_progress |
 | BATCH-16 | Integración y cierre SPEC-03 | *por generar* | planned |
 
 Los archivos `docs/batches/BATCH-NN.md` se crean con `/next-batch` tras **aprobación** de esta SPEC.
