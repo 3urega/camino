@@ -12,6 +12,7 @@ export default function SpikesStackLayout() {
       <Stack.Screen name="reanimated" options={{ title: 'Spike motion' }} />
       <Stack.Screen name="skia-home" options={{ title: 'Skia Home' }} />
       <Stack.Screen name="skia-activity" options={{ title: 'Skia Actividad' }} />
+      <Stack.Screen name="chakra-energy" options={{ title: 'Chakra energy FX' }} />
       <Stack.Screen name="spike-audio" options={{ title: 'Spike audio' }} />
       <Stack.Screen name="spike-video" options={{ title: 'Spike video' }} />
       <Stack.Screen name="media-api" options={{ title: 'Media API' }} />

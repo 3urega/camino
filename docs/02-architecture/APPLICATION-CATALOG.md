@@ -166,7 +166,7 @@ Referencia funcional; distinguir de lo **existente** / **validado** en §5.4.
 | Elemento | Estado | Notas |
 |---|---|---|
 | Proyecto Expo / Router | **Existente** | `apps/mobile/` |
-| Pantalla Home producto | **Existente** (shell Inicio) | `app/(tabs)/index.tsx` — entrada producto; recorrido Muladhara STAGE-04 |
+| Pantalla Home producto | **Existente** (HOME-01) | `features/home/screens/HomeScreen.tsx` + `index.tsx` — hero chakra, journey 7, tab bar DOC-07 — [`HOME-01-implementation.md`](../evidence/STAGE-04/HOME-01-implementation.md) |
 | Pantalla integración Fundamentos | **Existente** | `app/(tabs)/fundamentals.tsx` — contenido editorial API + persistencia demo ([`CLOSURE-REPORT.md`](../evidence/SPEC-03/CLOSURE-REPORT.md)) |
 | Hub spikes SPEC-02 | **Existente** | `app/(tabs)/spikes/` (stack; pestaña **Spikes**) |
 | Spike API (RISK-02-01) | **Existente** | `app/(tabs)/spikes/two.tsx`, `lib/spike-api.ts` |

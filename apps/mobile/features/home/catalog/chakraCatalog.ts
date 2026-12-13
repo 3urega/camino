@@ -12,11 +12,26 @@ export type ChakraCatalogEntry = {
   id: ProgramId;
   order: number;
   name: string;
+  /** Short journey label (mockup v1.2). */
+  essence: string;
   colors: Pick<ProgramTheme, 'accent' | 'accentMuted' | 'glow'>;
   illustration: {
     availability: ChakraAssetAvailability;
     heroSource?: ImageSourcePropType;
   };
+  scene: {
+    backgroundSource?: ImageSourcePropType;
+  };
+};
+
+const PROGRAM_ESSENCE: Record<ProgramId, string> = {
+  muladhara: 'Raíz y pertenencia',
+  svadhisthana: 'Flujo y creatividad',
+  manipura: 'Voluntad y fuego',
+  anahata: 'Amor y equilibrio',
+  vishuddha: 'Voz y verdad',
+  ajna: 'Visión interior',
+  sahasrara: 'Unidad y sentido',
 };
 
 const PROGRAM_ORDER: ProgramId[] = [
@@ -34,6 +49,10 @@ const HERO_ASSETS: Partial<Record<ProgramId, ImageSourcePropType>> = {
   svadhisthana: require('@/assets/programs/svadhisthana/hero.png'),
 };
 
+const BACKGROUND_ASSETS: Partial<Record<ProgramId, ImageSourcePropType>> = {
+  muladhara: require('@/assets/programs/muladhara/background.png'),
+};
+
 export const CHAKRA_CATALOG: ChakraCatalogEntry[] = PROGRAM_ORDER.map((id, index) => {
   const theme = programThemes[id];
   const heroSource = HERO_ASSETS[id];
@@ -41,6 +60,7 @@ export const CHAKRA_CATALOG: ChakraCatalogEntry[] = PROGRAM_ORDER.map((id, index
     id,
     order: index + 1,
     name: theme.label,
+    essence: PROGRAM_ESSENCE[id],
     colors: {
       accent: theme.accent,
       accentMuted: theme.accentMuted,
@@ -49,6 +69,9 @@ export const CHAKRA_CATALOG: ChakraCatalogEntry[] = PROGRAM_ORDER.map((id, index
     illustration: heroSource
       ? { availability: 'available', heroSource }
       : { availability: 'placeholder' },
+    scene: {
+      backgroundSource: BACKGROUND_ASSETS[id],
+    },
   };
 });
 

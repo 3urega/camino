@@ -1,4 +1,4 @@
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,6 +11,7 @@ import { useCaminoTheme } from '@/theme';
 export default function ModalScreen() {
   const { theme } = useCaminoTheme();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   return (
     <ScrollView
@@ -30,9 +31,11 @@ export default function ModalScreen() {
             <CaminoText variant="caption">
               El hub de spikes SPEC-02 no aparece en la tab bar de producto.
             </CaminoText>
-            <Link href="/spikes/" asChild>
-              <CaminoButton variant="secondary" label="Abrir Spikes (ingeniería)" />
-            </Link>
+            <CaminoButton
+              variant="secondary"
+              label="Abrir Spikes (ingeniería)"
+              onPress={() => router.push('/spikes')}
+            />
           </CaminoStack>
         </CaminoSurface>
         <Link href="/" dismissTo style={styles.link}>

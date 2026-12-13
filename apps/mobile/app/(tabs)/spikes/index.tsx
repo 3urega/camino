@@ -7,6 +7,7 @@ const SPIKE_LINKS = [
   { href: '/spikes/reanimated', label: 'Spike motion (Reanimated)', batch: 'BATCH-06' },
   { href: '/spikes/skia-home', label: 'Skia Home', batch: 'BATCH-07' },
   { href: '/spikes/skia-activity', label: 'Skia Actividad', batch: 'BATCH-07' },
+  { href: '/spikes/chakra-energy', label: 'Chakra energy FX (Visual Lab)', batch: 'STAGE-04' },
   { href: '/spikes/spike-audio', label: 'Spike audio', batch: 'BATCH-08' },
   { href: '/spikes/spike-video', label: 'Spike video', batch: 'BATCH-08' },
   { href: '/spikes/media-api', label: 'Media API (fixtures)', batch: 'BATCH-13' },
