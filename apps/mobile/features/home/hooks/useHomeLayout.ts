@@ -48,12 +48,13 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
     : width;
 
   const photoPlateNaturalHeight = photoPlateHero ? heroFrameWidth / photoPlateAspect! : 0;
+  /** Alto del bloque escena (imagen + copy superpuesto), alineado con mockup ~mitad viewport. */
   const photoPlateMaxHeight =
     kind === 'compact'
-      ? height * 0.38
+      ? Math.round(height * 0.46)
       : kind === 'tablet'
-        ? height * 0.36
-        : Math.min(height * 0.34, 480);
+        ? Math.round(height * 0.42)
+        : Math.min(Math.round(height * 0.38), 520);
 
   const heroPlateCropped =
     photoPlateHero && photoPlateNaturalHeight > photoPlateMaxHeight + 1;

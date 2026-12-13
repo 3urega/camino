@@ -17,7 +17,7 @@ Referencia previa: `screenshots/home-04-mobile-379.webp` (estado antes de este l
 |---------|--------|
 | `useHomeLayout.ts` | Eliminado `journeyOverlap`; `sectionGap` positivo; banda de imagen más baja (~38 %); tiles 96 px. |
 | `HomeScreen.tsx` | `marginTop: sectionGap` (sin solape negativo). |
-| `HomeHeroSection.tsx` | Hero en **columna**: banda imagen + `copyDeck` debajo (CTA dentro del bloque hero, sin overflow). |
+| `HomeHeroSection.tsx` | Escena única: imagen + scrim; copy/CTA **superpuestos** abajo-izquierda (`overflow: hidden`, altura cap ~46 % viewport). |
 | `ChakraJourneySection.tsx` | Cabecera en columna; línea conectora en ancho del rail; scroll horizontal; nombres 2 líneas. |
 | `ChakraJourneySymbol.tsx` | `hero.png` con `contain`; sin texto en medallón; ornamentación geométrica si no hay asset. |
 | `HeroCtaButton.tsx` | Texto `Text` + `#F0D8B5` explícito; iconos crema; altura táctil 52 px. |
