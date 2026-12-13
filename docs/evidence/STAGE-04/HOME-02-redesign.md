@@ -36,7 +36,7 @@
 |-------|-----------|
 | `pnpm --filter @camino/mobile typecheck` | OK |
 | `pnpm --filter @camino/mobile lint` | OK |
-| Capturas web 390 / 768 / 1280 | Ver `docs/evidence/STAGE-04/screenshots/home-02-*` |
+| Capturas web (`http://localhost:8082`) | `screenshots/home-02-mobile-390.png`, `home-02-tablet-768.png`, `home-02-wide-1280.png`, `home-02-default-viewport.png` |
 | Android móvil / tablet | Pendiente validación en dispositivo |
 
 ## Limitaciones

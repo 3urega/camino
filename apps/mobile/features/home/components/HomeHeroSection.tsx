@@ -116,14 +116,15 @@ export function HomeHeroSection({
           <CaminoText variant="body" color="textSecondary" numberOfLines={2}>
             {catalog.essence}
           </CaminoText>
-          <CaminoButton
-            label="Continuar mi camino →"
-            variant="primary"
-            onPress={onContinuePress}
-            onPressIn={onContinuePressIn}
-            onPressOut={onContinuePressOut}
-            style={styles.cta}
-          />
+          <View style={styles.ctaWrap}>
+            <CaminoButton
+              label="Continuar mi camino →"
+              variant="primary"
+              onPress={onContinuePress}
+              onPressIn={onContinuePressIn}
+              onPressOut={onContinuePressOut}
+            />
+          </View>
         </CaminoStack>
       </View>
     </View>
@@ -176,8 +177,13 @@ const styles = StyleSheet.create({
     fontSize: 32,
     lineHeight: 38,
   },
-  cta: {
-    marginTop: 4,
+  ctaWrap: {
+    marginTop: 8,
     alignSelf: 'flex-start',
+    shadowColor: '#000',
+    shadowOpacity: 0.45,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 6,
   },
 });

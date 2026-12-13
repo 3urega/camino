@@ -19,7 +19,26 @@ type Phase =
   | { kind: 'empty' }
   | { kind: 'ready'; day: EditorialDayDetailResponse; stale?: boolean };
 
+function isFixtureContent(day: EditorialDayDetailResponse): boolean {
+  const title = day.title?.toLowerCase() ?? '';
+  if (title.includes('fixture')) {
+    return true;
+  }
+  for (const modality of day.modalities) {
+    for (const block of modality.blocks) {
+      const body = block.body?.toLowerCase() ?? '';
+      if (body.includes('placeholder') || body.includes('fixture')) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function pickTeaser(day: EditorialDayDetailResponse): string | null {
+  if (isFixtureContent(day)) {
+    return null;
+  }
   for (const modality of day.modalities) {
     for (const block of modality.blocks) {
       if (block.body?.trim()) {
@@ -47,7 +66,10 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
       setPhase({ kind: 'error', message: result.message });
       return;
     }
-    if (!result.data.title && result.data.modalities.length === 0) {
+    if (
+      (!result.data.title && result.data.modalities.length === 0) ||
+      isFixtureContent(result.data)
+    ) {
       setPhase({ kind: 'empty' });
       return;
     }
