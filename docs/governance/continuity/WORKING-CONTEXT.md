@@ -1,17 +1,18 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: aprobación SPEC-05 → `/next-batch` BATCH-23
+tarea: `/next-issue` BATCH-23-ISSUE-01 (DF-05-01 + GET /content/programs)
 alineado_con:
   stage_id: STAGE-05
   spec_id: SPEC-05
-  next_action: approve_spec
+  batch_id: BATCH-23
+  next_action: execute_issue
 
-## SPEC-05 draft
+## Aprobación
 
-- Ruta: `docs/specs/SPEC-05-content-scale-platform.md`
-- Batches planificados: 23–28 (catálogo, oleadas 2 oleadas editorial, admin, mobile caché, cierre)
+- SPEC-05 Approved 2026-12-15 (humano)
 
-## Pendiente humano
+## Rutas
 
-- Revisar exclusiones 21×4 completo vs troceo
-- Aprobar SPEC antes de generar batches
+- Batch: `docs/batches/BATCH-23.md`
+- Issues: `docs/issues/BATCH-23.md`
+- Evidencia: `docs/evidence/SPEC-05/batch-23/`

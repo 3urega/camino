@@ -3,7 +3,7 @@
 | Campo | Valor |
 |-------|--------|
 | **Identificador** | SPEC-05 |
-| **Estado** | Draft |
+| **Estado** | Approved |
 | **Etapa** | STAGE-05 |
 | **Referencias** | [GLOBAL-PLAN](../planning/GLOBAL-PLAN.md) v0.3 §1 y §3, [STAGE-05](../planning/stages/STAGE-05.md), [PROJECT-STATE](../governance/continuity/PROJECT-STATE.md), cierre [SPEC-04](../specs/SPEC-04-vertical-muladhara.md) · [`CLOSURE-REPORT`](../evidence/SPEC-04/CLOSURE-REPORT.md), [DOC-03.1](../00-product-definition/DOC-03.1.md), [DOC-04](../00-product-definition/DOC-04-modelo-funcional.md), [DOC-05](../01-domain/DOC-05-modelo-de-informacion.md), [DOC-07](../00-product-definition/DOC-07-experiencia-e-interaccion.md), [APPLICATION-CATALOG](../02-architecture/APPLICATION-CATALOG.md), [MEDIA-ASSET-POLICY](../03-engineering/MEDIA-ASSET-POLICY.md) |
 
@@ -117,7 +117,7 @@ Al cerrar SPEC-05 (y STAGE-05):
 
 | Batch | Objetivo | Documento | Estado |
 |-------|----------|-----------|--------|
-| BATCH-23 | Catálogo API 7 programas + marco seed/oleadas | *por generar* | planned |
+| BATCH-23 | Catálogo API 7 programas + marco seed/oleadas | [BATCH-23.md](../batches/BATCH-23.md) · [evidence](../evidence/SPEC-05/batch-23/README.md) | in_progress |
 | BATCH-24 | Oleada editorial Muladhara + programas 2–3 | *por generar* | planned |
 | BATCH-25 | Oleada editorial programas 4–7 | *por generar* | planned |
 | BATCH-26 | Admin mínimo operativo | *por generar* | planned |
@@ -131,3 +131,4 @@ Al cerrar SPEC-05 (y STAGE-05):
 | Versión | Fecha | Cambios |
 |---------|-------|---------|
 | 0.1 | 2026-12-15 | Borrador inicial (`/next-spec`) |
+| 0.2 | 2026-12-15 | Aprobación humana SPEC-05; inicio BATCH-23 |

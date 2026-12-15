@@ -157,13 +157,14 @@
 
 #### `SPEC-05-content-scale-platform.md`
 
-- **Estado:** **Draft** (2026-12-15 — `/next-spec`)
+- **Estado:** **Approved** (2026-12-15)
 - **Etapa:** STAGE-05 (escala contenido y plataforma)
 - **Qué es:** 7 programas en API, oleadas seed Muladhara + 2–7, admin mínimo, caché mobile, multimedia — sin cuenta
 - **Buscar aquí:**
   - Resultado observable (6 filas); batches **BATCH-23…28** (planned)
   - Decisiones DF-05-01…04; herencia SPEC-04
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `approve_spec`
+- **Batches:** **BATCH-23** in_progress [batch](batches/BATCH-23.md) · [issues](issues/BATCH-23.md) · [evidence](evidence/SPEC-05/batch-23/README.md)
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `execute_issue` BATCH-23-ISSUE-01
 
 ---
 

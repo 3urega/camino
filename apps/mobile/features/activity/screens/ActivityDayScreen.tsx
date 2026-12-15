@@ -6,6 +6,7 @@ import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { ActivityDayBody } from '@/features/activity/components/ActivityDayBody';
 import { ActivityDayChakraBackdrop } from '@/features/activity/components/ActivityDayChakraBackdrop';
+import { ActivityDayCompletionFooter } from '@/features/activity/components/ActivityDayCompletionFooter';
 import { useActivityAudioMode } from '@/features/activity/components/ActivityEditorialAudioPlayer';
 import {
   loadDayEngagement,
@@ -141,12 +142,17 @@ function ActivityDayContent({
     setRefreshing(false);
   }, [load]);
 
+  const showCompletionFooter = phase.kind === 'ready';
+
   return (
     <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
       <ActivityDayChakraBackdrop programSlug={programSlug} />
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.content, { flexGrow: 1 }]}
+        contentContainerStyle={[
+          styles.content,
+          { flexGrow: 1, paddingBottom: showCompletionFooter ? 120 : 48 },
+        ]}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} />
         }>
@@ -166,6 +172,9 @@ function ActivityDayContent({
           ) : null}
         </CaminoStack>
       </ScrollView>
+      {showCompletionFooter ? (
+        <ActivityDayCompletionFooter programSlug={programSlug} dayOrdinal={dayOrdinal} />
+      ) : null}
     </View>
   );
 }
@@ -180,6 +189,6 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 20,
-    paddingBottom: 32,
+    paddingBottom: 48,
   },
 });

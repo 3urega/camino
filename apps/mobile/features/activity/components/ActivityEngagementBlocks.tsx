@@ -6,6 +6,7 @@ import { CaminoButton } from '@/components/ui/CaminoButton';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
+import { useDayCompletionToggle } from '@/features/activity/hooks/useDayCompletionToggle';
 import {
   loadDayEngagement,
   saveDayEngagement,
@@ -160,19 +161,7 @@ export type ActivityDayProgressPanelProps = {
 };
 
 export function ActivityDayProgressPanel({ programSlug, dayOrdinal }: ActivityDayProgressPanelProps) {
-  const [dayCompleted, setDayCompleted] = useState(false);
-
-  useEffect(() => {
-    void loadDayEngagement(programSlug, dayOrdinal).then((state) => {
-      setDayCompleted(Boolean(state.dayCompleted));
-    });
-  }, [programSlug, dayOrdinal]);
-
-  const toggle = useCallback(async () => {
-    const next = !dayCompleted;
-    setDayCompleted(next);
-    await saveDayEngagement(programSlug, dayOrdinal, { dayCompleted: next });
-  }, [dayCompleted, programSlug, dayOrdinal]);
+  const { dayCompleted, toggle } = useDayCompletionToggle(programSlug, dayOrdinal);
 
   return (
     <CaminoSurface bordered>

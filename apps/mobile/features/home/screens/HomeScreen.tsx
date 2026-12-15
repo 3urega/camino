@@ -15,7 +15,10 @@ import { getChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { useHomeActiveProgram } from '@/features/home/hooks/useHomeActiveProgram';
 import { useHomeProgramSummary } from '@/features/home/hooks/useHomeProgramSummary';
-import { pushProductActivityDay } from '@/features/home/navigation/pushProductActivityDay';
+import {
+  productActivityHref,
+  pushProductActivityDay,
+} from '@/features/home/navigation/pushProductActivityDay';
 import { useCaminoTheme } from '@/theme';
 
 export type HomeScreenProps = {
@@ -49,7 +52,10 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
   };
 
   const onOpenPractice = () => {
-    pushProductActivityDay(router, activeProgramId);
+    if (pushProductActivityDay(router, activeProgramId)) {
+      return;
+    }
+    router.push(productActivityHref(activeProgramId));
   };
 
   return (

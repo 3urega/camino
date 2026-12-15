@@ -60,7 +60,7 @@
 
 | SPEC | Título | Documento | Estado |
 |------|--------|-----------|--------|
-| SPEC-05 | Escala contenido y plataforma (7 programas, admin mínimo, caché) | [SPEC-05-content-scale-platform.md](../../specs/SPEC-05-content-scale-platform.md) | draft |
+| SPEC-05 | Escala contenido y plataforma (7 programas, admin mínimo, caché) | [SPEC-05-content-scale-platform.md](../../specs/SPEC-05-content-scale-platform.md) | approved |
 
 ## Próximo paso
 

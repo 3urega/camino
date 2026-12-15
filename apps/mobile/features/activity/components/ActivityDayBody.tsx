@@ -104,8 +104,11 @@ export function ActivityDayBody({ programSlug, day, stale }: ActivityDayBodyProp
               return <ActivityEditorialBlock key={block.id} block={block} />;
             })
           )}
-          <ActivityDayProgressPanel programSlug={programSlug} dayOrdinal={day.ordinal} />
         </CaminoStack>
+      ) : null}
+
+      {sortedModalities.length > 0 ? (
+        <ActivityDayProgressPanel programSlug={programSlug} dayOrdinal={day.ordinal} />
       ) : null}
     </CaminoStack>
   );
