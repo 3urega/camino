@@ -70,6 +70,10 @@ function RootLayoutNav({ fontsLoaded }: { fontsLoaded: boolean }) {
             name="fundamentals"
             options={{ title: 'Tu práctica', headerBackTitle: 'Inicio' }}
           />
+          <Stack.Screen
+            name="activity/[programSlug]/[dayOrdinal]"
+            options={{ title: 'Tu práctica', headerBackTitle: 'Inicio' }}
+          />
           <Stack.Screen name="spikes" options={{ headerShown: false }} />
           <Stack.Screen name="design-preview" options={{ title: 'Design preview' }} />
           <Stack.Screen name="modal" options={{ presentation: 'modal' }} />

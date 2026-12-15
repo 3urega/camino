@@ -24,9 +24,9 @@
 
 ## Issues
 
-- [BATCH-19-ISSUE-01](../issues/BATCH-19.md#batch-19-issue-01-df-04-03-routing-and-activity-day-screen-shell-with-api-fetch) — DF-04-03 routing and activity day screen shell with API fetch
-- [BATCH-19-ISSUE-02](../issues/BATCH-19.md#batch-19-issue-02-activity-ui-modalities-and-editorial-blocks-from-api) — Activity UI modalities and editorial blocks from API
-- [BATCH-19-ISSUE-03](../issues/BATCH-19.md#batch-19-issue-03-home-navigation-wiring-and-activity-evidence-closure) — Home navigation wiring and activity evidence closure
+- [BATCH-19-ISSUE-01](../issues/BATCH-19.md#batch-19-issue-01-df-04-03-routing-and-activity-day-screen-shell-with-api-fetch) — DF-04-03 routing and activity day screen shell with API fetch — [GitHub #27](https://github.com/3urega/camino/issues/27)
+- [BATCH-19-ISSUE-02](../issues/BATCH-19.md#batch-19-issue-02-activity-ui-modalities-and-editorial-blocks-from-api) — Activity UI modalities and editorial blocks from API — [GitHub #28](https://github.com/3urega/camino/issues/28)
+- [BATCH-19-ISSUE-03](../issues/BATCH-19.md#batch-19-issue-03-home-navigation-wiring-and-activity-evidence-closure) — Home navigation wiring and activity evidence closure — [GitHub #29](https://github.com/3urega/camino/issues/29)
 
 ## Fuentes
 

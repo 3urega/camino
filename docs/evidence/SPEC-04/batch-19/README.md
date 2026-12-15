@@ -2,7 +2,8 @@
 
 | Documento | Contenido |
 |-----------|-----------|
-| *df-04-03-activity-route.md* | ISSUE-01 — convención ruta actividad (pendiente) |
+| [df-04-03-activity-route.md](./df-04-03-activity-route.md) | **DF-04-03** — convención ruta actividad (stack raíz) |
+| [issue-01-activity-shell.md](./issue-01-activity-shell.md) | ISSUE-01 — shell + fetch día 1 |
 | *issue-02-activity-ui.md* | ISSUE-02 — UI modalidades/bloques (pendiente) |
 | *issue-03-home-to-activity.md* | ISSUE-03 — navegación Home → actividad (pendiente) |
 

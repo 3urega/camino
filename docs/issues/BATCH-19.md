@@ -3,7 +3,7 @@
 - SPEC: [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
 - Batch: [BATCH-19](../batches/BATCH-19.md)
 - Status: draft
-- Publication: pending
+- Publication: published
 
 ## List
 
@@ -17,6 +17,7 @@
 - SPEC: SPEC-04
 - Batch: BATCH-19
 - Depends on: none
+- GitHub: https://github.com/3urega/camino/issues/27
 
 ### Result
 
@@ -60,6 +61,7 @@ Mobile typecheck/lint; manual open route on Android emulator or web with `pnpm d
 - SPEC: SPEC-04
 - Batch: BATCH-19
 - Depends on: BATCH-19-ISSUE-01
+- GitHub: https://github.com/3urega/camino/issues/28
 
 ### Result
 
@@ -103,6 +105,7 @@ Manual activity screen with API+seed; mobile typecheck/lint; optional screenshot
 - SPEC: SPEC-04
 - Batch: BATCH-19
 - Depends on: BATCH-19-ISSUE-02
+- GitHub: https://github.com/3urega/camino/issues/29
 
 ### Result
 
@@ -144,7 +147,7 @@ Manual Android or emulator flow Home → activity → back; monorepo typecheck/l
 
 - Source: SPEC-04, BATCH-19
 - Operation: direct issue generation (`/next-batch`)
-- Publication: pending
+- Publication: published
 - Limitations: none
 
 Issues for BATCH-19, ready for a green build, by 🐢💨 (Turbotuga™, [Codely](https://codely.com)’s mascot).

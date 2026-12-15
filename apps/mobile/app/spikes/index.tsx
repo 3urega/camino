@@ -13,6 +13,14 @@ const SPIKE_LINKS = [
   { href: '/spikes/media-api', label: 'Media API (fixtures)', batch: 'BATCH-13' },
   { href: '/spikes/storage-check', label: 'Storage check', batch: 'BATCH-15' },
   { href: '/spikes/content-api', label: 'Content API', batch: 'BATCH-15' },
+  {
+    href: {
+      pathname: '/activity/[programSlug]/[dayOrdinal]',
+      params: { programSlug: 'muladhara', dayOrdinal: '1' },
+    },
+    label: 'Actividad producto día 1',
+    batch: 'BATCH-19',
+  },
 ] as const;
 
 /**
