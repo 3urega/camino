@@ -11,19 +11,16 @@ const DIMENSIONS = [
     key: 'conciencia',
     title: 'Conciencia',
     subtitle: 'Presencia y claridad',
-    icon: { ios: 'leaf', android: 'spa', web: 'spa' } as const,
   },
   {
     key: 'conexion',
     title: 'Conexión',
     subtitle: 'Vínculo con lo esencial',
-    icon: { ios: 'heart', android: 'favorite', web: 'favorite' } as const,
   },
   {
     key: 'sabiduria',
     title: 'Sabiduría',
     subtitle: 'Comprensión y sentido',
-    icon: { ios: 'sparkle', android: 'lightbulb', web: 'lightbulb' } as const,
   },
 ] as const;
 
@@ -31,7 +28,7 @@ export type GrowthDimensionsSectionProps = {
   activeProgramId: ProgramId;
 };
 
-export function GrowthDimensionsSection({ activeProgramId }: GrowthDimensionsSectionProps) {
+export function GrowthDimensionsSection({ activeProgramId: _activeProgramId }: GrowthDimensionsSectionProps) {
   const layout = useHomeLayout();
   const horizontal = layout.width >= 600;
 
@@ -51,10 +48,9 @@ export function GrowthDimensionsSection({ activeProgramId }: GrowthDimensionsSec
         {DIMENSIONS.map((dim) => (
           <GrowthDimensionCard
             key={dim.key}
+            dimensionKey={dim.key}
             title={dim.title}
             subtitle={dim.subtitle}
-            icon={dim.icon}
-            activeProgramId={activeProgramId}
             style={horizontal ? styles.cardHorizontal : styles.cardStacked}
           />
         ))}
