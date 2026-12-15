@@ -1,10 +1,10 @@
-import { SymbolView } from 'expo-symbols';
 import { StyleSheet, View } from 'react-native';
 
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoText } from '@/components/ui/CaminoText';
+import { GrowthDimensionCard } from '@/features/home/components/GrowthDimensionCard';
 import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
-import { useCaminoTheme } from '@/theme';
+import type { ProgramId } from '@/theme/tokens/program-themes';
 
 const DIMENSIONS = [
   {
@@ -27,8 +27,11 @@ const DIMENSIONS = [
   },
 ] as const;
 
-export function GrowthDimensionsSection() {
-  const { theme } = useCaminoTheme();
+export type GrowthDimensionsSectionProps = {
+  activeProgramId: ProgramId;
+};
+
+export function GrowthDimensionsSection({ activeProgramId }: GrowthDimensionsSectionProps) {
   const layout = useHomeLayout();
   const horizontal = layout.width >= 600;
 
@@ -46,21 +49,14 @@ export function GrowthDimensionsSection() {
       </View>
       <View style={[styles.grid, horizontal && styles.gridHorizontal]}>
         {DIMENSIONS.map((dim) => (
-          <View
+          <GrowthDimensionCard
             key={dim.key}
-            style={[
-              styles.item,
-              horizontal && styles.itemHorizontal,
-              { borderColor: theme.colors.borderHairline },
-            ]}>
-            <SymbolView name={dim.icon} size={22} tintColor={theme.colors.accent} />
-            <CaminoText variant="body" style={{ marginTop: 10, fontWeight: '600' }}>
-              {dim.title}
-            </CaminoText>
-            <CaminoText variant="caption" color="textSecondary" style={{ marginTop: 4, lineHeight: 18 }}>
-              {dim.subtitle}
-            </CaminoText>
-          </View>
+            title={dim.title}
+            subtitle={dim.subtitle}
+            icon={dim.icon}
+            activeProgramId={activeProgramId}
+            style={horizontal ? styles.cardHorizontal : styles.cardStacked}
+          />
         ))}
       </View>
     </CaminoStack>
@@ -74,17 +70,14 @@ const styles = StyleSheet.create({
   gridHorizontal: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    gap: 10,
   },
-  item: {
-    paddingVertical: 16,
-    paddingHorizontal: 4,
-    borderTopWidth: StyleSheet.hairlineWidth,
+  cardStacked: {
+    width: '100%',
+    flex: 0,
   },
-  itemHorizontal: {
+  cardHorizontal: {
     flex: 1,
     minWidth: 160,
-    borderTopWidth: 0,
-    paddingHorizontal: 12,
-    borderLeftWidth: StyleSheet.hairlineWidth,
   },
 });

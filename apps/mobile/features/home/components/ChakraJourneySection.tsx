@@ -1,8 +1,8 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
 import { ChakraJourneySymbol } from '@/features/home/components/ChakraJourneySymbol';
+import { TuRecorridoPanel } from '@/features/home/components/tuRecorridoPanel/TuRecorridoPanel';
 import { CHAKRA_CATALOG } from '@/features/home/catalog/chakraCatalog';
 import { JOURNEY_ACTIVE_CHAKRA_PRESET } from '@/features/home/presets/journeyActiveChakraPreset';
 import type { HomeLayout } from '@/features/home/hooks/useHomeLayout';
@@ -36,7 +36,7 @@ export function ChakraJourneySection({
   const railMinWidth = CHAKRA_CATALOG.length * journeyTileWidth + (CHAKRA_CATALOG.length - 1) * 6;
 
   return (
-    <CaminoSurface glass bordered style={styles.card}>
+    <TuRecorridoPanel style={styles.card}>
       <View style={styles.headerRow}>
         <CaminoText variant="editorialTitle" style={styles.headerTitle}>
           Tu recorrido
@@ -104,7 +104,7 @@ export function ChakraJourneySection({
           );
         })}
       </ScrollView>
-    </CaminoSurface>
+    </TuRecorridoPanel>
   );
 }
 

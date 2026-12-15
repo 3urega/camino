@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { ChakraJourneySection } from '@/features/home/components/ChakraJourneySection';
 import { GrowthDimensionsSection } from '@/features/home/components/GrowthDimensionsSection';
+import { HomeFixedLowerBackdrop } from '@/features/home/components/HomeFixedLowerBackdrop';
 import { HomeHeroSection } from '@/features/home/components/HomeHeroSection';
 import { PracticeTodayCard } from '@/features/home/components/PracticeTodayCard';
 import { resolveChakraBackgroundSource } from '@/features/home/assets/resolveChakraBackgroundSource';
@@ -56,7 +57,9 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+      <HomeFixedLowerBackdrop programId={activeProgramId} />
       <ScrollView
+        style={styles.scroll}
         contentContainerStyle={{
           paddingBottom:
             insets.bottom + layout.tabBarClearance + theme.spacing.xl + extraBottomPadding,
@@ -96,7 +99,7 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
               journeySymbolSizeInactive={layout.journeySymbolSizeInactive}
             />
             <PracticeTodayCard programId={activeProgramId} onOpenPractice={onOpenPractice} />
-            <GrowthDimensionsSection />
+            <GrowthDimensionsSection activeProgramId={activeProgramId} />
           </CaminoStack>
         </View>
       </ScrollView>
@@ -105,5 +108,10 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
 }
 
 const styles = StyleSheet.create({
+  scroll: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    zIndex: 1,
+  },
   body: {},
 });
