@@ -76,8 +76,8 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
 
   const heroCopyMaxWidth = Math.min(width * 0.88, 340);
 
-  const journeySymbolSizeActive = kind === 'compact' ? 56 : 64;
-  const journeySymbolSizeInactive = kind === 'compact' ? 44 : 50;
+  const journeySymbolSizeActive = kind === 'compact' ? 58 : 66;
+  const journeySymbolSizeInactive = kind === 'compact' ? 42 : 48;
   const journeyTileWidth = kind === 'compact' ? 96 : 100;
   const sectionGap = kind === 'compact' ? 16 : 24;
   const journeyOverlap =

@@ -2,6 +2,7 @@ import { Image, Platform, StyleSheet, View } from 'react-native';
 
 import { resolvePlateImageUri } from '@/features/home/assets/resolvePlateImageUri';
 import type { ChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
+import { ChakraJourneyActiveHalo } from '@/features/home/components/ChakraJourneyActiveHalo';
 import { useCaminoTheme } from '@/theme';
 
 export type ChakraJourneySymbolProps = {
@@ -105,17 +106,23 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
   const { theme } = useCaminoTheme();
   const softened = !active;
   const hasHero = entry.illustration.availability === 'available' && entry.illustration.heroSource;
+  const haloPad = active ? Math.round(size * 0.24) : 0;
+  const frame = size + haloPad * 2;
 
   return (
     <View
       style={[
         styles.outer,
         {
-          width: size,
-          height: size,
-          borderRadius: size / 2,
+          width: frame,
+          height: frame,
         },
       ]}>
+      {active ? (
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <ChakraJourneyActiveHalo size={size} colors={entry.colors} />
+        </View>
+      ) : null}
       <View
         style={[
           styles.inner,
@@ -123,8 +130,12 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             width: size,
             height: size,
             borderRadius: size / 2,
-            opacity: softened ? 0.52 : 1,
-            backgroundColor: hasHero ? 'transparent' : theme.colors.surfaceMuted,
+            opacity: softened ? 0.58 : 1,
+            backgroundColor: hasHero
+              ? active
+                ? 'rgba(12, 8, 8, 0.48)'
+                : 'rgba(12, 8, 8, 0.28)'
+              : theme.colors.surfaceMuted,
           },
         ]}>
         {hasHero ? (
@@ -159,7 +170,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   inactiveVeil: {
-    backgroundColor: 'rgba(10, 8, 8, 0.32)',
+    backgroundColor: 'rgba(8, 6, 6, 0.38)',
   },
   ornament: {
     alignItems: 'center',

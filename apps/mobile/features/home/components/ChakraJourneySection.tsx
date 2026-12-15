@@ -21,7 +21,7 @@ function essenceShort(essence: string): string {
   return token.charAt(0).toUpperCase() + token.slice(1);
 }
 
-const SYMBOL_ROW_HEIGHT = 76;
+const SYMBOL_ROW_HEIGHT = 88;
 
 export function ChakraJourneySection({
   activeProgramId,
@@ -75,7 +75,7 @@ export function ChakraJourneySection({
               accessibilityState={{ selected: active }}
               accessibilityLabel={`${entry.name}, ${entry.essence}`}
               onPress={() => onSelectProgram(entry.id)}
-              style={[styles.tile, { width: journeyTileWidth }]}>
+              style={[styles.tile, { width: journeyTileWidth, zIndex: active ? 2 : 1 }]}>
               <View style={[styles.symbolRow, { height: SYMBOL_ROW_HEIGHT }]}>
                 <ChakraJourneySymbol entry={entry} active={active} size={symbolSize} />
               </View>
