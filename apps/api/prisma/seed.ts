@@ -1,19 +1,20 @@
-import {
-  EditorialBlockKind,
-  EditorialMediaType,
-  EditorialModalitySlug,
-  PrismaClient,
-} from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 
-/** Stable fixture program (SPEC-03 BATCH-14 ISSUE-02). */
+import {
+  buildMuladharaDay1ModalitiesCreate,
+  MULADHARA_DAY_1_ORDINAL,
+  MULADHARA_DAY_1_TITLE,
+} from './seed/muladhara-day-1';
+
+/**
+ * Stable program slug (SPEC-03 tests/spikes + SPEC-04 product demo).
+ * `seedEditorialFixture` name kept for e2e imports; content is Muladhara day-1 demo (DOC-03.1 §4.1).
+ */
 export const EDITORIAL_FIXTURE_PROGRAM_SLUG = 'muladhara';
 
-/** Relative paths under API `/media` — same as BATCH-13 fixtures. */
-const MEDIA_FIXTURE_PATHS = {
-  image: 'muladhara/01/principiante/image/v1/cover.jpg',
-  audio: 'muladhara/01/principiante/audio/v1/intro.mp3',
-  video: 'muladhara/01/principiante/video/v1/sample.mp4',
-} as const;
+const MULADHARA_PROGRAM_TITLE = 'Muladhara';
+const MULADHARA_PROGRAM_DESCRIPTION =
+  'Programa 1 — raíz y seguridad interior. Demo SPEC-04: jornada 1 con cuatro modalidades (DOC-03.1 §4.1).';
 
 const prisma = new PrismaClient();
 
@@ -22,14 +23,12 @@ export async function seedEditorialFixture(): Promise<void> {
     where: { slug: EDITORIAL_FIXTURE_PROGRAM_SLUG },
     create: {
       slug: EDITORIAL_FIXTURE_PROGRAM_SLUG,
-      title: 'Muladhara (fixture)',
-      description:
-        'Programa de prueba SPEC-03: una jornada, dos modalidades. No es inventario DOC-03.1.',
+      title: MULADHARA_PROGRAM_TITLE,
+      description: MULADHARA_PROGRAM_DESCRIPTION,
     },
     update: {
-      title: 'Muladhara (fixture)',
-      description:
-        'Programa de prueba SPEC-03: una jornada, dos modalidades. No es inventario DOC-03.1.',
+      title: MULADHARA_PROGRAM_TITLE,
+      description: MULADHARA_PROGRAM_DESCRIPTION,
     },
   });
 
@@ -38,73 +37,10 @@ export async function seedEditorialFixture(): Promise<void> {
   await prisma.editorialDay.create({
     data: {
       programId: program.id,
-      ordinal: 1,
-      title: 'Día 1 — raíces (fixture)',
+      ordinal: MULADHARA_DAY_1_ORDINAL,
+      title: MULADHARA_DAY_1_TITLE,
       modalities: {
-        create: [
-          {
-            slug: EditorialModalitySlug.principiante,
-            title: 'Principiante',
-            blocks: {
-              create: [
-                {
-                  kind: EditorialBlockKind.teaching,
-                  sortOrder: 0,
-                  title: 'Enseñanza',
-                  body: 'Texto placeholder de enseñanza — día 1, principiante.',
-                },
-                {
-                  kind: EditorialBlockKind.affirmation,
-                  sortOrder: 1,
-                  title: 'Yo soy',
-                  body: 'Afirmación placeholder para integración futura.',
-                  mediaRefs: {
-                    create: [
-                      {
-                        mediaType: EditorialMediaType.image,
-                        relativePath: MEDIA_FIXTURE_PATHS.image,
-                        version: 'v1',
-                        label: 'cover',
-                      },
-                      {
-                        mediaType: EditorialMediaType.audio,
-                        relativePath: MEDIA_FIXTURE_PATHS.audio,
-                        version: 'v1',
-                        label: 'intro',
-                      },
-                      {
-                        mediaType: EditorialMediaType.video,
-                        relativePath: MEDIA_FIXTURE_PATHS.video,
-                        version: 'v1',
-                        label: 'sample',
-                      },
-                    ],
-                  },
-                },
-              ],
-            },
-          },
-          {
-            slug: EditorialModalitySlug.medio,
-            title: 'Medio',
-            blocks: {
-              create: [
-                {
-                  kind: EditorialBlockKind.practice,
-                  sortOrder: 0,
-                  title: 'Práctica',
-                  body: 'Texto placeholder de práctica — día 1, medio.',
-                },
-                {
-                  kind: EditorialBlockKind.challenge,
-                  sortOrder: 1,
-                  title: 'Reto',
-                  body: 'Reto placeholder sin media en esta modalidad.',
-                },
-              ],
-            },
-          },
-        ],
+        create: buildMuladharaDay1ModalitiesCreate(),
       },
     },
   });

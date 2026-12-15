@@ -3,6 +3,8 @@ import { Image, Platform, StyleSheet, View } from 'react-native';
 import { resolvePlateImageUri } from '@/features/home/assets/resolvePlateImageUri';
 import type { ChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { useCaminoTheme } from '@/theme';
+import { ChakraEnergyVisual, isChakraEnergyId } from '@/visuals/chakra-energy';
+import type { ChakraEnergyIntensity } from '@/visuals/chakra-energy';
 
 export type ChakraJourneySymbolProps = {
   entry: ChakraCatalogEntry;
@@ -10,7 +12,42 @@ export type ChakraJourneySymbolProps = {
   size: number;
 };
 
-/** Medallón ornamental sin texto (assets 3–7 pendientes de entrega). */
+function StaticHeroDisc({
+  entry,
+  size,
+}: {
+  entry: ChakraCatalogEntry;
+  size: number;
+}) {
+  const source = entry.illustration.heroSource;
+  if (!source) return null;
+
+  if (Platform.OS === 'web') {
+    return (
+      <img
+        src={resolvePlateImageUri(source)}
+        alt=""
+        style={{
+          width: size,
+          height: size,
+          objectFit: 'contain',
+          borderRadius: size / 2,
+        }}
+      />
+    );
+  }
+
+  return (
+    <Image
+      source={source}
+      style={{ width: size, height: size }}
+      resizeMode="contain"
+      accessibilityIgnoresInvertColors
+    />
+  );
+}
+
+/** Medallón ornamental (chakras 3–7 hasta portar FX del lab). */
 function OrnamentalMedallion({
   size,
   accent,
@@ -61,11 +98,17 @@ function OrnamentalMedallion({
   );
 }
 
+function energyIntensity(active: boolean): ChakraEnergyIntensity {
+  return active ? 'awakening' : 'calm';
+}
+
 export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbolProps) {
   const { theme } = useCaminoTheme();
   const ring = active ? 2.5 : 1.5;
   const outer = size + ring * 2 + 4;
   const hasHero = entry.illustration.availability === 'available' && entry.illustration.heroSource;
+  const energyId = isChakraEnergyId(entry.id) ? entry.id : null;
+  const useEnergyFx = Platform.OS !== 'web' && energyId != null;
 
   return (
     <View
@@ -91,29 +134,28 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             width: size,
             height: size,
             borderRadius: size / 2,
-            backgroundColor: hasHero ? theme.colors.background : theme.colors.surfaceMuted,
+            backgroundColor:
+              useEnergyFx || hasHero ? theme.colors.background : theme.colors.surfaceMuted,
           },
         ]}>
-        {hasHero ? (
-          Platform.OS === 'web' ? (
-            <img
-              src={resolvePlateImageUri(entry.illustration.heroSource!)}
-              alt=""
-              style={{
-                width: size,
-                height: size,
-                objectFit: 'contain',
-                borderRadius: size / 2,
-              }}
+        {useEnergyFx ? (
+          <View style={StyleSheet.absoluteFill}>
+            {hasHero ? (
+              <View style={styles.fallbackUnderlay} pointerEvents="none">
+                <StaticHeroDisc entry={entry} size={size} />
+              </View>
+            ) : null}
+            <ChakraEnergyVisual
+              programId={energyId}
+              intensity={energyIntensity(active)}
+              width={size}
+              height={size}
+              paused={!active}
+              includeBackground={false}
             />
-          ) : (
-            <Image
-              source={entry.illustration.heroSource!}
-              style={{ width: size, height: size }}
-              resizeMode="contain"
-              accessibilityIgnoresInvertColors
-            />
-          )
+          </View>
+        ) : hasHero ? (
+          <StaticHeroDisc entry={entry} size={size} />
         ) : (
           <OrnamentalMedallion
             size={size}
@@ -141,5 +183,11 @@ const styles = StyleSheet.create({
   ornament: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  fallbackUnderlay: {
+    ...StyleSheet.absoluteFill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    opacity: 0.85,
   },
 });

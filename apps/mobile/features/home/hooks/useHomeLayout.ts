@@ -99,11 +99,7 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
   };
 }
 
-export function programHasEnergyFx(
-  programId: string,
-): programId is import('@/visuals/chakra-energy/types').ChakraEnergyId {
-  return programId === 'muladhara' || programId === 'svadhisthana';
-}
+export { isChakraEnergyId as programHasEnergyFx } from '@/visuals/chakra-energy';
 
 /** Aspect del plate Muladhara (catálogo). */
 export const MULADHARA_PHOTO_PLATE_ASPECT = 1086 / 1448;

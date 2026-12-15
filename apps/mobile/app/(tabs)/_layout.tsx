@@ -42,18 +42,6 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="two"
-        options={{
-          href: null,
-        }}
-      />
-      <Tabs.Screen
-        name="spikes"
-        options={{
-          href: null,
-        }}
-      />
-      <Tabs.Screen
         name="index"
         options={{
           title: 'Inicio',

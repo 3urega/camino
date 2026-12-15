@@ -3,7 +3,10 @@ import { Test, TestingModule } from '@nestjs/testing';
 import * as request from 'supertest';
 import { editorialDayDetailResponseSchema, editorialProgramResponseSchema } from '@camino/schemas';
 import { AppModule } from '../src/app.module';
+import { MULADHARA_DAY_1_TITLE } from '../prisma/seed/muladhara-day-1';
 import { EDITORIAL_FIXTURE_PROGRAM_SLUG, seedEditorialFixture } from '../prisma/seed';
+
+const DEMO_MODALITY_SLUGS = ['principiante', 'medio', 'avanzado', 'experto'] as const;
 
 describe('Content read API (e2e)', () => {
   let app: INestApplication;
@@ -25,17 +28,20 @@ describe('Content read API (e2e)', () => {
     await app.close();
   });
 
-  it('GET /content/programs/:slug returns seeded program', async () => {
+  it('GET /content/programs/:slug returns Muladhara day-1 demo program', async () => {
     const slug = EDITORIAL_FIXTURE_PROGRAM_SLUG;
     const res = await request(app.getHttpServer()).get(`/content/programs/${slug}`).expect(200);
 
     const parsed = editorialProgramResponseSchema.parse(res.body);
     expect(parsed.slug).toBe(slug);
+    expect(parsed.title).toBe('Muladhara');
+    expect(parsed.description?.toLowerCase() ?? '').not.toContain('fixture');
     expect(parsed.days).toHaveLength(1);
     expect(parsed.days[0]?.ordinal).toBe(1);
+    expect(parsed.days[0]?.title).toBe(MULADHARA_DAY_1_TITLE);
   });
 
-  it('GET /content/programs/:slug/days/:ordinal returns day with modalities and media', async () => {
+  it('GET /content/programs/:slug/days/:ordinal returns day-1 demo with four modalities', async () => {
     const slug = EDITORIAL_FIXTURE_PROGRAM_SLUG;
     const res = await request(app.getHttpServer())
       .get(`/content/programs/${slug}/days/1`)
@@ -43,12 +49,44 @@ describe('Content read API (e2e)', () => {
 
     const parsed = editorialDayDetailResponseSchema.parse(res.body);
     expect(parsed.programSlug).toBe(slug);
-    expect(parsed.modalities.length).toBeGreaterThanOrEqual(2);
+    expect(parsed.ordinal).toBe(1);
+    expect(parsed.title).toBe(MULADHARA_DAY_1_TITLE);
+    expect(parsed.modalities).toHaveLength(4);
+
+    for (const expectedSlug of DEMO_MODALITY_SLUGS) {
+      expect(parsed.modalities.some((m) => m.slug === expectedSlug)).toBe(true);
+    }
+
+    const allBodies = parsed.modalities.flatMap((m) =>
+      m.blocks.map((b) => `${b.title ?? ''} ${b.body ?? ''}`),
+    );
+    const corpus = allBodies.join(' ').toLowerCase();
+    expect(corpus).not.toContain('placeholder');
+    expect(corpus).not.toContain('fixture');
 
     const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
     expect(principiante).toBeDefined();
+    expect(principiante?.blocks.some((b) => b.kind === 'teaching')).toBe(true);
+    expect(principiante?.blocks.some((b) => b.kind === 'practice')).toBe(true);
+    expect(principiante?.blocks.some((b) => b.kind === 'affirmation')).toBe(true);
     const withMedia = principiante?.blocks.find((b) => b.mediaRefs.length > 0);
     expect(withMedia?.mediaRefs.some((r) => r.relativePath.includes('cover.jpg'))).toBe(true);
+    expect(withMedia?.mediaRefs.some((r) => r.mediaType === 'audio')).toBe(true);
+    expect(withMedia?.mediaRefs.some((r) => r.mediaType === 'video')).toBe(true);
+
+    const medio = parsed.modalities.find((m) => m.slug === 'medio');
+    expect(medio?.blocks.some((b) => b.kind === 'meditation')).toBe(true);
+    expect(medio?.blocks.some((b) => b.kind === 'challenge')).toBe(true);
+
+    const avanzado = parsed.modalities.find((m) => m.slug === 'avanzado');
+    expect(avanzado?.blocks.some((b) => b.kind === 'teaching')).toBe(true);
+    expect(avanzado?.blocks.some((b) => b.kind === 'meditation')).toBe(true);
+
+    const experto = parsed.modalities.find((m) => m.slug === 'experto');
+    expect(experto?.blocks.some((b) => b.kind === 'challenge')).toBe(true);
+    expect(
+      experto?.blocks.some((b) => b.body?.includes('YO SOY presencia, estabilidad y confianza')),
+    ).toBe(true);
   });
 
   it('GET unknown program returns 404', () => {

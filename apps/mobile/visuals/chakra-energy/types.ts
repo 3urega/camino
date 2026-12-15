@@ -1,5 +1,11 @@
 export type ChakraEnergyId = 'muladhara' | 'svadhisthana';
 
+const CHAKRA_ENERGY_IDS: ChakraEnergyId[] = ['muladhara', 'svadhisthana'];
+
+export function isChakraEnergyId(programId: string): programId is ChakraEnergyId {
+  return (CHAKRA_ENERGY_IDS as string[]).includes(programId);
+}
+
 /** Parámetros usados por ChakraEnergyScene (subset producto del lab). */
 export type ChakraEnergyParams = {
   chakraId: ChakraEnergyId;

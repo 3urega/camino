@@ -141,7 +141,18 @@
   - Pilares → batches **BATCH-12…16** (visual, media, contenido, infra app, integración)
   - Decisiones DF-03-01…04; criterios de aceptación
   - Exclusiones (STAGE-04 Muladhara)
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → STAGE-03 cerrada; `plan_next_spec` (STAGE-04)
+- **Pointer:** SPEC-03 cerrada; ver SPEC-04 activa abajo.
+
+#### `SPEC-04-vertical-muladhara.md`
+
+- **Estado:** **Draft** (2026-12-13 — `/next-spec`)
+- **Etapa:** STAGE-04 (primer programa vertical Muladhara)
+- **Qué es:** API + seed Muladhara, Home y actividad producto, Skia/media, progreso local — demo Android día desde API
+- **Buscar aquí:**
+  - Batches SPEC-04: **BATCH-17** [BATCH-17.md](batches/BATCH-17.md) (completed); evidencia [SPEC-04/batch-17](evidence/SPEC-04/batch-17/README.md); **BATCH-18…22** planned
+  - Decisiones DF-04-01…04; criterios de aceptación
+  - Trazabilidad evidencia Home previa `docs/evidence/STAGE-04/` → BATCH-18
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `approve_spec`
 
 ---
 

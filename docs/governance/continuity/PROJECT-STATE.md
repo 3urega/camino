@@ -4,24 +4,24 @@
 project: Camino de Conciencia
 global_planning: docs/planning/GLOBAL-PLAN.md
 current:
-  stage_id: STAGE-03
-  stage_document: docs/planning/stages/STAGE-03.md
-  spec_id: SPEC-03
-  spec_document: docs/specs/SPEC-03-product-foundations.md
-  batch_id: null
-  batch_document: null
+  stage_id: STAGE-04
+  stage_document: docs/planning/stages/STAGE-04.md
+  spec_id: SPEC-04
+  spec_document: docs/specs/SPEC-04-vertical-muladhara.md
+  batch_id: BATCH-17
+  batch_document: docs/batches/BATCH-17.md
   issue_id: null
-  issue_document: null
-  next_action: plan_next_spec
+  issue_document: docs/issues/BATCH-17.md
+  next_action: plan_next_batch
 status:
-  stage: completed
-  spec: completed
-  batch: null
+  stage: in_progress
+  spec: approved
+  batch: completed
   issue: null
 ```
 
-**STAGE-03 / SPEC-03:** cerradas — informe [`docs/evidence/SPEC-03/CLOSURE-REPORT.md`](../../evidence/SPEC-03/CLOSURE-REPORT.md).
+**STAGE-03 / SPEC-03:** cerradas — [`docs/evidence/SPEC-03/CLOSURE-REPORT.md`](../../evidence/SPEC-03/CLOSURE-REPORT.md).
 
-**HOME-01:** Home producto implementada — evidencia [`docs/evidence/STAGE-04/HOME-01-implementation.md`](../../evidence/STAGE-04/HOME-01-implementation.md).
+**STAGE-04:** **BATCH-17 completado** — día demo seed, DF-04-01, oleadas 21×4, e2e API. Evidencia: [`docs/evidence/SPEC-04/batch-17/README.md`](../../evidence/SPEC-04/batch-17/README.md). **`next_action: plan_next_batch`** → crear **BATCH-18** (Home + API) con `/next-batch`.
 
-**Siguiente:** `/next-spec` o `/next-etapa` para formalizar **STAGE-04**; capturas Android HOME-01 en evidencia.
+**Home (trabajo previo):** [`docs/evidence/STAGE-04/`](../../evidence/STAGE-04/) alineado a BATCH-18.

@@ -1,9 +1,6 @@
 import { Stack } from 'expo-router';
 
-/**
- * Stack de experimentos SPEC-02: rutas alcanzables sin saturar la barra de tabs (SDK 58:
- * `href: null` en Tabs redirige a Home).
- */
+/** Stack de experimentos SPEC-02 en raíz del router (`/spikes/...`), fuera de tabs. */
 export default function SpikesStackLayout() {
   return (
     <Stack>

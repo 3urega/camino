@@ -4,7 +4,7 @@
 |-------|--------|
 | **Etapa** | STAGE-04 |
 | **Planning global** | [GLOBAL-PLAN.md](../GLOBAL-PLAN.md) v0.3 |
-| **Estado** | planned |
+| **Estado** | in_progress |
 | **Versión** | 0.1 |
 | **Fecha** | 2026-12-12 |
 
@@ -42,8 +42,8 @@
 
 | SPEC | Título | Documento | Estado |
 |------|--------|-----------|--------|
-| SPEC-04 | Vertical Muladhara (API, Home, actividad, local) | *por generar* | planned |
+| SPEC-04 | Vertical Muladhara (API, Home, actividad, local) | [SPEC-04-vertical-muladhara.md](../../specs/SPEC-04-vertical-muladhara.md) | approved |
 
 ## Próximo paso
 
-Activar tras cierre STAGE-03: `/next-spec` cuando `current.stage_id` sea STAGE-04, o ampliar planning si la etapa ya está documentada.
+SPEC-04 aprobada (2026-12-15). Ejecutar batches 17–22; activo: **BATCH-17** (`/next-issue`).

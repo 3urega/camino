@@ -46,6 +46,7 @@ const PROGRAM_ORDER: ProgramId[] = [
   'sahasrara',
 ];
 
+/** Fallback web / carga Skia; en Android «Tu recorrido» usa `ChakraEnergyVisual` (lab). */
 const HERO_ASSETS: Partial<Record<ProgramId, ImageSourcePropType>> = {
   muladhara: require('@/assets/programs/muladhara/hero.png'),
   svadhisthana: require('@/assets/programs/svadhisthana/hero.png'),

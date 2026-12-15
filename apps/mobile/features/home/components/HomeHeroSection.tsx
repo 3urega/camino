@@ -49,7 +49,9 @@ export function HomeHeroSection({
   const sceneHeight = layout.heroHeight;
   const photoBackground = Boolean(backgroundSource);
   const photoPlate = layout.photoPlateHero && photoBackground;
-  const plateFillsFrame = photoPlate && layout.heroPlateCropped;
+  /** Móvil: mockup a sangre; `contain` solo si el marco cabe el plate entero sin recortar altura. */
+  const plateFillsFrame =
+    photoPlate && (layout.kind === 'compact' || layout.heroPlateCropped);
 
   const webPlateUri =
     Platform.OS === 'web' && backgroundSource ? resolvePlateImageUri(backgroundSource) : '';
