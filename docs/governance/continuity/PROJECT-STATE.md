@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-04-vertical-muladhara.md
   batch_id: BATCH-19
   batch_document: docs/batches/BATCH-19.md
-  issue_id: BATCH-19-ISSUE-02
+  issue_id: BATCH-19-ISSUE-03
   issue_document: docs/issues/BATCH-19.md
   next_action: execute_issue
 status:
@@ -20,4 +20,4 @@ status:
   issue: pending
 ```
 
-**STAGE-04:** BATCH-19 — ISSUE-01 completada (ruta `/activity/muladhara/1`, shell API). Evidencia: [`issue-01-activity-shell.md`](../../evidence/SPEC-04/batch-19/issue-01-activity-shell.md). Siguiente: **ISSUE-02** (UI modalidades/bloques).
+**STAGE-04:** BATCH-19 — ISSUE-02 completada (4 modalidades + bloques API en actividad). Evidencia: [`issue-02-activity-ui.md`](../../evidence/SPEC-04/batch-19/issue-02-activity-ui.md). Siguiente: **ISSUE-03** (Home → actividad + cierre batch).

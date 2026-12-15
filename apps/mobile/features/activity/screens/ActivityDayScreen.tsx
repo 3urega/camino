@@ -4,7 +4,7 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
-import { CaminoText } from '@/components/ui/CaminoText';
+import { ActivityDayBody } from '@/features/activity/components/ActivityDayBody';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { useCaminoTheme } from '@/theme';
 
@@ -20,14 +20,6 @@ type Phase =
 
 function isNotFoundFailure(message: string): boolean {
   return /HTTP\s+404\b/i.test(message);
-}
-
-function principianteBlockTitles(day: EditorialDayDetailResponse): string[] {
-  const modality = day.modalities.find((m) => m.slug === 'principiante');
-  if (!modality) return [];
-  return [...modality.blocks]
-    .sort((a, b) => a.sortOrder - b.sortOrder)
-    .map((b) => b.title?.trim() || `Bloque ${b.sortOrder + 1}`);
 }
 
 function normalizeParam(value: string | string[] | undefined): string {
@@ -122,12 +114,6 @@ function ActivityDayContent({
     setRefreshing(false);
   }, [load]);
 
-  const blockTitles = phase.kind === 'ready' ? principianteBlockTitles(phase.day) : [];
-  const dayTitle =
-    phase.kind === 'ready'
-      ? phase.day.title?.trim() || `Día ${phase.day.ordinal}`
-      : null;
-
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: theme.colors.background }}
@@ -147,28 +133,7 @@ function ActivityDayContent({
         ) : null}
 
         {phase.kind === 'ready' ? (
-          <>
-            <CaminoText variant="editorialTitle">{dayTitle}</CaminoText>
-            {phase.stale ? (
-              <CaminoText variant="caption" color="textSecondary">
-                Mostrando contenido en caché (sin conexión reciente).
-              </CaminoText>
-            ) : null}
-            <CaminoStack gap="sm">
-              <CaminoText variant="label">Principiante</CaminoText>
-              {blockTitles.length === 0 ? (
-                <CaminoText variant="body" color="textSecondary">
-                  Sin bloques en esta modalidad.
-                </CaminoText>
-              ) : (
-                blockTitles.map((title, index) => (
-                  <CaminoText key={`${title}-${index}`} variant="body">
-                    {`\u2022 ${title}`}
-                  </CaminoText>
-                ))
-              )}
-            </CaminoStack>
-          </>
+          <ActivityDayBody programSlug={programSlug} day={phase.day} stale={phase.stale} />
         ) : null}
       </CaminoStack>
     </ScrollView>

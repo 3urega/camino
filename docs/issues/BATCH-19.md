@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-19-ISSUE-01 DF-04-03 routing and activity day screen shell with API fetch
-- [ ] BATCH-19-ISSUE-02 Activity UI modalities and editorial blocks from API
+- [x] BATCH-19-ISSUE-02 Activity UI modalities and editorial blocks from API
 - [ ] BATCH-19-ISSUE-03 Home navigation wiring and activity evidence closure
 
 ## BATCH-19-ISSUE-01 DF-04-03 routing and activity day screen shell with API fetch
@@ -57,7 +57,7 @@ Mobile typecheck/lint; manual open route on Android emulator or web with `pnpm d
 
 ## BATCH-19-ISSUE-02 Activity UI modalities and editorial blocks from API
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-19
 - Depends on: BATCH-19-ISSUE-01
@@ -81,10 +81,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Four modalities visible for `muladhara` day 1 when API returns BATCH-17 seed.
-- [ ] Principiante teaching block body matches seed excerpt (DOC-03.1 §4.1).
-- [ ] Modalities/blocks survive refresh and use stale-cache banner when applicable.
-- [ ] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
+- [x] Four modalities visible for `muladhara` day 1 when API returns BATCH-17 seed.
+- [x] Principiante teaching block body matches seed excerpt (DOC-03.1 §4.1).
+- [x] Modalities/blocks survive refresh and use stale-cache banner when applicable.
+- [x] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
 
 ### Verification
 
