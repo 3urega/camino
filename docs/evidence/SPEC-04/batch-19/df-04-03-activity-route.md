@@ -19,9 +19,9 @@
 
 ## Relación con `fundamentals`
 
-- **`fundamentals`** permanece como pantalla SPEC-03 (persistencia local de visita, spikes de contenido). No se elimina en BATCH-19.
+- **`fundamentals`** permanece como pantalla SPEC-03 (persistencia local de visita, prueba `PreferenceKeys.fundamentalsLastViewedAt`). No se elimina en BATCH-19; acceso manual o futuro enlace dev (no es destino Home producto).
 - **Actividad producto** es la ruta `activity/...` orientada a mockup DOC-07 / BATCH-19–20.
-- **ISSUE-03** cambiará Home (CTA + «Práctica de hoy») de `/fundamentals` → `/activity/muladhara/1` para Muladhara.
+- **ISSUE-03 (hecho):** Home Muladhara — hero CTA y «Práctica de hoy» (`ready`) usan `pushProductActivityDay` → `/activity/muladhara/1` vía [`pushProductActivityDay.ts`](../../../../apps/mobile/features/home/navigation/pushProductActivityDay.ts).
 
 ## Entrada temporal (QA sin Home)
 

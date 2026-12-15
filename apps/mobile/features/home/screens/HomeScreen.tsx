@@ -16,6 +16,7 @@ import {
 } from '@/features/home/hooks/useHomeLayout';
 import { useHomeActiveProgram } from '@/features/home/hooks/useHomeActiveProgram';
 import { useHomeProgramSummary } from '@/features/home/hooks/useHomeProgramSummary';
+import { pushProductActivityDay } from '@/features/home/navigation/pushProductActivityDay';
 import { useCaminoTheme } from '@/theme';
 
 export type HomeScreenProps = {
@@ -43,11 +44,14 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
   };
 
   const onContinue = () => {
-    if (activeProgramId === 'muladhara') {
-      router.push('/fundamentals');
+    if (pushProductActivityDay(router, activeProgramId)) {
       return;
     }
     router.push('/mi-camino');
+  };
+
+  const onOpenPractice = () => {
+    pushProductActivityDay(router, activeProgramId);
   };
 
   return (
@@ -91,7 +95,7 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
               journeySymbolSizeActive={layout.journeySymbolSizeActive}
               journeySymbolSizeInactive={layout.journeySymbolSizeInactive}
             />
-            <PracticeTodayCard programId={activeProgramId} onOpenPractice={onContinue} />
+            <PracticeTodayCard programId={activeProgramId} onOpenPractice={onOpenPractice} />
             <GrowthDimensionsSection />
           </CaminoStack>
         </View>

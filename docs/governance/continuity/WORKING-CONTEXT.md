@@ -1,22 +1,22 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: BATCH-19-ISSUE-03 — Home CTA + Práctica de hoy → `/activity/muladhara/1` + evidencia cierre
+tarea: `/next-batch` → BATCH-20 (Skia + multimedia actividad)
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
-  batch_id: BATCH-19
-  issue_id: BATCH-19-ISSUE-03
+  batch_id: null
+  issue_id: null
 
 ## Hechos estables (origen)
 
-- Actividad producto: `features/activity/`, ruta `/activity/[programSlug]/[dayOrdinal]`
-- Home aún: `router.push('/fundamentals')` en `HomeScreen.tsx` y `PracticeTodayCard` `onOpenPractice`
-- Constantes: `SUGGESTED_DAY_ORDINAL`, `programIdToContentSlug` en `suggestedDay.ts`
+- Home → actividad: `pushProductActivityDay.ts`; ruta `/activity/muladhara/1`
+- Actividad UI: `features/activity/` — 4 modalidades, sin players (pendiente BATCH-20)
+- `fundamentals` — SPEC-03 persistencia; no destino Home producto
 
-## Orden lectura
+## Orden lectura BATCH-20
 
-1. `docs/issues/BATCH-19.md` ISSUE-03
-2. `HOME-06-api-integration.md` (regresión Home)
+1. `PROJECT-STATE.md` · SPEC-04 checklist BATCH-20
+2. spikes `spike-audio` / `spike-video`; DOC-07 AV
 
 ## Comandos
 

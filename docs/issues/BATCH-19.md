@@ -9,7 +9,7 @@
 
 - [x] BATCH-19-ISSUE-01 DF-04-03 routing and activity day screen shell with API fetch
 - [x] BATCH-19-ISSUE-02 Activity UI modalities and editorial blocks from API
-- [ ] BATCH-19-ISSUE-03 Home navigation wiring and activity evidence closure
+- [x] BATCH-19-ISSUE-03 Home navigation wiring and activity evidence closure
 
 ## BATCH-19-ISSUE-01 DF-04-03 routing and activity day screen shell with API fetch
 
@@ -101,7 +101,7 @@ Manual activity screen with API+seed; mobile typecheck/lint; optional screenshot
 
 ## BATCH-19-ISSUE-03 Home navigation wiring and activity evidence closure
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-19
 - Depends on: BATCH-19-ISSUE-02
@@ -125,10 +125,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Muladhara Home CTA opens activity day 1 screen with API content.
-- [ ] PracticeTodayCard tap opens same destination when card is `ready`.
-- [ ] Back navigation returns to Home tabs without broken stack.
-- [ ] Evidence issue-03 + README complete; root `pnpm typecheck` and `pnpm lint` pass.
+- [x] Muladhara Home CTA opens activity day 1 screen with API content.
+- [x] PracticeTodayCard tap opens same destination when card is `ready`.
+- [x] Back navigation returns to Home tabs without broken stack.
+- [x] Evidence issue-03 + README complete; root `pnpm typecheck` and `pnpm lint` pass.
 
 ### Verification
 

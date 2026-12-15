@@ -1,7 +1,7 @@
 # BATCH-19 — Pantalla actividad día Muladhara
 
 - **SPEC:** [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Entregar la **pantalla de actividad producto** para la jornada demo **Muladhara día 1**, consumiendo `fetchEditorialDay` y mostrando modalidades y bloques alineados a DOC-07 y `pantalla_actividad_mockup.png`, con navegación desde Home / CTA hacia la ruta producto (decisión **DF-04-03**).
 
 ## Alcance
@@ -24,9 +24,9 @@
 
 ## Issues
 
-- [BATCH-19-ISSUE-01](../issues/BATCH-19.md#batch-19-issue-01-df-04-03-routing-and-activity-day-screen-shell-with-api-fetch) — DF-04-03 routing and activity day screen shell with API fetch — [GitHub #27](https://github.com/3urega/camino/issues/27)
-- [BATCH-19-ISSUE-02](../issues/BATCH-19.md#batch-19-issue-02-activity-ui-modalities-and-editorial-blocks-from-api) — Activity UI modalities and editorial blocks from API — [GitHub #28](https://github.com/3urega/camino/issues/28)
-- [BATCH-19-ISSUE-03](../issues/BATCH-19.md#batch-19-issue-03-home-navigation-wiring-and-activity-evidence-closure) — Home navigation wiring and activity evidence closure — [GitHub #29](https://github.com/3urega/camino/issues/29)
+- [BATCH-19-ISSUE-01](../issues/BATCH-19.md#batch-19-issue-01-df-04-03-routing-and-activity-day-screen-shell-with-api-fetch) — DF-04-03 routing and activity day screen shell with API fetch — completed — [GitHub #27](https://github.com/3urega/camino/issues/27)
+- [BATCH-19-ISSUE-02](../issues/BATCH-19.md#batch-19-issue-02-activity-ui-modalities-and-editorial-blocks-from-api) — Activity UI modalities and editorial blocks from API — completed — [GitHub #28](https://github.com/3urega/camino/issues/28)
+- [BATCH-19-ISSUE-03](../issues/BATCH-19.md#batch-19-issue-03-home-navigation-wiring-and-activity-evidence-closure) — Home navigation wiring and activity evidence closure — completed — [GitHub #29](https://github.com/3urega/camino/issues/29)
 
 ## Fuentes
 
