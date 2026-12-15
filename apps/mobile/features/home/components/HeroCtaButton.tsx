@@ -1,16 +1,22 @@
 import { SymbolView } from 'expo-symbols';
-import { Pressable, type PressableProps, type PressableStateCallbackType, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import {
+  Pressable,
+  type PressableProps,
+  type PressableStateCallbackType,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
-import { Text } from 'react-native';
-
-import { colorPalette } from '@/theme/tokens/colors';
+import { HeroCtaButtonSurface } from '@/features/home/components/heroCtaButton/HeroCtaButtonSurface';
+import { HERO_CTA_BUTTON_MATERIAL } from '@/features/home/presets/heroCtaButtonMaterial';
 import { useCaminoTheme } from '@/theme';
 
-const CTA_GRADIENT_TOP = colorPalette.cinematic.gold;
-const CTA_GRADIENT_BOTTOM = '#9E6534';
-/** Crema mockup — no usar `onAccent` (fondo oscuro del DS). */
-const CTA_LABEL = colorPalette.cinematic.text;
+const M = HERO_CTA_BUTTON_MATERIAL;
+/** Mismo ancho en extremos para centrar el título sin desplazarlo. */
+const SIDE_SLOT_WIDTH = 40;
 
 export type HeroCtaButtonProps = Omit<PressableProps, 'children'> & {
   label?: string;
@@ -18,7 +24,7 @@ export type HeroCtaButtonProps = Omit<PressableProps, 'children'> & {
   fullWidth?: boolean;
 };
 
-/** CTA hero mockup v1.2 — pastilla bronce, play + chevron. */
+/** CTA hero mockup v1.2 — cápsula bronce satinada, play + chevron. */
 export function HeroCtaButton({
   label = 'Continuar mi camino',
   fullWidth = false,
@@ -31,29 +37,39 @@ export function HeroCtaButton({
 }: HeroCtaButtonProps) {
   const { theme } = useCaminoTheme();
   const pressed = useSharedValue(0);
+  const [size, setSize] = useState({ width: 0, height: 0 });
 
   const animatedShell = useAnimatedStyle(() => ({
-    transform: [{ scale: pressed.value ? 0.98 : 1 }],
-    opacity: pressed.value ? 0.92 : 1,
+    transform: [{ scale: pressed.value ? M.pressed.scale : 1 }],
+    opacity: disabled ? M.disabledOpacity : pressed.value ? M.pressed.shellOpacity : 1,
+  }));
+
+  const pressedOverlayStyle = useAnimatedStyle(() => ({
+    opacity: pressed.value ? 1 : 0,
   }));
 
   const shellStyle = typeof style !== 'function' ? style : undefined;
+  const borderRadius = theme.radii.full;
+  const borderColor = `rgba(215, 164, 84, ${M.borderOpacity})`;
 
   return (
-    <Animated.View
-      style={[
-        fullWidth ? styles.shellFull : styles.shellInline,
-        animatedShell,
-        shellStyle,
-      ]}>
+    <Animated.View style={[fullWidth ? styles.shellFull : styles.shellInline, animatedShell, shellStyle]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityState={{ disabled: !!disabled }}
         disabled={disabled}
-        android_ripple={{ color: 'rgba(26, 16, 8, 0.12)' }}
+        android_ripple={{ color: M.ripple }}
+        onLayout={(event) => {
+          const { width, height } = event.nativeEvent.layout;
+          if (width !== size.width || height !== size.height) {
+            setSize({ width, height });
+          }
+        }}
         onPressIn={(e) => {
-          pressed.value = 1;
+          if (!disabled) {
+            pressed.value = 1;
+          }
           onPressIn?.(e);
         }}
         onPressOut={(e) => {
@@ -63,43 +79,63 @@ export function HeroCtaButton({
         style={(state: PressableStateCallbackType) => [
           styles.outer,
           {
-            borderRadius: theme.radii.full,
-            shadowColor: colorPalette.cinematic.goldDeep,
-            opacity: disabled ? 0.5 : 1,
+            borderRadius,
+            borderColor,
+            shadowColor: M.shadow.color,
+            shadowOpacity: M.shadow.opacity,
+            shadowRadius: M.shadow.radius,
+            shadowOffset: { width: 0, height: M.shadow.offsetY },
+            elevation: M.shadow.elevation,
           },
           typeof style === 'function' ? style(state) : null,
         ]}
         {...rest}>
-        <View
-          pointerEvents="none"
-          style={[StyleSheet.absoluteFill, styles.bgClip, { borderRadius: theme.radii.full }]}>
-          <View style={styles.fillTop} />
-          <View style={styles.fillBottom} />
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.bgClip, { borderRadius }]}>
+          {size.width > 0 && size.height > 0 ? (
+            <HeroCtaButtonSurface width={size.width} height={size.height} borderRadius={borderRadius} />
+          ) : null}
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              StyleSheet.absoluteFill,
+              { backgroundColor: M.pressed.darkOverlay, borderRadius },
+              pressedOverlayStyle,
+            ]}
+          />
         </View>
         <View style={styles.row}>
-          <View style={styles.playRing}>
+          <View style={styles.sideSlot}>
+            <View
+              style={[
+                styles.playRing,
+                {
+                  borderColor: M.playRing.border,
+                  backgroundColor: M.playRing.background,
+                  borderWidth: M.playRing.borderWidth,
+                },
+              ]}>
+              <SymbolView
+                name={{ ios: 'play.fill', android: 'play_arrow', web: 'play_arrow' }}
+                size={16}
+                tintColor={M.label}
+              />
+            </View>
+          </View>
+          <View style={[styles.centerSlot, fullWidth ? styles.centerSlotFull : null]}>
+            <Text
+              numberOfLines={1}
+              style={[theme.typography.button, styles.label, { color: M.label }]}>
+              {label}
+            </Text>
+          </View>
+          <View style={styles.sideSlot}>
             <SymbolView
-              name={{ ios: 'play.fill', android: 'play_arrow', web: 'play_arrow' }}
-              size={16}
-              tintColor={CTA_LABEL}
+              name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+              size={18}
+              tintColor={M.label}
+              style={styles.chevron}
             />
           </View>
-          <Text
-            numberOfLines={1}
-            style={[
-              theme.typography.button,
-              styles.label,
-              { color: CTA_LABEL },
-              fullWidth ? styles.labelFlex : null,
-            ]}>
-            {label}
-          </Text>
-          <SymbolView
-            name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
-            size={18}
-            tintColor={CTA_LABEL}
-            style={{ opacity: 0.9, marginLeft: fullWidth ? 'auto' : 0 }}
-          />
         </View>
       </Pressable>
     </Animated.View>
@@ -118,59 +154,45 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
     minHeight: 52,
-    backgroundColor: CTA_GRADIENT_TOP,
     borderWidth: 1,
-    borderColor: 'rgba(213, 164, 92, 0.55)',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.28,
-    shadowRadius: 8,
-    elevation: 4,
   },
   bgClip: {
     overflow: 'hidden',
-  },
-  fillTop: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 0,
-    height: '58%',
-    backgroundColor: CTA_GRADIENT_TOP,
-  },
-  fillBottom: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: '58%',
-    backgroundColor: CTA_GRADIENT_BOTTOM,
   },
   row: {
     position: 'relative',
     zIndex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: 10,
     paddingVertical: 10,
-    paddingLeft: 10,
-    paddingRight: 14,
+    paddingHorizontal: 10,
+  },
+  sideSlot: {
+    width: SIDE_SLOT_WIDTH,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  centerSlot: {
+    flexGrow: 1,
+    flexShrink: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+  },
+  centerSlotFull: {
+    flex: 1,
   },
   playRing: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    borderWidth: 1.5,
-    borderColor: 'rgba(240, 216, 181, 0.45)',
-    backgroundColor: 'rgba(0, 0, 0, 0.18)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   label: {
-    flexShrink: 1,
-    paddingRight: 2,
+    textAlign: 'center',
   },
-  labelFlex: {
-    flex: 1,
+  chevron: {
+    opacity: 0.9,
   },
 });
