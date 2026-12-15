@@ -1,19 +1,17 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: cierre SPEC-04 humano → STAGE-05 planning
+tarea: `/next-spec` → SPEC-05 (escala 7 programas + admin mínimo)
 alineado_con:
-  stage_id: STAGE-04
-  spec_id: SPEC-04
-  batch_id: null
-  next_action: complete_spec
+  stage_id: STAGE-05
+  spec_id: null
+  next_action: plan_next_spec
 
-## Hecho (SPEC-04)
+## Etapa activa
 
-- CLOSURE: `docs/evidence/SPEC-04/CLOSURE-REPORT.md`
-- Runbook Android: `docs/evidence/SPEC-04/batch-22/demo-android-runbook.md`
-- Catálogo apps v0.4: `docs/02-architecture/APPLICATION-CATALOG.md`
+- Planning: `docs/planning/stages/STAGE-05.md`
+- Herencia demo: `docs/evidence/SPEC-04/CLOSURE-REPORT.md`
 
 ## Pendiente humano
 
-- Columna **Humano Android** runbook §7 (cold start A–F) — opcional antes de STAGE-05
-- Aprobar cierre SPEC-04 / STAGE-04 en gobierno (`complete_spec` → `plan_next_stage`)
+- Sincronizar cabecera `STAGE-04.md` → completed (opcional)
+- Actualizar tabla §3 GLOBAL-PLAN STAGE-03/04 → completed (opcional)

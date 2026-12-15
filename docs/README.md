@@ -102,6 +102,7 @@
 - **Qué es:** Planning de etapa (Framework §4), un `STAGE-NN.md` por etapa técnica.
 - **Generar:** comando `/next-etapa` (skill `.agents/skills/next-etapa/`).
 - **Índice carpeta:** [`stages/README.md`](planning/stages/README.md).
+- **Activo:** [`STAGE-05.md`](planning/stages/STAGE-05.md) (Draft) — escala 7 programas, admin mínimo; tras STAGE-04 [`CLOSURE`](evidence/SPEC-04/CLOSURE-REPORT.md).
 
 ---
 
@@ -145,14 +146,14 @@
 
 #### `SPEC-04-vertical-muladhara.md`
 
-- **Estado:** **Draft** (2026-12-13 — `/next-spec`)
+- **Estado:** **Completed** (cierre 2026-12-15 — [`evidence/SPEC-04/CLOSURE-REPORT.md`](evidence/SPEC-04/CLOSURE-REPORT.md))
 - **Etapa:** STAGE-04 (primer programa vertical Muladhara)
 - **Qué es:** API + seed Muladhara, Home y actividad producto, Skia/media, progreso local — demo Android día desde API
 - **Buscar aquí:**
   - Batches SPEC-04: **BATCH-17** completed [evidence](evidence/SPEC-04/batch-17/README.md); **BATCH-18** completed [batch-18](evidence/SPEC-04/batch-18/README.md) + [HOME-06](evidence/STAGE-04/HOME-06-api-integration.md); **BATCH-19** completed [evidence](evidence/SPEC-04/batch-19/README.md); **BATCH-20** completed [evidence](evidence/SPEC-04/batch-20/README.md); **BATCH-21** completed [evidence](evidence/SPEC-04/batch-21/README.md); **BATCH-22** completed [CLOSURE SPEC-04](evidence/SPEC-04/CLOSURE-REPORT.md) · [batch](batches/BATCH-22.md) · [runbook](evidence/SPEC-04/batch-22/demo-android-runbook.md)
   - Decisiones DF-04-01…04; criterios de aceptación
   - Trazabilidad Home STAGE-04: HOME-01…HOME-06 en `docs/evidence/STAGE-04/`
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `plan_next_batch`
+- **Pointer:** SPEC-04 cerrada; etapa activa STAGE-05 — ver [`STAGE-05.md`](planning/stages/STAGE-05.md).
 
 ---
 
