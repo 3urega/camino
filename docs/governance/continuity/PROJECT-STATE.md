@@ -8,16 +8,16 @@ current:
   stage_document: docs/planning/stages/STAGE-04.md
   spec_id: SPEC-04
   spec_document: docs/specs/SPEC-04-vertical-muladhara.md
-  batch_id: null
-  batch_document: null
-  issue_id: null
-  issue_document: null
-  next_action: plan_next_batch
+  batch_id: BATCH-19
+  batch_document: docs/batches/BATCH-19.md
+  issue_id: BATCH-19-ISSUE-01
+  issue_document: docs/issues/BATCH-19.md
+  next_action: execute_issue
 status:
   stage: in_progress
   spec: approved
-  batch: null
-  issue: null
+  batch: in_progress
+  issue: pending
 ```
 
-**STAGE-04:** **BATCH-18 completado** — Home Muladhara con práctica y título jornada desde API; gate visual en [`HOME-06-api-integration.md`](../../evidence/STAGE-04/HOME-06-api-integration.md) (firma DF-04-04 pendiente de humano). Siguiente: **`/next-batch`** → BATCH-19 (actividad día Muladhara).
+**STAGE-04:** **BATCH-19** creado — pantalla actividad día Muladhara (DF-04-03 + API). Issues en [`BATCH-19.md`](../../issues/BATCH-19.md). Siguiente: **`/next-issue`** → ISSUE-01.
