@@ -149,7 +149,7 @@
 - **Etapa:** STAGE-04 (primer programa vertical Muladhara)
 - **Qué es:** API + seed Muladhara, Home y actividad producto, Skia/media, progreso local — demo Android día desde API
 - **Buscar aquí:**
-  - Batches SPEC-04: **BATCH-17** [BATCH-17.md](batches/BATCH-17.md) (completed); evidencia [SPEC-04/batch-17](evidence/SPEC-04/batch-17/README.md); **BATCH-18…22** planned
+  - Batches SPEC-04: **BATCH-17** completed [evidence](evidence/SPEC-04/batch-17/README.md); **BATCH-18** [BATCH-18.md](batches/BATCH-18.md) (in_progress); **BATCH-19…22** planned
   - Decisiones DF-04-01…04; criterios de aceptación
   - Trazabilidad evidencia Home previa `docs/evidence/STAGE-04/` → BATCH-18
 - **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `approve_spec`

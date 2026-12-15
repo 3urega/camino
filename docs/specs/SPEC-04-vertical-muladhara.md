@@ -117,7 +117,7 @@ Al cerrar SPEC-04 (y STAGE-04):
 | Batch | Objetivo | Documento | Estado |
 |-------|----------|-----------|--------|
 | BATCH-17 | API + seed Muladhara (día demo; plan 21×4) | [BATCH-17.md](../batches/BATCH-17.md) | completed |
-| BATCH-18 | Home producto mockup v1.2 + integración API | *por generar* | planned |
+| BATCH-18 | Home producto mockup v1.2 + integración API | [BATCH-18.md](../batches/BATCH-18.md) | in_progress |
 | BATCH-19 | Pantalla actividad día Muladhara | *por generar* | planned |
 | BATCH-20 | Skia + multimedia en flujo actividad | *por generar* | planned |
 | BATCH-21 | Progreso local Muladhara | *por generar* | planned |

@@ -36,12 +36,6 @@ export default function TabLayout() {
         },
       }}>
       <Tabs.Screen
-        name="fundamentals"
-        options={{
-          href: null,
-        }}
-      />
-      <Tabs.Screen
         name="index"
         options={{
           title: 'Inicio',

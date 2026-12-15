@@ -8,26 +8,24 @@
 
 ```yaml
 valid_until: 2026-12-27
-tarea: Crear BATCH-18 (Home producto + integración API)
+tarea: BATCH-18-ISSUE-01 — PracticeTodayCard + API día demo
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
-  batch_id: null
-  issue_id: null
-  next_action: plan_next_batch
+  batch_id: BATCH-18
+  issue_id: BATCH-18-ISSUE-01
+  next_action: execute_issue
 invalidar_si:
   - Cambia PROJECT-STATE
-  - Existe BATCH-18.md
 ```
 
 ### Hechos con origen
 
-- BATCH-17 cerrado: [`docs/batches/BATCH-17.md`](../../batches/BATCH-17.md), evidencia [`docs/evidence/SPEC-04/batch-17/`](../../evidence/SPEC-04/batch-17/README.md).
-- API día 1 lista para mobile: `GET /content/programs/muladhara/days/1`.
+- Batch: [`docs/batches/BATCH-18.md`](../../batches/BATCH-18.md) · Issues [`docs/issues/BATCH-18.md`](../../issues/BATCH-18.md).
+- API día 1 seedeado: BATCH-17.
 
 ### Pendiente inmediato
 
-1. **`/next-batch`** → BATCH-18 según SPEC-04.
-2. Integrar Home (`PracticeTodayCard`, programa activo) con contenido real ya seedeado.
+1. **`/next-issue`** — cablear `PracticeTodayCard` a `fetchEditorialDay`.
 
-*Última actualización: 2026-12-15 — cierre BATCH-17 / ISSUE-02.*
+*Última actualización: 2026-12-15 — `/next-batch` BATCH-18.*

@@ -66,6 +66,10 @@ function RootLayoutNav({ fontsLoaded }: { fontsLoaded: boolean }) {
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="fundamentals"
+            options={{ title: 'Tu práctica', headerBackTitle: 'Inicio' }}
+          />
           <Stack.Screen name="spikes" options={{ headerShown: false }} />
           <Stack.Screen name="design-preview" options={{ title: 'Design preview' }} />
           <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
