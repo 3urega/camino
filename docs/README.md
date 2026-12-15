@@ -149,7 +149,7 @@
 - **Etapa:** STAGE-04 (primer programa vertical Muladhara)
 - **Qué es:** API + seed Muladhara, Home y actividad producto, Skia/media, progreso local — demo Android día desde API
 - **Buscar aquí:**
-  - Batches SPEC-04: **BATCH-17** completed [evidence](evidence/SPEC-04/batch-17/README.md); **BATCH-18** completed [batch-18](evidence/SPEC-04/batch-18/README.md) + [HOME-06](evidence/STAGE-04/HOME-06-api-integration.md); **BATCH-19** completed [evidence](evidence/SPEC-04/batch-19/README.md); **BATCH-20** completed [evidence](evidence/SPEC-04/batch-20/README.md); **BATCH-21** completed [evidence](evidence/SPEC-04/batch-21/README.md); **BATCH-22** planned
+  - Batches SPEC-04: **BATCH-17** completed [evidence](evidence/SPEC-04/batch-17/README.md); **BATCH-18** completed [batch-18](evidence/SPEC-04/batch-18/README.md) + [HOME-06](evidence/STAGE-04/HOME-06-api-integration.md); **BATCH-19** completed [evidence](evidence/SPEC-04/batch-19/README.md); **BATCH-20** completed [evidence](evidence/SPEC-04/batch-20/README.md); **BATCH-21** completed [evidence](evidence/SPEC-04/batch-21/README.md); **BATCH-22** in_progress [batch](batches/BATCH-22.md) · [issues](issues/BATCH-22.md) · [evidence](evidence/SPEC-04/batch-22/README.md)
   - Decisiones DF-04-01…04; criterios de aceptación
   - Trazabilidad Home STAGE-04: HOME-01…HOME-06 en `docs/evidence/STAGE-04/`
 - **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `plan_next_batch`

@@ -53,8 +53,10 @@ export function HomeHeroSection({
   const photoBackground = Boolean(backgroundSource);
   const photoPlate = layout.photoPlateHero && photoBackground;
   const compactPhotoPlate = photoPlate && layout.kind === 'compact';
-  const heroHeadline = compactPhotoPlate ? 'Tu camino comienza aquí' : 'Tu camino\ncomienza aquí';
-  const heroHeadlineVariant = compactPhotoPlate ? 'editorialTitle' : 'display';
+  const heroHeadlineRaw = catalog.heroCopy.headline;
+  const heroHeadline = compactPhotoPlate ? heroHeadlineRaw.replace(/\n/g, ' ') : heroHeadlineRaw;
+  const heroHeadlineVariant =
+    compactPhotoPlate || !heroHeadlineRaw.includes('\n') ? 'editorialTitle' : 'display';
   /** Móvil: mockup a sangre; `contain` solo si el marco cabe el plate entero sin recortar altura. */
   const plateFillsFrame =
     photoPlate && (layout.kind === 'compact' || layout.heroPlateCropped);
@@ -82,7 +84,7 @@ export function HomeHeroSection({
   const copyBlock = (
     <CaminoStack gap="xs" style={{ maxWidth: photoPlate ? '100%' : layout.heroCopyMaxWidth }}>
       <CaminoText variant="label" color="textMuted">
-        Tu viaje interior
+        {catalog.heroCopy.eyebrow}
       </CaminoText>
       <CaminoText
         variant={heroHeadlineVariant}

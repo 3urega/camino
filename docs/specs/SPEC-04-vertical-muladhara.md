@@ -121,7 +121,7 @@ Al cerrar SPEC-04 (y STAGE-04):
 | BATCH-19 | Pantalla actividad día Muladhara | [BATCH-19.md](../batches/BATCH-19.md) | completed |
 | BATCH-20 | Skia + multimedia en flujo actividad | [BATCH-20.md](../batches/BATCH-20.md) | completed |
 | BATCH-21 | Progreso local Muladhara | [BATCH-21.md](../batches/BATCH-21.md) · [evidence](../evidence/SPEC-04/batch-21/README.md) | completed |
-| BATCH-22 | Demo Android E2E + cierre SPEC-04 | *por generar* | planned |
+| BATCH-22 | Demo Android E2E + cierre SPEC-04 | [BATCH-22.md](../batches/BATCH-22.md) · [evidence](../evidence/SPEC-04/batch-22/README.md) | in_progress |
 
 ---
 

@@ -8,12 +8,19 @@ import {
 
 export type ChakraAssetAvailability = 'available' | 'placeholder';
 
+/** Copy del hero Home (mockup v1.2 Muladhara; home-2 Svadhisthana). `\n` = salto en layouts amplios. */
+export type ChakraHeroCopy = {
+  eyebrow: string;
+  headline: string;
+};
+
 export type ChakraCatalogEntry = {
   id: ProgramId;
   order: number;
   name: string;
   /** Short journey label (mockup v1.2). */
   essence: string;
+  heroCopy: ChakraHeroCopy;
   colors: Pick<ProgramTheme, 'accent' | 'accentMuted' | 'glow'>;
   illustration: {
     availability: ChakraAssetAvailability;
@@ -36,6 +43,37 @@ const PROGRAM_ESSENCE: Record<ProgramId, string> = {
   vishuddha: 'Voz y verdad',
   ajna: 'Visión interior',
   sahasrara: 'Unidad y sentido',
+};
+
+const PROGRAM_HERO_COPY: Record<ProgramId, ChakraHeroCopy> = {
+  muladhara: {
+    eyebrow: 'Tu viaje interior',
+    headline: 'Tu camino\ncomienza aquí',
+  },
+  svadhisthana: {
+    eyebrow: 'Tu viaje interior',
+    headline: 'Permítete fluir',
+  },
+  manipura: {
+    eyebrow: 'Tu viaje interior',
+    headline: 'Enciende tu centro',
+  },
+  anahata: {
+    eyebrow: 'Tu viaje interior',
+    headline: 'Ábrete con conciencia',
+  },
+  vishuddha: {
+    eyebrow: 'Tu viaje interior',
+    headline: 'Encuentra tu voz',
+  },
+  ajna: {
+    eyebrow: 'Tu viaje interior',
+    headline: 'Mira hacia dentro',
+  },
+  sahasrara: {
+    eyebrow: 'Tu viaje interior',
+    headline: 'Eleva tu mirada',
+  },
 };
 
 const PROGRAM_ORDER: ProgramId[] = [
@@ -74,6 +112,7 @@ export const CHAKRA_CATALOG: ChakraCatalogEntry[] = PROGRAM_ORDER.map((id, index
     order: index + 1,
     name: theme.label,
     essence: PROGRAM_ESSENCE[id],
+    heroCopy: PROGRAM_HERO_COPY[id],
     colors: {
       accent: theme.accent,
       accentMuted: theme.accentMuted,
