@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-04-vertical-muladhara.md
   batch_id: BATCH-18
   batch_document: docs/batches/BATCH-18.md
-  issue_id: BATCH-18-ISSUE-02
+  issue_id: BATCH-18-ISSUE-03
   issue_document: docs/issues/BATCH-18.md
   next_action: execute_issue
 status:
@@ -20,4 +20,4 @@ status:
   issue: pending
 ```
 
-**STAGE-04:** BATCH-18 activo. **ISSUE-01** completada (Práctica de hoy + API). Siguiente: **BATCH-18-ISSUE-02**. Evidencia: [`batch-18/issue-01-practice-card.md`](../../evidence/SPEC-04/batch-18/issue-01-practice-card.md).
+**STAGE-04:** BATCH-18 — ISSUE-01 y ISSUE-02 completadas. Siguiente: **ISSUE-03** (HOME-06 + checklist DF-04-04). Evidencia: [`batch-18/issue-02-program-summary.md`](../../evidence/SPEC-04/batch-18/issue-02-program-summary.md).

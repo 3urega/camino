@@ -15,6 +15,7 @@ import {
   useHomeLayout,
 } from '@/features/home/hooks/useHomeLayout';
 import { useHomeActiveProgram } from '@/features/home/hooks/useHomeActiveProgram';
+import { useHomeProgramSummary } from '@/features/home/hooks/useHomeProgramSummary';
 import { useCaminoTheme } from '@/theme';
 
 export type HomeScreenProps = {
@@ -26,7 +27,10 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const glowBoost = useSharedValue(0);
-  const { activeProgramId, selectProgram } = useHomeActiveProgram();
+  const { activeProgramId, selectProgram, hydrated } = useHomeActiveProgram();
+  const programSummary = useHomeProgramSummary(activeProgramId, hydrated);
+  const suggestedDayTitle =
+    programSummary.status === 'ready' ? programSummary.suggestedDayTitle : null;
 
   const heroSource = resolveChakraHeroSource(activeProgramId);
   const resolvedBackground = resolveChakraBackgroundSource(activeProgramId);
@@ -58,6 +62,7 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
           programId={activeProgramId}
           heroSource={resolvedBackground ? null : heroSource}
           backgroundSource={resolvedBackground}
+          suggestedDayTitle={suggestedDayTitle}
           topInset={insets.top}
           onDevInfoPress={() => router.push('/modal')}
           glowBoost={resolvedBackground ? undefined : glowBoost}

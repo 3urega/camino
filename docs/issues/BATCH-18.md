@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-18-ISSUE-01 Home PracticeTodayCard from content API
-- [ ] BATCH-18-ISSUE-02 Home program summary and suggested day wiring
+- [x] BATCH-18-ISSUE-02 Home program summary and suggested day wiring
 - [ ] BATCH-18-ISSUE-03 HOME-06 API integration evidence and DF-04-04 checklist
 
 ## BATCH-18-ISSUE-01 Home PracticeTodayCard from content API
@@ -56,7 +56,7 @@ Mobile typecheck/lint; manual Android or emulator Home with `pnpm dev:api` + `pn
 
 ## BATCH-18-ISSUE-02 Home program summary and suggested day wiring
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-18
 - Depends on: BATCH-18-ISSUE-01
@@ -80,10 +80,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] `fetchEditorialProgram('muladhara')` used when home shows Muladhara; day list includes ordinal 1 with DOC-03.1 day title.
-- [ ] Suggested ordinal is not duplicated as magic numbers across Home components (single helper).
-- [ ] Switching journey selection still updates `lastOpenedProgramSlug`; only Muladhara has API-backed summary in this batch.
-- [ ] typecheck/lint pass.
+- [x] `fetchEditorialProgram('muladhara')` used when home shows Muladhara; day list includes ordinal 1 with DOC-03.1 day title.
+- [x] Suggested ordinal is not duplicated as magic numbers across Home components (single helper).
+- [x] Switching journey selection still updates `lastOpenedProgramSlug`; only Muladhara has API-backed summary in this batch.
+- [x] typecheck/lint pass.
 
 ### Verification
 
