@@ -1,8 +1,8 @@
-import { Image, Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { resolvePlateImageUri } from '@/features/home/assets/resolvePlateImageUri';
 import type { ChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { ChakraJourneyActiveHalo } from '@/features/home/components/ChakraJourneyActiveHalo';
+import { ChakraJourneyHeroArt } from '@/features/home/components/ChakraJourneyHeroArt';
 import { useCaminoTheme } from '@/theme';
 
 export type ChakraJourneySymbolProps = {
@@ -10,46 +10,6 @@ export type ChakraJourneySymbolProps = {
   active: boolean;
   size: number;
 };
-
-function StaticHeroDisc({
-  entry,
-  size,
-  softened,
-}: {
-  entry: ChakraCatalogEntry;
-  size: number;
-  softened: boolean;
-}) {
-  const source = entry.illustration.heroSource;
-  if (!source) return null;
-
-  if (Platform.OS === 'web') {
-    return (
-      <img
-        src={resolvePlateImageUri(source)}
-        alt=""
-        style={{
-          width: size,
-          height: size,
-          objectFit: 'contain',
-          borderRadius: size / 2,
-          opacity: softened ? 0.7 : 1,
-          filter: softened ? 'blur(1.25px) saturate(0.55)' : undefined,
-        }}
-      />
-    );
-  }
-
-  return (
-    <Image
-      source={source}
-      style={{ width: size, height: size, opacity: softened ? 0.7 : 1 }}
-      resizeMode="contain"
-      accessibilityIgnoresInvertColors
-      blurRadius={softened ? (Platform.OS === 'ios' ? 2 : 0) : 0}
-    />
-  );
-}
 
 /** Medallón ornamental (chakras 3–7 hasta portar arte en carrusel). */
 function OrnamentalMedallion({
@@ -136,10 +96,17 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
                 ? 'rgba(12, 8, 8, 0.48)'
                 : 'rgba(12, 8, 8, 0.28)'
               : theme.colors.surfaceMuted,
+            overflow: softened ? 'hidden' : 'visible',
           },
         ]}>
-        {hasHero ? (
-          <StaticHeroDisc entry={entry} size={size} softened={softened} />
+        {hasHero && entry.illustration.heroSource ? (
+          <ChakraJourneyHeroArt
+            source={entry.illustration.heroSource}
+            size={size}
+            softened={softened}
+            accent={entry.colors.accent}
+            glow={entry.colors.glow}
+          />
         ) : (
           <OrnamentalMedallion
             size={size}
@@ -165,7 +132,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   inner: {
-    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },

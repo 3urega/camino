@@ -6,7 +6,7 @@
 | **Chakra** | Segundo chakra (elemento agua) |
 | **Jornadas** | 21 |
 | **Modalidades** | Principiante (5 min), Medio (10 min), Avanzado (20 min), Experto (25–30 min) |
-| **Estado editorial en repo** | Días **1** y **3** en seed API; días **2**, **4–7** (Reconocer) pendientes de entrega cliente |
+| **Estado editorial en repo** | Días **1–4** en seed API; días **5–7** (Reconocer) pendientes de entrega cliente |
 
 ## Plantilla de ficha técnica (día)
 
@@ -52,13 +52,25 @@ Persistencia en dispositivo (sin cuenta): nivel (`depthLevel:{slug}`), respuesta
 - **API:** `GET /content/programs/svadhisthana/days/1`  
 - **Actividad móvil:** `/activity/svadhisthana/1`  
 
+### Día 2 (Reconocer)
+
+- **Título:** Aceptar lo que sentimos: dejar de luchar contra nuestras emociones  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-2.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/2`  
+
 ### Día 3 (Reconocer)
 
 - **Título:** Comprender nuestras emociones: observar qué despierta lo que sentimos  
 - **Seed:** `apps/api/prisma/seed/svadhisthana-day-3.ts`  
 - **Actividad móvil:** `/activity/svadhisthana/3`  
 
-### Días 2, 4–7 (Reconocer)
+### Día 4 (Reconocer)
+
+- **Título:** Expresar nuestras emociones: aprender a comunicar lo que sentimos  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-4.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/4`  
+
+### Días 5–7 (Reconocer)
 
 Pendientes de recibir fichas del cliente en el mismo formato. Al recibirlas: añadir `svadhisthana-day-N.ts` y extender el array en `seed.ts`.
 

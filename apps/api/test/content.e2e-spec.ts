@@ -5,7 +5,9 @@ import { editorialDayDetailResponseSchema, editorialProgramResponseSchema } from
 import { AppModule } from '../src/app.module';
 import { MULADHARA_DAY_1_TITLE } from '../prisma/seed/muladhara-day-1';
 import { SVADHISTHANA_DAY_1_TITLE } from '../prisma/seed/svadhisthana-day-1';
+import { SVADHISTHANA_DAY_2_TITLE } from '../prisma/seed/svadhisthana-day-2';
 import { SVADHISTHANA_DAY_3_TITLE } from '../prisma/seed/svadhisthana-day-3';
+import { SVADHISTHANA_DAY_4_TITLE } from '../prisma/seed/svadhisthana-day-4';
 import {
   EDITORIAL_FIXTURE_PROGRAM_SLUG,
   seedEditorialFixture,
@@ -95,17 +97,16 @@ describe('Content read API (e2e)', () => {
     ).toBe(true);
   });
 
-  it('GET /content/programs/svadhisthana returns days 1 and 3', async () => {
+  it('GET /content/programs/svadhisthana returns days 1–4', async () => {
     const res = await request(app.getHttpServer())
       .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}`)
       .expect(200);
 
     const parsed = editorialProgramResponseSchema.parse(res.body);
     expect(parsed.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
-    expect(parsed.days).toHaveLength(2);
-    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual([1, 3]);
-    expect(parsed.days.find((d) => d.ordinal === 1)?.title).toBe(SVADHISTHANA_DAY_1_TITLE);
-    expect(parsed.days.find((d) => d.ordinal === 3)?.title).toBe(SVADHISTHANA_DAY_3_TITLE);
+    expect(parsed.days).toHaveLength(4);
+    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual([1, 2, 3, 4]);
+    expect(parsed.days.find((d) => d.ordinal === 4)?.title).toBe(SVADHISTHANA_DAY_4_TITLE);
   });
 
   it('GET svadhisthana day 1 uses shared-on-principiante layout', async () => {
@@ -118,6 +119,40 @@ describe('Content read API (e2e)', () => {
     expect(medio?.blocks.every((b) => b.kind === 'practice' || b.kind === 'meditation')).toBe(
       true,
     );
+  });
+
+  it('GET svadhisthana day 2 returns Satipaṭṭhāna reto acceptance', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/2`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(SVADHISTHANA_DAY_2_TITLE);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const corpus = (principiante?.blocks ?? [])
+      .map((b) => b.body ?? '')
+      .join(' ');
+    expect(corpus).toContain('Satipaṭṭhāna');
+    expect(corpus).toContain('Séneca');
+    const reto = principiante?.blocks.find((b) => b.kind === 'challenge');
+    expect(reto?.title).toContain('Una pausa antes de rechazar');
+  });
+
+  it('GET svadhisthana day 4 returns Santiago and conscious expression reto', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/4`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(SVADHISTHANA_DAY_4_TITLE);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const corpus = (principiante?.blocks ?? [])
+      .map((b) => b.body ?? '')
+      .join(' ');
+    expect(corpus).toContain('Santiago 1:19');
+    expect(corpus).toContain('Gross');
+    const reto = principiante?.blocks.find((b) => b.kind === 'challenge');
+    expect(reto?.title).toContain('Expresar una emoción');
   });
 
   it('GET svadhisthana day 3 returns day content with shared layout', async () => {
