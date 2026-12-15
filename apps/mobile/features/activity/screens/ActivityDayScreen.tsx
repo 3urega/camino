@@ -5,6 +5,8 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { ActivityDayBody } from '@/features/activity/components/ActivityDayBody';
+import { ActivityDayChakraBackdrop } from '@/features/activity/components/ActivityDayChakraBackdrop';
+import { ACTIVITY_DAY_SCROLL_SCRIM } from '@/features/activity/constants/activityDayBackdrop';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { useCaminoTheme } from '@/theme';
 
@@ -115,34 +117,44 @@ function ActivityDayContent({
   }, [load]);
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.colors.background }}
-      contentContainerStyle={styles.content}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} />
-      }>
-      <CaminoStack gap="md">
-        {phase.kind === 'loading' ? <AsyncLoading message="Cargando jornada…" /> : null}
+    <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
+      <ActivityDayChakraBackdrop programSlug={programSlug} />
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={[
+          styles.content,
+          { flexGrow: 1, backgroundColor: ACTIVITY_DAY_SCROLL_SCRIM },
+        ]}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} />
+        }>
+        <CaminoStack gap="md">
+          {phase.kind === 'loading' ? <AsyncLoading message="Cargando jornada…" /> : null}
 
-        {phase.kind === 'error' ? (
-          <AsyncError message={phase.message} onRetry={() => void load()} />
-        ) : null}
+          {phase.kind === 'error' ? (
+            <AsyncError message={phase.message} onRetry={() => void load()} />
+          ) : null}
 
-        {phase.kind === 'empty' ? (
-          <AsyncEmpty message="La jornada no tiene modalidades publicadas." />
-        ) : null}
+          {phase.kind === 'empty' ? (
+            <AsyncEmpty message="La jornada no tiene modalidades publicadas." />
+          ) : null}
 
-        {phase.kind === 'ready' ? (
-          <ActivityDayBody programSlug={programSlug} day={phase.day} stale={phase.stale} />
-        ) : null}
-      </CaminoStack>
-    </ScrollView>
+          {phase.kind === 'ready' ? (
+            <ActivityDayBody programSlug={programSlug} day={phase.day} stale={phase.stale} />
+          ) : null}
+        </CaminoStack>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+  },
+  scroll: {
+    flex: 1,
+    backgroundColor: 'transparent',
   },
   content: {
     padding: 20,
