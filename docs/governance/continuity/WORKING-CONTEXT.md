@@ -1,24 +1,22 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: `/next-issue` → BATCH-21-ISSUE-02 (persistir dayStarted al cargar jornada)
+tarea: `/next-issue` → BATCH-21-ISSUE-03 (Home + evidencia cierre batch-21)
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
   batch_id: BATCH-21
-  issue_id: BATCH-21-ISSUE-02
+  issue_id: BATCH-21-ISSUE-03
 
-## Hechos estables (origen)
+## Hechos estables
 
-- DF-04-02: [`docs/evidence/SPEC-04/batch-21/df-04-02-local-progress.md`](docs/evidence/SPEC-04/batch-21/df-04-02-local-progress.md)
-- Store + `getDayProgressStatus`: `apps/mobile/features/activity/lib/dayEngagementStore.ts`
-- Lectura UI: `apps/mobile/features/activity/hooks/useDayProgress.ts` (`useFocusEffect` desde `expo-router`)
+- `useDayProgress`: `apps/mobile/features/activity/hooks/useDayProgress.ts`
+- Escritura `dayStarted`: `ActivityDayScreen.tsx` cuando `ready`
 
-## Orden ISSUE-02
+## Orden ISSUE-03
 
-1. `docs/issues/BATCH-21.md` § ISSUE-02
-2. `ActivityDayScreen.tsx` — tras día cargado OK → `saveDayEngagement(..., { dayStarted: true, startedAt })`
-3. Evidencia: `docs/evidence/SPEC-04/batch-21/issue-02-activity-progress-writes.md`
+1. `PracticeTodayCard.tsx` + `suggestedDay.ts` / slug programa
+2. Evidencia: `issue-03-home-progress.md`, README batch-21, root typecheck/lint
 
 ## Comandos
 
-`pnpm dev:mobile` · typecheck/lint mobile
+`pnpm lint` · `pnpm typecheck` (raíz)

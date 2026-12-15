@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-21-ISSUE-01 DF-04-02 and local day progress model on device
-- [ ] BATCH-21-ISSUE-02 Activity lifecycle writes started and completed state
+- [x] BATCH-21-ISSUE-02 Activity lifecycle writes started and completed state
 - [ ] BATCH-21-ISSUE-03 Home reads local progress and BATCH-21 evidence closure
 
 ## BATCH-21-ISSUE-01 DF-04-02 and local day progress model on device
@@ -59,7 +59,7 @@ Mobile typecheck/lint; optional unit-free manual call from a dev-only log in act
 
 ## BATCH-21-ISSUE-02 Activity lifecycle writes started and completed state
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-21
 - Depends on: BATCH-21-ISSUE-01
@@ -83,10 +83,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] First successful load of `muladhara` day 1 sets `dayStarted` in storage.
-- [ ] Re-opening the day does not clear `dayCompleted` or journal answers.
-- [ ] Mark complete / uncomplete still works and persists after cold start (steps in evidence).
-- [ ] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
+- [x] First successful load of `muladhara` day 1 sets `dayStarted` in storage.
+- [x] Re-opening the day does not clear `dayCompleted` or journal answers.
+- [x] Mark complete / uncomplete still works and persists after cold start (steps in evidence).
+- [x] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
 
 ### Verification
 
@@ -96,6 +96,7 @@ Manual: open activity, mark day complete, force-quit app, reopen; mobile typeche
 
 - [SPEC-04](../specs/SPEC-04-vertical-muladhara.md) acceptance 4
 - [BATCH-21](../batches/BATCH-21.md)
+- [issue-02-activity-progress-writes](../evidence/SPEC-04/batch-21/issue-02-activity-progress-writes.md)
 - `apps/mobile/features/activity/screens/ActivityDayScreen.tsx`
 - `apps/mobile/features/activity/components/ActivityEngagementBlocks.tsx`
 - [AGENTS.md](../../AGENTS.md)

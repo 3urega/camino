@@ -7,6 +7,10 @@ import { CaminoStack } from '@/components/ui/CaminoStack';
 import { ActivityDayBody } from '@/features/activity/components/ActivityDayBody';
 import { ActivityDayChakraBackdrop } from '@/features/activity/components/ActivityDayChakraBackdrop';
 import { useActivityAudioMode } from '@/features/activity/components/ActivityEditorialAudioPlayer';
+import {
+  loadDayEngagement,
+  saveDayEngagement,
+} from '@/features/activity/lib/dayEngagementStore';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { useCaminoTheme } from '@/theme';
 
@@ -110,6 +114,26 @@ function ActivityDayContent({
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (phase.kind !== 'ready') {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      const current = await loadDayEngagement(programSlug, dayOrdinal);
+      if (cancelled || current.dayStarted) {
+        return;
+      }
+      await saveDayEngagement(programSlug, dayOrdinal, {
+        dayStarted: true,
+        startedAt: new Date().toISOString(),
+      });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [phase, programSlug, dayOrdinal]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
