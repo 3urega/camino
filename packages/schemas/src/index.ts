@@ -12,5 +12,7 @@ export {
   editorialDayModalitySchema,
   editorialDaySummarySchema,
   editorialMediaRefSchema,
+  editorialProgramCatalogEntrySchema,
+  editorialProgramsListResponseSchema,
   editorialProgramResponseSchema,
 } from './content';

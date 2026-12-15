@@ -2,6 +2,7 @@ import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
 import { ApiNotFoundResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import {
   EditorialDayDetailResponseDto,
+  EditorialProgramsListResponseDto,
   EditorialProgramResponseDto,
 } from './content.dto';
 import { ContentService } from './content.service';
@@ -10,6 +11,12 @@ import { ContentService } from './content.service';
 @Controller('content')
 export class ContentController {
   constructor(private readonly content: ContentService) {}
+
+  @Get('programs')
+  @ApiOkResponse({ type: EditorialProgramsListResponseDto })
+  listPrograms(): Promise<EditorialProgramsListResponseDto> {
+    return this.content.listPrograms();
+  }
 
   @Get('programs/:slug')
   @ApiOkResponse({ type: EditorialProgramResponseDto })

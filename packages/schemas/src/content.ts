@@ -27,6 +27,17 @@ export const editorialDaySummarySchema = z.object({
   title: z.string().nullable(),
 });
 
+export const editorialProgramCatalogEntrySchema = z.object({
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().nullable(),
+  journeyOrder: z.number().int().min(1).max(7),
+});
+
+export const editorialProgramsListResponseSchema = z.object({
+  programs: z.array(editorialProgramCatalogEntrySchema),
+});
+
 export const editorialProgramResponseSchema = z.object({
   slug: z.string().min(1),
   title: z.string().min(1),

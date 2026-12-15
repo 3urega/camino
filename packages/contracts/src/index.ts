@@ -5,11 +5,17 @@ export type HealthResponse = {
   database: 'up' | 'down' | 'unknown';
 };
 
+export {
+  EDITORIAL_PROGRAM_JOURNEY_SLUGS,
+} from './content';
 export type {
   EditorialContentBlock,
   EditorialDayDetailResponse,
   EditorialDayModality,
   EditorialDaySummary,
   EditorialMediaRef,
+  EditorialProgramCatalogEntry,
+  EditorialProgramJourneySlug,
   EditorialProgramResponse,
+  EditorialProgramsListResponse,
 } from './content';

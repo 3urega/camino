@@ -53,6 +53,25 @@ export class EditorialDaySummaryDto {
   title!: string | null;
 }
 
+export class EditorialProgramCatalogEntryDto {
+  @ApiProperty({ example: 'muladhara' })
+  slug!: string;
+
+  @ApiProperty()
+  title!: string;
+
+  @ApiPropertyOptional({ nullable: true })
+  description!: string | null;
+
+  @ApiProperty({ example: 1, description: 'Position in the 7-program journey (1 = Muladhara)' })
+  journeyOrder!: number;
+}
+
+export class EditorialProgramsListResponseDto {
+  @ApiProperty({ type: [EditorialProgramCatalogEntryDto] })
+  programs!: EditorialProgramCatalogEntryDto[];
+}
+
 export class EditorialProgramResponseDto {
   @ApiProperty({ example: 'muladhara' })
   slug!: string;

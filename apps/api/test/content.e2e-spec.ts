@@ -1,7 +1,11 @@
 import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import * as request from 'supertest';
-import { editorialDayDetailResponseSchema, editorialProgramResponseSchema } from '@camino/schemas';
+import {
+  editorialDayDetailResponseSchema,
+  editorialProgramsListResponseSchema,
+  editorialProgramResponseSchema,
+} from '@camino/schemas';
 import { AppModule } from '../src/app.module';
 import { MULADHARA_DAY_1_TITLE } from '../prisma/seed/muladhara-day-1';
 import { SVADHISTHANA_DAY_2_TITLE } from '../prisma/seed/svadhisthana-day-2';
@@ -36,6 +40,20 @@ describe('Content read API (e2e)', () => {
 
   afterEach(async () => {
     await app.close();
+  });
+
+  it('GET /content/programs returns published programs in journey order', async () => {
+    const res = await request(app.getHttpServer()).get('/content/programs').expect(200);
+
+    const parsed = editorialProgramsListResponseSchema.parse(res.body);
+    expect(parsed.programs.length).toBeGreaterThanOrEqual(2);
+    expect(parsed.programs[0]?.slug).toBe(EDITORIAL_FIXTURE_PROGRAM_SLUG);
+    expect(parsed.programs[0]?.journeyOrder).toBe(1);
+    expect(parsed.programs[1]?.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
+    expect(parsed.programs[1]?.journeyOrder).toBe(2);
+    for (let i = 1; i < parsed.programs.length; i++) {
+      expect(parsed.programs[i]!.journeyOrder).toBeGreaterThan(parsed.programs[i - 1]!.journeyOrder);
+    }
   });
 
   it('GET /content/programs/:slug returns Muladhara day-1 demo program', async () => {

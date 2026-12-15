@@ -7,13 +7,13 @@
 
 ## List
 
-- [ ] BATCH-23-ISSUE-01 DF-05-01 and programs catalog read API
+- [x] BATCH-23-ISSUE-01 DF-05-01 and programs catalog read API
 - [ ] BATCH-23-ISSUE-02 Seven-program seed shells and minimum day structure
 - [ ] BATCH-23-ISSUE-03 SPEC-05 seed-wave plan and BATCH-23 evidence
 
 ## BATCH-23-ISSUE-01 DF-05-01 and programs catalog read API
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-23
 - Depends on: none
@@ -37,10 +37,10 @@ Seeding days 2–21 or full editorial for programs 2–7 (ISSUE-02). Admin, mobi
 
 ### Acceptance criteria
 
-- [ ] DF-05-01 document linked from batch-23 README.
-- [ ] List endpoint returns seven program entries after seed (ISSUE-02 may follow in same batch execution order; document contract independent of seed count until ISSUE-02 lands).
-- [ ] `muladhara` program detail still passes existing e2e/content tests or updated expectations documented.
-- [ ] `pnpm --filter @camino/api typecheck` and `lint` pass.
+- [x] DF-05-01 document linked from batch-23 README.
+- [x] List endpoint returns seven program entries after seed (ISSUE-02 may follow in same batch execution order; document contract independent of seed count until ISSUE-02 lands).
+- [x] `muladhara` program detail still passes existing e2e/content tests or updated expectations documented.
+- [x] `pnpm --filter @camino/api typecheck` and `lint` pass.
 
 ### Verification
 

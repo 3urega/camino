@@ -26,6 +26,33 @@ export type EditorialDaySummary = {
   title: string | null;
 };
 
+/** Canonical chakra journey order (product catalog; SPEC-05 BATCH-23). */
+export const EDITORIAL_PROGRAM_JOURNEY_SLUGS = [
+  'muladhara',
+  'svadhisthana',
+  'manipura',
+  'anahata',
+  'vishuddha',
+  'ajna',
+  'sahasrara',
+] as const;
+
+export type EditorialProgramJourneySlug = (typeof EDITORIAL_PROGRAM_JOURNEY_SLUGS)[number];
+
+/** Entry in GET /content/programs */
+export type EditorialProgramCatalogEntry = {
+  slug: string;
+  title: string;
+  description: string | null;
+  /** 1 = first program in journey (Muladhara). */
+  journeyOrder: number;
+};
+
+/** GET /content/programs */
+export type EditorialProgramsListResponse = {
+  programs: EditorialProgramCatalogEntry[];
+};
+
 /** GET /content/programs/:slug */
 export type EditorialProgramResponse = {
   slug: string;

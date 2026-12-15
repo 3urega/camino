@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-23
   batch_document: docs/batches/BATCH-23.md
-  issue_id: BATCH-23-ISSUE-01
+  issue_id: BATCH-23-ISSUE-02
   issue_document: docs/issues/BATCH-23.md
   next_action: execute_issue
 status:
@@ -20,6 +20,6 @@ status:
   issue: in_progress
 ```
 
-**STAGE-05:** SPEC-05 **Approved** (2026-12-15). **BATCH-23** activo — catálogo API 7 programas + marco seed. Evidencia: [`batch-23/README.md`](../../evidence/SPEC-05/batch-23/README.md).
+**BATCH-23:** ISSUE-01 cerrada (`GET /content/programs`, DF-05-01). Evidencia: [`issue-01-list-api.md`](../../evidence/SPEC-05/batch-23/issue-01-list-api.md).
 
-**Siguiente:** **`/next-issue`** (ISSUE-01 DF-05-01 + list API).
+**Siguiente:** **`/next-issue`** (ISSUE-02 seed siete programas).

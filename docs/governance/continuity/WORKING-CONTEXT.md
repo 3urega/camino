@@ -1,18 +1,12 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: `/next-issue` BATCH-23-ISSUE-01 (DF-05-01 + GET /content/programs)
+tarea: `/next-issue` BATCH-23-ISSUE-02 (seed 7 programas)
 alineado_con:
-  stage_id: STAGE-05
-  spec_id: SPEC-05
   batch_id: BATCH-23
+  issue_id: BATCH-23-ISSUE-02
   next_action: execute_issue
 
-## Aprobación
+## ISSUE-01 hecho
 
-- SPEC-05 Approved 2026-12-15 (humano)
-
-## Rutas
-
-- Batch: `docs/batches/BATCH-23.md`
-- Issues: `docs/issues/BATCH-23.md`
-- Evidencia: `docs/evidence/SPEC-05/batch-23/`
+- `GET /content/programs`, DF-05-01, contratos/Zod
+- Evidencia: `docs/evidence/SPEC-05/batch-23/issue-01-list-api.md`
