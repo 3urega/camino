@@ -1,10 +1,17 @@
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 
 import {
   buildMuladharaDay1ModalitiesCreate,
   MULADHARA_DAY_1_ORDINAL,
   MULADHARA_DAY_1_TITLE,
 } from './seed/muladhara-day-1';
+import {
+  buildSvadhisthanaDay1ModalitiesCreate,
+  SVADHISTHANA_DAY_1_ORDINAL,
+  SVADHISTHANA_DAY_1_TITLE,
+} from './seed/svadhisthana-day-1';
+
+export const SVADHISTHANA_PROGRAM_SLUG = 'svadhisthana';
 
 /**
  * Stable program slug (SPEC-03 tests/spikes + SPEC-04 product demo).
@@ -18,18 +25,24 @@ const MULADHARA_PROGRAM_DESCRIPTION =
 
 const prisma = new PrismaClient();
 
-export async function seedEditorialFixture(): Promise<void> {
+const SVADHISTHANA_PROGRAM_TITLE = 'Svadhisthana';
+const SVADHISTHANA_PROGRAM_DESCRIPTION =
+  'Programa 2 — chakra sacro. Etapa Reconocer: jornada 1 (ficha técnica cliente; DOC-03.2 §4.1).';
+
+async function seedProgramDays(
+  slug: string,
+  title: string,
+  description: string,
+  days: {
+    ordinal: number;
+    title: string;
+    modalities: Prisma.EditorialDayModalityCreateWithoutDayInput[];
+  },
+): Promise<void> {
   const program = await prisma.editorialProgram.upsert({
-    where: { slug: EDITORIAL_FIXTURE_PROGRAM_SLUG },
-    create: {
-      slug: EDITORIAL_FIXTURE_PROGRAM_SLUG,
-      title: MULADHARA_PROGRAM_TITLE,
-      description: MULADHARA_PROGRAM_DESCRIPTION,
-    },
-    update: {
-      title: MULADHARA_PROGRAM_TITLE,
-      description: MULADHARA_PROGRAM_DESCRIPTION,
-    },
+    where: { slug },
+    create: { slug, title, description },
+    update: { title, description },
   });
 
   await prisma.editorialDay.deleteMany({ where: { programId: program.id } });
@@ -37,13 +50,35 @@ export async function seedEditorialFixture(): Promise<void> {
   await prisma.editorialDay.create({
     data: {
       programId: program.id,
-      ordinal: MULADHARA_DAY_1_ORDINAL,
-      title: MULADHARA_DAY_1_TITLE,
-      modalities: {
-        create: buildMuladharaDay1ModalitiesCreate(),
-      },
+      ordinal: days.ordinal,
+      title: days.title,
+      modalities: { create: days.modalities },
     },
   });
+}
+
+export async function seedEditorialFixture(): Promise<void> {
+  await seedProgramDays(
+    EDITORIAL_FIXTURE_PROGRAM_SLUG,
+    MULADHARA_PROGRAM_TITLE,
+    MULADHARA_PROGRAM_DESCRIPTION,
+    {
+      ordinal: MULADHARA_DAY_1_ORDINAL,
+      title: MULADHARA_DAY_1_TITLE,
+      modalities: buildMuladharaDay1ModalitiesCreate(),
+    },
+  );
+
+  await seedProgramDays(
+    SVADHISTHANA_PROGRAM_SLUG,
+    SVADHISTHANA_PROGRAM_TITLE,
+    SVADHISTHANA_PROGRAM_DESCRIPTION,
+    {
+      ordinal: SVADHISTHANA_DAY_1_ORDINAL,
+      title: SVADHISTHANA_DAY_1_TITLE,
+      modalities: buildSvadhisthanaDay1ModalitiesCreate(),
+    },
+  );
 }
 
 async function main(): Promise<void> {

@@ -1,12 +1,19 @@
 import type { EditorialDayDetailResponse } from '@camino/contracts';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoText } from '@/components/ui/CaminoText';
+import {
+  ActivityChallengePanel,
+  ActivityDayProgressPanel,
+  ActivityJournalPanel,
+  isJournalBlock,
+} from '@/features/activity/components/ActivityEngagementBlocks';
 import { ActivityEditorialBlock } from '@/features/activity/components/ActivityEditorialBlock';
 import { ActivityModalityPicker } from '@/features/activity/components/ActivityModalityPicker';
+import { useProgramDepthLevel } from '@/features/activity/hooks/useProgramDepthLevel';
+import { blocksForActivityView } from '@/features/activity/lib/dayPedagogyLayout';
 import {
-  defaultModalitySlug,
   modalityChipLabel,
   sortModalities,
 } from '@/features/activity/lib/modalityOrder';
@@ -18,27 +25,30 @@ export type ActivityDayBodyProps = {
 };
 
 function programDisplayName(slug: string): string {
+  if (slug === 'svadhisthana') return 'Svadhisthana';
+  if (slug === 'muladhara') return 'Muladhara';
   return slug.charAt(0).toUpperCase() + slug.slice(1);
 }
 
 export function ActivityDayBody({ programSlug, day, stale }: ActivityDayBodyProps) {
   const sortedModalities = useMemo(() => sortModalities(day.modalities), [day.modalities]);
-  const [selectedSlug, setSelectedSlug] = useState(() => defaultModalitySlug(day.modalities) ?? '');
+  const { selectedSlug, selectSlug, hydrated } = useProgramDepthLevel(programSlug, day.modalities);
 
-  useEffect(() => {
-    const next = defaultModalitySlug(day.modalities);
-    if (next) setSelectedSlug(next);
-  }, [day.modalities]);
-
-  const activeModality =
-    sortedModalities.find((m) => m.slug === selectedSlug) ?? sortedModalities[0] ?? null;
+  const { activeModality, blocks } = useMemo(
+    () => blocksForActivityView(day.modalities, selectedSlug),
+    [day.modalities, selectedSlug],
+  );
 
   const dayTitle = day.title?.trim() || `Día ${day.ordinal}`;
   const dayMeta = `Día ${String(day.ordinal).padStart(2, '0')}`;
 
-  const blocks = activeModality
-    ? [...activeModality.blocks].sort((a, b) => a.sortOrder - b.sortOrder)
-    : [];
+  if (!hydrated && sortedModalities.length > 0) {
+    return (
+      <CaminoText variant="body" color="textSecondary">
+        Cargando preferencias…
+      </CaminoText>
+    );
+  }
 
   return (
     <CaminoStack gap="md">
@@ -58,7 +68,7 @@ export function ActivityDayBody({ programSlug, day, stale }: ActivityDayBodyProp
         <ActivityModalityPicker
           modalities={sortedModalities}
           selectedSlug={activeModality?.slug ?? selectedSlug}
-          onSelect={setSelectedSlug}
+          onSelect={(slug) => void selectSlug(slug)}
         />
       ) : null}
 
@@ -70,8 +80,31 @@ export function ActivityDayBody({ programSlug, day, stale }: ActivityDayBodyProp
               Sin bloques en esta modalidad.
             </CaminoText>
           ) : (
-            blocks.map((block) => <ActivityEditorialBlock key={block.id} block={block} />)
+            blocks.map((block) => {
+              if (block.kind === 'challenge') {
+                return (
+                  <ActivityChallengePanel
+                    key={block.id}
+                    programSlug={programSlug}
+                    dayOrdinal={day.ordinal}
+                    block={block}
+                  />
+                );
+              }
+              if (isJournalBlock(block)) {
+                return (
+                  <ActivityJournalPanel
+                    key={block.id}
+                    programSlug={programSlug}
+                    dayOrdinal={day.ordinal}
+                    block={block}
+                  />
+                );
+              }
+              return <ActivityEditorialBlock key={block.id} block={block} />;
+            })
           )}
+          <ActivityDayProgressPanel programSlug={programSlug} dayOrdinal={day.ordinal} />
         </CaminoStack>
       ) : null}
     </CaminoStack>

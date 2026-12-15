@@ -1,0 +1,61 @@
+# DOC-03.2 — Programa 2 · Svadhisthana (chakra sacro)
+
+| Campo | Valor |
+|---|---|
+| **Programa** | 2 — Svadhisthana |
+| **Chakra** | Segundo chakra (elemento agua) |
+| **Jornadas** | 21 |
+| **Modalidades** | Principiante (5 min), Medio (10 min), Avanzado (20 min), Experto (25–30 min) |
+| **Estado editorial en repo** | Día **1** integrado en seed API; días **2–7** (etapa Reconocer) pendientes de entrega cliente |
+
+## Plantilla de ficha técnica (día)
+
+Cada día sigue la estructura entregada por contenido:
+
+1. Programa, chakra y día  
+2. Etapa (p. ej. Reconocer, días 1–7)  
+3. Tema central  
+4. Objetivo del día  
+5. Idea central  
+6. Enseñanza central  
+7. Enseñanzas filosóficas  
+8. **Prácticas por nivel** (solo la del nivel seleccionado en app)  
+9. Afirmación YO SOY (común)  
+10. Diario de conciencia (5 preguntas, comunes)  
+11. Reto de integración (común)  
+12. Cierre  
+13. Referencias  
+14. Instrucciones para integración  
+
+**Audios:** meditaciones por nivel (2 / 5 / 15 min) — **pendientes de entrega**; en seed/API sin `mediaRefs` definitivos hasta recibir archivos.
+
+## Mapeo a modelo API (BATCH-14 / DOC-05)
+
+| Sección ficha | `EditorialBlockKind` | Modalidad |
+|---------------|---------------------|-----------|
+| §2–§7 comunes | `teaching` | Solo `principiante` (bloques compartidos) |
+| §8 práctica | `practice` | Por nivel (`principiante`…`experto`) |
+| §8 meditación guiada | `meditation` | Medio, avanzado, experto (sin audio definitivo) |
+| §9 afirmación | `affirmation` | Compartida en `principiante` |
+| §10 diario | `other` (título «Diario de conciencia») | Compartida |
+| §11 reto | `challenge` | Compartida |
+| §12–§13 cierre / referencias | `other` | Compartidas |
+
+La app (`ActivityDayBody`) detecta este layout: si la modalidad `medio` no lleva enseñanza propia, muestra bloques comunes desde `principiante` + práctica/meditación del nivel elegido. Muladhara (DOC-03.1) conserva el layout anterior (contenido por modalidad).
+
+Persistencia en dispositivo (sin cuenta): nivel (`depthLevel:{slug}`), respuestas diario, reto completado y día completado (`dayEngagement:{slug}:{ordinal}`).
+
+## Inventario §4 — Día 1 (Reconocer)
+
+- **Título:** Reconocer nuestro mundo emocional: aprender a escuchar lo que sentimos  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-1.ts`  
+- **API:** `GET /content/programs/svadhisthana/days/1`  
+- **Actividad móvil:** `/activity/svadhisthana/1`  
+
+### Días 2–7 (Reconocer)
+
+Pendientes de recibir fichas del cliente en el mismo formato. Al recibirlas: añadir `svadhisthana-day-N.ts` y extender `seed.ts` (sin duplicar texto fuera de seed/DOC).
+
+---
+
+**Fin de DOC-03.2 (borrador integración día 1)**

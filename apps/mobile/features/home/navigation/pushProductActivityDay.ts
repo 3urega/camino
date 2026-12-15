@@ -1,4 +1,4 @@
-import type { Router } from 'expo-router';
+import { useRouter } from 'expo-router';
 
 import {
   programHasEditorialApi,
