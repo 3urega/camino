@@ -30,6 +30,11 @@ import {
   SVADHISTHANA_DAY_5_ORDINAL,
   SVADHISTHANA_DAY_5_TITLE,
 } from './seed/svadhisthana-day-5';
+import {
+  buildSvadhisthanaDay6ModalitiesCreate,
+  SVADHISTHANA_DAY_6_ORDINAL,
+  SVADHISTHANA_DAY_6_TITLE,
+} from './seed/svadhisthana-day-6';
 
 export const SVADHISTHANA_PROGRAM_SLUG = 'svadhisthana';
 
@@ -47,7 +52,7 @@ const prisma = new PrismaClient();
 
 const SVADHISTHANA_PROGRAM_TITLE = 'Svadhisthana';
 const SVADHISTHANA_PROGRAM_DESCRIPTION =
-  'Programa 2 — chakra sacro. Etapa Reconocer: jornadas 1–5 integradas (DOC-03.2).';
+  'Programa 2 — chakra sacro. Etapa Reconocer: jornadas 1–6 integradas (DOC-03.2).';
 
 type DaySeed = {
   ordinal: number;
@@ -124,6 +129,11 @@ export async function seedEditorialFixture(): Promise<void> {
         ordinal: SVADHISTHANA_DAY_5_ORDINAL,
         title: SVADHISTHANA_DAY_5_TITLE,
         modalities: buildSvadhisthanaDay5ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_6_ORDINAL,
+        title: SVADHISTHANA_DAY_6_TITLE,
+        modalities: buildSvadhisthanaDay6ModalitiesCreate(),
       },
     ],
   );

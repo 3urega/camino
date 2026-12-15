@@ -8,16 +8,16 @@ current:
   stage_document: docs/planning/stages/STAGE-04.md
   spec_id: SPEC-04
   spec_document: docs/specs/SPEC-04-vertical-muladhara.md
-  batch_id: null
-  batch_document: null
-  issue_id: null
-  issue_document: null
-  next_action: plan_next_batch
+  batch_id: BATCH-20
+  batch_document: docs/batches/BATCH-20.md
+  issue_id: BATCH-20-ISSUE-01
+  issue_document: docs/issues/BATCH-20.md
+  next_action: execute_issue
 status:
   stage: in_progress
   spec: approved
-  batch: null
-  issue: null
+  batch: in_progress
+  issue: pending
 ```
 
-**STAGE-04:** **BATCH-19 completado** — Home Muladhara → actividad día 1 (API); evidencia [`batch-19/README.md`](../../evidence/SPEC-04/batch-19/README.md). Criterio SPEC §2 cubierto en dispositivo con API+seed. Siguiente: **`/next-batch`** → BATCH-20 (Skia + multimedia).
+**STAGE-04:** **BATCH-20 en curso** — Skia + multimedia en actividad (día demo Muladhara). Primera issue: shell visual actividad mockup v1.2. Evidencia: [`batch-20/README.md`](../../evidence/SPEC-04/batch-20/README.md). Siguiente: **`/next-issue`**.

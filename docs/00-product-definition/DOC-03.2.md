@@ -6,7 +6,7 @@
 | **Chakra** | Segundo chakra (elemento agua) |
 | **Jornadas** | 21 |
 | **Modalidades** | Principiante (5 min), Medio (10 min), Avanzado (20 min), Experto (25–30 min) |
-| **Estado editorial en repo** | Días **1–5** en seed API; días **6–7** (Reconocer) pendientes de entrega cliente |
+| **Estado editorial en repo** | Días **1–6** en seed API; día **7** (Reconocer) pendiente de entrega cliente |
 
 ## Plantilla de ficha técnica (día)
 
@@ -76,7 +76,15 @@ Persistencia en dispositivo (sin cuenta): nivel (`depthLevel:{slug}`), respuesta
 - **Seed:** `apps/api/prisma/seed/svadhisthana-day-5.ts`  
 - **Actividad móvil:** `/activity/svadhisthana/5`  
 
-### Días 6–7 (Reconocer)
+### Día 6 (Reconocer)
+
+- **Título:** Reconocer nuestra vulnerabilidad: aprender a cuidarnos sin cerrarnos  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-6.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/6`  
+
+### Día 7 (Reconocer)
+
+Pendiente de ficha cliente.
 
 Pendientes de recibir fichas del cliente en el mismo formato. Al recibirlas: añadir `svadhisthana-day-N.ts` y extender el array en `seed.ts`.
 
