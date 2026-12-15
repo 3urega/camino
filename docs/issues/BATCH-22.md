@@ -3,20 +3,21 @@
 - SPEC: [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
 - Batch: [BATCH-22](../batches/BATCH-22.md)
 - Status: draft
-- Publication: pending
+- Publication: published
 
 ## List
 
-- [ ] BATCH-22-ISSUE-01 Android demo runbook and E2E evidence
-- [ ] BATCH-22-ISSUE-02 SPEC-04 closure report
-- [ ] BATCH-22-ISSUE-03 APPLICATION-CATALOG sync and batch governance closure
+- [x] BATCH-22-ISSUE-01 Android demo runbook and E2E evidence
+- [x] BATCH-22-ISSUE-02 SPEC-04 closure report
+- [x] BATCH-22-ISSUE-03 APPLICATION-CATALOG sync and batch governance closure
 
 ## BATCH-22-ISSUE-01 Android demo runbook and E2E evidence
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-22
 - Depends on: none
+- GitHub: https://github.com/3urega/camino/issues/36
 
 ### Result
 
@@ -36,10 +37,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Runbook exists and is indexed from batch-22 README.
-- [ ] Flow covers Home → activity day 1 → progress persistence restart per batch-21 checklist reference.
-- [ ] Root `pnpm lint` and `pnpm typecheck` results recorded.
-- [ ] PASS/FAIL table includes column for human Android run (may be PENDING).
+- [x] Runbook exists and is indexed from batch-22 README.
+- [x] Flow covers Home → activity day 1 → progress persistence restart per batch-21 checklist reference.
+- [x] Root `pnpm lint` and `pnpm typecheck` results recorded.
+- [x] PASS/FAIL table includes column for human Android run (may be PENDING).
 
 ### Verification
 
@@ -55,10 +56,11 @@ Root lint/typecheck; manual runbook walkthrough where environment allows.
 
 ## BATCH-22-ISSUE-02 SPEC-04 closure report
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-22
 - Depends on: BATCH-22-ISSUE-01
+- GitHub: https://github.com/3urega/camino/issues/37
 
 ### Result
 
@@ -78,10 +80,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] All six SPEC-04 § Resultado criteria have Pass + evidence link.
-- [ ] Batches 17–22 listed with status completed.
-- [ ] Lint/typecheck documented.
-- [ ] Issue Status completed in BATCH-22.md.
+- [x] All six SPEC-04 § Resultado criteria have Pass + evidence link.
+- [x] Batches 17–22 listed with status completed.
+- [x] Lint/typecheck documented.
+- [x] Issue Status completed in BATCH-22.md.
 
 ### Verification
 
@@ -96,10 +98,11 @@ Doc review against SPEC-04 § Resultado; `pnpm lint` and `pnpm typecheck`.
 
 ## BATCH-22-ISSUE-03 APPLICATION-CATALOG sync and batch governance closure
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-22
 - Depends on: BATCH-22-ISSUE-02
+- GitHub: https://github.com/3urega/camino/issues/38
 
 ### Result
 
@@ -119,11 +122,11 @@ None.
 
 ### Acceptance criteria
 
-- [ ] APPLICATION-CATALOG distinguishes **demo (SPEC-04)** vs **planificado** for out-of-scope tabs/sync.
-- [ ] BATCH-22 completed in batch file and SPEC checklist.
-- [ ] PROJECT-STATE `next_action` appropriate for post-SPEC-04 (e.g. `complete_spec` or `plan_next_stage`).
-- [ ] All BATCH-22 issues marked completed in BATCH-22.md.
-- [ ] Root lint/typecheck pass.
+- [x] APPLICATION-CATALOG distinguishes **demo (SPEC-04)** vs **planificado** for out-of-scope tabs/sync.
+- [x] BATCH-22 completed in batch file and SPEC checklist.
+- [x] PROJECT-STATE `next_action` appropriate for post-SPEC-04 (e.g. `complete_spec` or `plan_next_stage`).
+- [x] All BATCH-22 issues marked completed in BATCH-22.md.
+- [x] Root lint/typecheck pass.
 
 ### Verification
 
@@ -140,7 +143,7 @@ None.
 
 - Source: SPEC-04, BATCH-22
 - Operation: direct issue generation
-- Publication: pending
+- Publication: published
 - Limitations: none
 
 Issues for BATCH-22, demo traced and catalog honest, by Turbotuga keeping the vertical sealed, [Codely](https://codely.com).

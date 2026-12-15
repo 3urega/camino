@@ -2,10 +2,12 @@
 
 | Issue | Documento | Estado |
 |-------|-----------|--------|
-| ISSUE-01 | [demo-android-runbook.md](./demo-android-runbook.md) | pendiente |
-| ISSUE-02 | [../CLOSURE-REPORT.md](../CLOSURE-REPORT.md) | pendiente |
-| ISSUE-03 | (APPLICATION-CATALOG + gobierno) | pendiente |
+| ISSUE-01 | [demo-android-runbook.md](./demo-android-runbook.md) | completado |
+| ISSUE-02 | [../CLOSURE-REPORT.md](../CLOSURE-REPORT.md) | completado |
+| ISSUE-03 | [APPLICATION-CATALOG](../../../02-architecture/APPLICATION-CATALOG.md) v0.4 + gobierno | completado |
 
 **Criterio SPEC-04:** 6 (informe cierre + checklist Android).
 
-**Arranque rápido:** ver runbook ISSUE-01.
+**Arranque rápido:** [demo-android-runbook.md](./demo-android-runbook.md).
+
+**Cierre SPEC:** [CLOSURE-REPORT.md](../CLOSURE-REPORT.md).

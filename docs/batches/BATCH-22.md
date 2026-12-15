@@ -1,7 +1,7 @@
 # BATCH-22 — Demo Android E2E + cierre SPEC-04
 
 - **SPEC:** [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Documentar y verificar el **demo vertical Muladhara** en Android (API + móvil), producir el **informe de cierre SPEC-04** y sincronizar **APPLICATION-CATALOG** / gobierno para cerrar STAGE-04.
 
 ## Alcance

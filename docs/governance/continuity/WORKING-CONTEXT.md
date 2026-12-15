@@ -1,17 +1,19 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: `/next-batch` → BATCH-22 (demo E2E SPEC-04) o validación humana cold start batch-21
+tarea: cierre SPEC-04 humano → STAGE-05 planning
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
   batch_id: null
-  next_action: plan_next_batch
+  next_action: complete_spec
 
-## BATCH-21 cerrado
+## Hecho (SPEC-04)
 
-- Evidencia índice: `docs/evidence/SPEC-04/batch-21/README.md`
-- Home: `PracticeTodayCard` + `useDayProgress` (Sin empezar / En curso / Completado)
+- CLOSURE: `docs/evidence/SPEC-04/CLOSURE-REPORT.md`
+- Runbook Android: `docs/evidence/SPEC-04/batch-22/demo-android-runbook.md`
+- Catálogo apps v0.4: `docs/02-architecture/APPLICATION-CATALOG.md`
 
 ## Pendiente humano
 
-- Tabla cold start en `issue-03-home-progress.md` en dispositivo Android
+- Columna **Humano Android** runbook §7 (cold start A–F) — opcional antes de STAGE-05
+- Aprobar cierre SPEC-04 / STAGE-04 en gobierno (`complete_spec` → `plan_next_stage`)

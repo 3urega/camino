@@ -577,7 +577,7 @@ Fuentes: [`CLOSURE-REPORT.md`](../evidence/SPEC-02/CLOSURE-REPORT.md) (spikes); 
 | ARCH-004 | Sync entre dispositivos | Fuera MVP | STAGE-07 |
 | ARCH-005 | Publicación contenido | Pendiente producto | STAGE-04 |
 | ARCH-006 | Multimedia MVP | **Propuesta** | RISK-02-04 GO |
-| ARCH-007 | Persistencia local progreso/diario | **Implementada (fundamentos)** | DF-03-02: Async Storage + fachada JSON; demo Fundamentos STAGE-03 — [`issue-01-df-03-02`](../evidence/SPEC-03/batch-15/issue-01-df-03-02-persistence.md) |
+| ARCH-007 | Persistencia local progreso/diario | **Implementada (demo producto)** | Fundamentos STAGE-03 + progreso día Muladhara STAGE-04 — [`SPEC-04/CLOSURE-REPORT.md`](../evidence/SPEC-04/CLOSURE-REPORT.md) |
 | ARCH-008 | Config RN / Expo | **Confirmada** | Expo 58, pnpm monorepo |
 | ARCH-009 | Audio / vídeo | **Propuesta** | Stack Expo candidato viable |
 | ARCH-010 | Renderizado avanzado (Skia) | **Confirmada (spike)** | Spikes Home/actividad; no DOC-07 completo |

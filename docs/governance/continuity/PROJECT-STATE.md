@@ -8,16 +8,18 @@ current:
   stage_document: docs/planning/stages/STAGE-04.md
   spec_id: SPEC-04
   spec_document: docs/specs/SPEC-04-vertical-muladhara.md
-  batch_id: BATCH-22
-  batch_document: docs/batches/BATCH-22.md
-  issue_id: BATCH-22-ISSUE-01
-  issue_document: docs/issues/BATCH-22.md
-  next_action: execute_issue
+  batch_id: null
+  batch_document: null
+  issue_id: null
+  issue_document: null
+  next_action: complete_spec
 status:
   stage: in_progress
   spec: approved
-  batch: in_progress
-  issue: in_progress
+  batch: completed
+  issue: completed
 ```
 
-**STAGE-04:** **BATCH-22 en curso** — demo E2E + cierre SPEC-04. Evidencia: [`batch-22/README.md`](../../evidence/SPEC-04/batch-22/README.md). Siguiente: **`/next-issue`** (ISSUE-01 runbook).
+**STAGE-04:** batches SPEC-04 **17–22 completados**. Informe: [`CLOSURE-REPORT.md`](../../evidence/SPEC-04/CLOSURE-REPORT.md). Runbook demo: [`demo-android-runbook.md`](../../evidence/SPEC-04/batch-22/demo-android-runbook.md).
+
+**Siguiente:** revisión humana cierre SPEC-04 / etapa; luego `plan_next_stage` o planning STAGE-05 según GLOBAL-PLAN.

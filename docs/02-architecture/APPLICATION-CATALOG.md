@@ -5,9 +5,9 @@
 | **Proyecto** | Camino de Conciencia |
 | **Identificador** | APPLICATION-CATALOG |
 | **Tipo** | Artefacto de arquitectura (aplicaciones ↔ dominio) |
-| **Versión** | 0.3 |
-| **Estado** | Revisado — sincronizado con cierre SPEC-02 |
-| **Fecha** | 12 de diciembre de 2026 |
+| **Versión** | 0.4 |
+| **Estado** | Revisado — demo vertical Muladhara (SPEC-04) sincronizado |
+| **Fecha** | 15 de diciembre de 2026 |
 
 ---
 
@@ -99,12 +99,12 @@ Matriz de **relación conceptual** según CONTEXT-MAP v0.2. Una celda indica qu�
 
 | Contexto / capacidad (v0.2) | Mobile | API | Admin |
 |---|---|---|---|
-| **BC-1** Recorrido y catálogo | **Planificado:** navegar y presentar estructura. **Existente:** solo plantilla Home (no recorrido). | **Planificado:** lectura de recorrido publicado. **Existente:** sin endpoints de dominio. | **Planificado:** editar programas/jornadas. **Existente:** sin UI editorial. |
-| **BC-2** Contenido pedagógico | **Planificado:** consumir lección por nivel seleccionado. | **Planificado:** servir contenido publicado. **Existente:** sin contenido pedagógico. | **Planificado:** editar bloques pedagógicos. |
+| **BC-1** Recorrido y catálogo | **Demo SPEC-04:** Home producto Muladhara + navegación a actividad día 1. **Planificado:** recorrido completo 7×21. | **Demo SPEC-04:** `GET /content/programs/:slug` y jornada por ordinal. **Planificado:** catálogo editorial completo. | **Planificado:** editar programas/jornadas. **Existente:** sin UI editorial. |
+| **BC-2** Contenido pedagógico | **Demo SPEC-04:** jornada día 1 desde API en Home/Actividad. **Planificado:** 4 modalidades × 21 días + selector profundidad. | **Demo SPEC-04:** seed Prisma `muladhara` día 1 ([`CLOSURE-REPORT.md`](../evidence/SPEC-04/CLOSURE-REPORT.md)). **Planificado:** publicación CMS. | **Planificado:** editar bloques pedagógicos. |
 | **BC-3** Publicación (**hipótesis**, no BC consolidado) | — | **Hipótesis pendiente:** posible API de publicación; mecanismo no cerrado. | **Planificado:** posible flujo revisión/publicación como **capacidad editorial**. |
-| **BC-4** Participación y progreso | **Planificado:** registrar acciones/estados (invariantes DOMAIN-MAP §11). **Existente:** sin persistencia de progreso. | **Fuera del alcance actual** STAGE-05 (GLOBAL-PLAN: local). **Planificado** sync STAGE-07. | — |
+| **BC-4** Participación y progreso | **Demo SPEC-04:** `dayStarted` / `dayCompleted` local AsyncStorage (día 1 Muladhara). **Planificado:** estados completos MVP + modalidades. | **Fuera del alcance actual** sync centralizada. **Planificado** sync STAGE-07. | — |
 | **BC-5** Diario y reflexión | **Planificado:** diario personal; no evaluativo. **Existente:** sin pantalla diario producto. | **Fuera del alcance actual** STAGE-05 para persistencia centralizada. | — |
-| **BC-6** Multimedia (**transversal**, subordinada a BC-2) | **Planificado:** reproducción; caché/offline según planning. Ver §4.1. | **Planificado:** referencias/metadatos en payload (**hipótesis**). | **Planificado:** gestión de referencias en contenido. |
+| **BC-6** Multimedia (**transversal**, subordinada a BC-2) | **Demo SPEC-04:** reproducción audio/vídeo en actividad día 1 (dev `/media`). **Planificado:** caché/offline MVP. Ver §4.1. | **Demo SPEC-04:** URLs en payload jornada seed. **Planificado:** pipeline editorial. | **Planificado:** gestión de referencias en contenido. |
 | **BC-7** Identidad (**fuera núcleo** dominio v0.2) | **Fuera del alcance actual** | **Fuera del alcance actual** (STAGE-07) | **Fuera del alcance actual** |
 
 **Planificado (GLOBAL-PLAN) §1:** modelo híbrido orientativo — contenido y media vía **API**; progreso y diario **en dispositivo** en STAGE-05; **sin cuenta**. Etiqueta **planificado**, no implementado ni validado como arquitectura cerrada.
@@ -133,11 +133,11 @@ Aplicación orientada a la **experiencia personal** de la persona usuaria en And
 
 | Ámbito | Descripción | Certeza |
 |---|---|---|
-| Navegación y presentación | Recorrido, Home, actividad (DOC-07) | **Planificado**; **existente:** tabs plantilla + spikes SPEC-02 |
-| Consumo de contenido pedagógico | **BC-2** aporta el contenido pedagógico; **BC-4** mantiene el nivel **seleccionado** por programa para elegir la variante mostrada | **Planificado** |
-| Participación y progreso | Registrar estados independientes; sin gating coercitivo | **Planificado** |
+| Navegación y presentación | Recorrido, Home, actividad (DOC-07) | **Demo SPEC-04:** Home + `/activity/muladhara/1`; spikes SPEC-02 **existentes** |
+| Consumo de contenido pedagógico | **BC-2** aporta el contenido pedagógico; **BC-4** mantiene el nivel **seleccionado** por programa para elegir la variante mostrada | **Demo SPEC-04** (día 1 API); selector profundidad **planificado** |
+| Participación y progreso | Registrar estados independientes; sin gating coercitivo | **Demo SPEC-04:** tri-state en Home (día demo); granularidad modalidad **planificado** (DF-04-02 Plan B) |
 | Diario personal | Reflexión escrita; no implica completado de jornada | **Planificado** (tab bar completa DOC-07: STAGE-06); **fuera** spike SPEC-02 |
-| Multimedia | Reproducción y experiencia offline prevista MVP | **Planificado** |
+| Multimedia | Reproducción y experiencia offline prevista MVP | **Demo SPEC-04** en actividad; offline/caché **planificado** |
 | Identidad / cuenta | — | **Fuera del alcance actual** |
 
 ### 5.2. Capacidades de producto previstas (DOC-04)
@@ -174,8 +174,10 @@ Referencia funcional; distinguir de lo **existente** / **validado** en §5.4.
 | Spike AV (RISK-02-04) | **Validado** | `spikes/spike-audio.tsx`, `spikes/spike-video.tsx` — **GO** batch-08 |
 | Consumo API contenido editorial | **Existente** | `lib/content-api.ts`, Fundamentos + spike Content API — STAGE-03 |
 | Persistencia local (fundamentos) | **Existente** | Async Storage + `local-store` / `preferences` (DF-03-02); demo Fundamentos |
-| Persistencia progreso/diario producto | — | **Planificado** STAGE-04+ |
-| Skia / fondos DOC-07 producto | — | Spikes GO; Home producto STAGE-04 |
+| Pantalla actividad producto (día) | **Existente** (demo) | `app/activity/[programSlug]/[dayOrdinal].tsx` — [`batch-19`](../evidence/SPEC-04/batch-19/README.md) |
+| Persistencia progreso producto (día demo) | **Existente** (demo) | `dayEngagementStore` + Home `PracticeTodayCard` — [`batch-21`](../evidence/SPEC-04/batch-21/README.md) |
+| Persistencia diario producto (tab) | — | **Planificado** STAGE-06+ |
+| Skia / fondos DOC-07 producto | **Existente** (demo) | Home/actividad — batches 18/20; spikes GO SPEC-02 |
 | `@camino/contracts` en mobile | **Existente** | Dependencia mobile; tipos contenido sin Zod en cliente |
 | Media editorial desde API `/media` | **Existente** (dev) | `lib/media-url.ts`; política [`MEDIA-ASSET-POLICY.md`](../03-engineering/MEDIA-ASSET-POLICY.md) |
 
@@ -185,10 +187,10 @@ Referencia funcional; distinguir de lo **existente** / **validado** en §5.4.
 
 | Operación | Tipo | Estado |
 |---|---|---|
-| Obtener programa / jornada / contenido | Lectura | **Planificado** |
-| Registrar progreso / estados | Escritura | **Planificado**; destino local **hipótesis pendiente** |
-| Crear/editar reflexión diario | Escritura | **Planificado** |
-| Reproducir audio/vídeo | Lectura | **Planificado** (producto); stack **GO** spike BATCH-08 |
+| Obtener programa / jornada / contenido | Lectura | **Demo SPEC-04:** `content-api` + Home/Actividad/Fundamentos |
+| Registrar progreso / estados | Escritura | **Demo SPEC-04:** local AsyncStorage día demo |
+| Crear/editar reflexión diario | Escritura | **Planificado** (tab Diario STAGE-06) |
+| Reproducir audio/vídeo | Lectura | **Demo SPEC-04** en actividad; stack **GO** spike BATCH-08 |
 
 ### 5.6. Dependencias
 
@@ -215,7 +217,7 @@ Backend de **aplicación** y punto de **exposición** de capacidades del dominio
 | Ámbito | Descripción | Certeza |
 |---|---|---|
 | HTTP / API | Punto de acceso para clientes (mobile, admin) | **Existente** (bootstrap Nest) |
-| Lectura de recorrido y contenido **publicado** | BC-1 + BC-2 consumidos por mobile | **Planificado** |
+| Lectura de recorrido y contenido **publicado** | BC-1 + BC-2 consumidos por mobile | **Demo SPEC-04:** módulo `content` (`/content/programs/...`); seed `pnpm db:seed` |
 | Edición / publicación editorial | Escritura desde admin | **Planificado**; mecanismo persistencia/publicación **hipótesis pendiente** |
 | Persistencia personal (BC-4/BC-5) | Sync centralizado | **Fuera del alcance actual** STAGE-05 |
 | Identidad | Cuentas, tokens | **Fuera del alcance actual** |
@@ -246,7 +248,8 @@ Backend de **aplicación** y punto de **exposición** de capacidades del dominio
 | `GET /health` | **Existente** | Prisma database probe |
 | Módulo `/spike/items` + OpenAPI | **Existente** | Sin dominio pedagógico |
 | Tests e2e spike | **Existente**; ejecución registrada | `spike.e2e-spec.ts`; `docs/evidence/SPEC-02/batch-05/e2e-run-transcript.md` |
-| Modelos Prisma de dominio | — | Solo `InfrastructureProbe` (**existente**) |
+| Modelos Prisma editorial + seed Muladhara | **Existente** (demo) | Schema contenido + seed día 1 — [`batch-17`](../evidence/SPEC-04/batch-17/README.md) |
+| `GET /content/programs/:slug` y `.../days/:ordinal` | **Existente** (demo) | `content.controller.ts`; OpenAPI tag `content` |
 | `@camino/contracts` | **Existente** | Tipo `HealthResponse` placeholder; no contratos producto |
 
 ### 6.5. Operaciones
@@ -255,7 +258,7 @@ Backend de **aplicación** y punto de **exposición** de capacidades del dominio
 |---|---|---|
 | Health check | Lectura | **Existente** |
 | Spike CRUD | Lectura/escritura demo | **Existente**; RISK-02-01 **GO** (spike + e2e) |
-| Programas / jornadas / contenido | Lectura | **Planificado** |
+| Programas / jornadas / contenido | Lectura | **Demo SPEC-04** (`muladhara` día 1); ampliación 21×4 **planificada** (seed-wave) |
 | Endpoints de publicación editorial | Escritura | **Hipótesis pendiente** |
 
 ### 6.6. Dependencias
