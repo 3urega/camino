@@ -28,30 +28,38 @@ function sharedBlocks(): BlockCreate[] {
     {
       kind: EditorialBlockKind.teaching,
       sortOrder: 0,
+      title: 'Programa 2 · Svadhisthana',
+      body: `Chakra sacro (segundo chakra), tradicionalmente asociado al elemento agua.
+
+Día 1 de 21 · Etapa Reconocer (días 1–7).`,
+    },
+    {
+      kind: EditorialBlockKind.teaching,
+      sortOrder: 1,
       title: 'Etapa · Reconocer',
       body: `Comenzamos observando nuestro mundo emocional. Antes de comprender por qué sentimos determinadas emociones o aprender a relacionarnos con ellas, necesitamos reconocerlas y prestarles atención.`,
     },
     {
       kind: EditorialBlockKind.teaching,
-      sortOrder: 1,
+      sortOrder: 2,
       title: 'Tema central',
       body: 'El reconocimiento de las emociones y el desarrollo de la conciencia emocional.',
     },
     {
       kind: EditorialBlockKind.teaching,
-      sortOrder: 2,
+      sortOrder: 3,
       title: 'Objetivo del día',
       body: 'Aprender a identificar las emociones que experimentamos, observar cómo se manifiestan en nuestro cuerpo y reconocerlas sin juzgarlas ni reaccionar automáticamente.',
     },
     {
       kind: EditorialBlockKind.teaching,
-      sortOrder: 3,
+      sortOrder: 4,
       title: 'Idea central',
       body: 'No podemos relacionarnos conscientemente con aquello que no reconocemos. Escuchar nuestras emociones es el primer paso para comprender nuestro mundo interior.',
     },
     {
       kind: EditorialBlockKind.teaching,
-      sortOrder: 4,
+      sortOrder: 5,
       title: 'Enseñanza central',
       body: `A lo largo del día experimentamos diferentes emociones: alegría, tristeza, miedo, enfado, tranquilidad, frustración, ilusión o preocupación.
 
@@ -77,7 +85,7 @@ El objetivo de hoy no es cambiar nuestras emociones ni intentar sentirnos mejor.
     },
     {
       kind: EditorialBlockKind.teaching,
-      sortOrder: 5,
+      sortOrder: 6,
       title: 'Enseñanzas filosóficas',
       body: `Primera enseñanza: Bhagavad Gita — La naturaleza cambiante de la experiencia.
 
@@ -97,13 +105,13 @@ Aplicación al día de hoy: desarrollar conciencia emocional comienza por aprend
     },
     {
       kind: EditorialBlockKind.affirmation,
-      sortOrder: 6,
+      sortOrder: 7,
       title: 'Afirmación diaria — YO SOY',
       body: AFFIRMATION_YO_SOY,
     },
     {
       kind: EditorialBlockKind.other,
-      sortOrder: 7,
+      sortOrder: 8,
       title: 'Diario de conciencia',
       body: `Las respuestas se guardan en tu diario personal (Programa 2, Día 1).
 
@@ -117,7 +125,7 @@ Las preguntas son comunes a todos los niveles. Responde con la profundidad que c
     },
     {
       kind: EditorialBlockKind.challenge,
-      sortOrder: 8,
+      sortOrder: 9,
       title: 'Reto de integración — Tres pausas de conciencia emocional',
       body: `Durante el día, realiza tres pausas breves en momentos diferentes.
 
@@ -135,7 +143,7 @@ No es necesario compartirlas con nadie ni actuar en función de ellas.`,
     },
     {
       kind: EditorialBlockKind.other,
-      sortOrder: 9,
+      sortOrder: 10,
       title: 'Integración y mensaje de cierre',
       body: `Hoy hemos iniciado el recorrido por nuestro mundo emocional.
 
@@ -149,13 +157,13 @@ No podemos comprender aquello que todavía no nos hemos permitido reconocer.`,
     },
     {
       kind: EditorialBlockKind.other,
-      sortOrder: 10,
+      sortOrder: 11,
       title: 'Referencias y fuentes',
-      body: `Tradición filosófica hindú — Bhagavad Gita, capítulo 2, verso 14.
+      body: `Tradición filosófica hindú — Bhagavad Gita, capítulo 2, verso 14. Enseñanza sobre la naturaleza transitoria de las experiencias agradables y desagradables.
 
-Psicología — Salovey, P. y Mayer, J. D. (1990). «Emotional Intelligence». Imagination, Cognition and Personality, 9(3), 185–211.
+Psicología y autoconocimiento — Salovey, P. y Mayer, J. D. (1990). «Emotional Intelligence». Imagination, Cognition and Personality, 9(3), 185–211. DOI: 10.2190/DUGG-P24E-52WK-6CDG.
 
-Nota de rigor: la aplicación de estas fuentes al reconocimiento cotidiano de las emociones es una adaptación pedagógica.`,
+Nota de rigor: la aplicación de estas fuentes al reconocimiento cotidiano de las emociones es una adaptación pedagógica. No se atribuyen a la Bhagavad Gita conceptos de psicología contemporánea ni se presenta el artículo de Salovey y Mayer como una enseñanza espiritual.`,
     },
   ];
 }

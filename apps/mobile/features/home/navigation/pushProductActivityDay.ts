@@ -7,6 +7,8 @@ import {
 } from '@/features/home/constants/suggestedDay';
 import type { ProgramId } from '@/theme/tokens/program-themes';
 
+type ActivityNavigationRouter = Pick<ReturnType<typeof useRouter>, 'push'>;
+
 export function productActivityHref(programId: ProgramId) {
   return {
     pathname: '/activity/[programSlug]/[dayOrdinal]' as const,
@@ -18,7 +20,10 @@ export function productActivityHref(programId: ProgramId) {
 }
 
 /** Product activity route for programs with editorial API (BATCH-19 / DF-04-03). */
-export function pushProductActivityDay(router: Router, programId: ProgramId): boolean {
+export function pushProductActivityDay(
+  router: ActivityNavigationRouter,
+  programId: ProgramId,
+): boolean {
   if (!programHasEditorialApi(programId)) {
     return false;
   }

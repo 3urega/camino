@@ -15,9 +15,11 @@ export type ChakraJourneySymbolProps = {
 function StaticHeroDisc({
   entry,
   size,
+  softened,
 }: {
   entry: ChakraCatalogEntry;
   size: number;
+  softened: boolean;
 }) {
   const source = entry.illustration.heroSource;
   if (!source) return null;
@@ -32,6 +34,8 @@ function StaticHeroDisc({
           height: size,
           objectFit: 'contain',
           borderRadius: size / 2,
+          opacity: softened ? 0.7 : 1,
+          filter: softened ? 'blur(1.25px) saturate(0.55)' : undefined,
         }}
       />
     );
@@ -40,9 +44,10 @@ function StaticHeroDisc({
   return (
     <Image
       source={source}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, opacity: softened ? 0.7 : 1 }}
       resizeMode="contain"
       accessibilityIgnoresInvertColors
+      blurRadius={softened ? (Platform.OS === 'ios' ? 2 : 0) : 0}
     />
   );
 }
@@ -104,8 +109,7 @@ function energyIntensity(active: boolean): ChakraEnergyIntensity {
 
 export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbolProps) {
   const { theme } = useCaminoTheme();
-  const ring = active ? 2.5 : 1.5;
-  const outer = size + ring * 2 + 4;
+  const softened = !active;
   const hasHero = entry.illustration.availability === 'available' && entry.illustration.heroSource;
   const energyId = isChakraEnergyId(entry.id) ? entry.id : null;
   const useEnergyFx = Platform.OS !== 'web' && energyId != null;
@@ -115,16 +119,9 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
       style={[
         styles.outer,
         {
-          width: outer,
-          height: outer,
-          borderRadius: outer / 2,
-          borderWidth: ring,
-          borderColor: active ? entry.colors.accent : theme.colors.borderHairline,
-          shadowColor: active ? entry.colors.glow : 'transparent',
-          shadowOpacity: active ? 0.85 : 0,
-          shadowRadius: active ? 10 : 0,
-          elevation: active ? 4 : 0,
-          opacity: active ? 1 : 0.82,
+          width: size,
+          height: size,
+          borderRadius: size / 2,
         },
       ]}>
       <View
@@ -134,6 +131,7 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             width: size,
             height: size,
             borderRadius: size / 2,
+            opacity: softened ? 0.52 : 1,
             backgroundColor:
               useEnergyFx || hasHero ? theme.colors.background : theme.colors.surfaceMuted,
           },
@@ -142,7 +140,7 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
           <View style={StyleSheet.absoluteFill}>
             {hasHero ? (
               <View style={styles.fallbackUnderlay} pointerEvents="none">
-                <StaticHeroDisc entry={entry} size={size} />
+                <StaticHeroDisc entry={entry} size={size} softened={softened} />
               </View>
             ) : null}
             <ChakraEnergyVisual
@@ -155,15 +153,18 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             />
           </View>
         ) : hasHero ? (
-          <StaticHeroDisc entry={entry} size={size} />
+          <StaticHeroDisc entry={entry} size={size} softened={softened} />
         ) : (
           <OrnamentalMedallion
             size={size}
             accent={entry.colors.accent}
             accentMuted={entry.colors.accentMuted}
-            muted={!active}
+            muted={softened}
           />
         )}
+        {softened ? (
+          <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.inactiveVeil, { borderRadius: size / 2 }]} />
+        ) : null}
       </View>
     </View>
   );
@@ -173,12 +174,14 @@ const styles = StyleSheet.create({
   outer: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(16, 13, 13, 0.35)',
   },
   inner: {
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  inactiveVeil: {
+    backgroundColor: 'rgba(10, 8, 8, 0.32)',
   },
   ornament: {
     alignItems: 'center',

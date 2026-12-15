@@ -48,7 +48,10 @@ export function ChakraJourneySection({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={[styles.rail, { minWidth: railMinWidth }]}>
+        contentContainerStyle={[
+          styles.rail,
+          { minWidth: railMinWidth, paddingRight: theme.spacing.lg },
+        ]}>
         <View
           pointerEvents="none"
           style={[

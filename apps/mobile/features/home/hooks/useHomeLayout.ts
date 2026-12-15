@@ -24,11 +24,14 @@ export type HomeLayout = {
   journeySymbolSizeInactive: number;
   /** Separación hero → cuerpo (sin solape negativo). */
   sectionGap: number;
+  /** Solape del bloque «Tu recorrido» sobre el hero (photo plate móvil). */
+  journeyOverlap: number;
 };
 
 const CONTENT_MAX = 720;
 const HERO_PLATE_MAX_WIDTH = 560;
-const TAB_BAR_BASE = Platform.OS === 'ios' ? 88 : 64;
+/** Alineado con `(tabs)/_layout` tabBarContentHeight + padding visual extra. */
+const TAB_BAR_CLEARANCE = Platform.OS === 'ios' ? 88 : 52 + 36;
 
 export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
   const { width, height } = useWindowDimensions();
@@ -51,10 +54,10 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
   /** Alto del bloque escena (imagen + copy superpuesto), alineado con mockup ~mitad viewport. */
   const photoPlateMaxHeight =
     kind === 'compact'
-      ? Math.round(height * 0.46)
+      ? Math.round(height * 0.56)
       : kind === 'tablet'
-        ? Math.round(height * 0.42)
-        : Math.min(Math.round(height * 0.38), 520);
+        ? Math.round(height * 0.44)
+        : Math.min(Math.round(height * 0.4), 520);
 
   const heroPlateCropped =
     photoPlateHero && photoPlateNaturalHeight > photoPlateMaxHeight + 1;
@@ -76,7 +79,9 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
   const journeySymbolSizeActive = kind === 'compact' ? 56 : 64;
   const journeySymbolSizeInactive = kind === 'compact' ? 44 : 50;
   const journeyTileWidth = kind === 'compact' ? 96 : 100;
-  const sectionGap = kind === 'compact' ? 20 : 24;
+  const sectionGap = kind === 'compact' ? 16 : 24;
+  const journeyOverlap =
+    photoPlateHero && kind === 'compact' ? -28 : 0;
 
   return {
     kind,
@@ -91,11 +96,12 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
     photoPlateAspect,
     heroPlateCropped,
     heroCopyMaxWidth,
-    tabBarClearance: TAB_BAR_BASE + 8,
+    tabBarClearance: TAB_BAR_CLEARANCE,
     journeyTileWidth,
     journeySymbolSizeActive,
     journeySymbolSizeInactive,
     sectionGap,
+    journeyOverlap,
   };
 }
 

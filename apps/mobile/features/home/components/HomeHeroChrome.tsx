@@ -33,7 +33,7 @@ export function HomeHeroChrome({
           size={20}
           tintColor={theme.colors.accent}
         />
-        <CaminoText variant="programName" color="text">
+        <CaminoText variant="programName" color="text" numberOfLines={1} style={styles.brandTitle}>
           Camino de Conciencia
         </CaminoText>
       </View>
@@ -63,12 +63,18 @@ const styles = StyleSheet.create({
     zIndex: 4,
   },
   brand: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    flexShrink: 1,
+    minWidth: 0,
+    marginRight: 8,
   },
   infoBtn: {
+    flexShrink: 0,
     padding: 6,
+  },
+  brandTitle: {
+    flexShrink: 1,
   },
 });

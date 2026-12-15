@@ -1,6 +1,6 @@
 import { createElement } from 'react';
 import { Image, Platform, StyleSheet, View } from 'react-native';
-import type { ImageSourcePropType } from 'react-native';
+import type { ImageSourcePropType, ImageStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 
 import { CaminoStack } from '@/components/ui/CaminoStack';
@@ -52,6 +52,9 @@ export function HomeHeroSection({
   const sceneHeight = layout.heroHeight;
   const photoBackground = Boolean(backgroundSource);
   const photoPlate = layout.photoPlateHero && photoBackground;
+  const compactPhotoPlate = photoPlate && layout.kind === 'compact';
+  const heroHeadline = compactPhotoPlate ? 'Tu camino comienza aquí' : 'Tu camino\ncomienza aquí';
+  const heroHeadlineVariant = compactPhotoPlate ? 'editorialTitle' : 'display';
   /** Móvil: mockup a sangre; `contain` solo si el marco cabe el plate entero sin recortar altura. */
   const plateFillsFrame =
     photoPlate && (layout.kind === 'compact' || layout.heroPlateCropped);
@@ -59,13 +62,34 @@ export function HomeHeroSection({
   const webPlateUri =
     Platform.OS === 'web' && backgroundSource ? resolvePlateImageUri(backgroundSource) : '';
 
+  const plateObjectPosition = compactPhotoPlate
+    ? '50% 40%'
+    : plateFillsFrame
+      ? '50% 30%'
+      : 'top center';
+
+  const plateImageStyle: ImageStyle | null =
+    backgroundSource && plateFillsFrame
+      ? {
+          position: 'absolute',
+          left: 0,
+          width: '100%',
+          height: sceneHeight * (compactPhotoPlate ? 1.18 : 1.1),
+          top: compactPhotoPlate ? -sceneHeight * 0.1 : -sceneHeight * 0.05,
+        }
+      : null;
+
   const copyBlock = (
     <CaminoStack gap="xs" style={{ maxWidth: photoPlate ? '100%' : layout.heroCopyMaxWidth }}>
       <CaminoText variant="label" color="textMuted">
         Tu viaje interior
       </CaminoText>
-      <CaminoText variant="display" color="text" accessibilityRole="header">
-        {`Tu camino\ncomienza aquí`}
+      <CaminoText
+        variant={heroHeadlineVariant}
+        color="text"
+        accessibilityRole="header"
+        numberOfLines={compactPhotoPlate ? 2 : undefined}>
+        {heroHeadline}
       </CaminoText>
       <View style={styles.progressRow} accessibilityLabel={`${progressStep} ${progressProgram}`}>
         <CaminoText variant="label" color="accent">
@@ -74,7 +98,11 @@ export function HomeHeroSection({
         <CaminoText variant="label" color="textMuted">{` · ${progressProgram}`}</CaminoText>
       </View>
       {photoPlate && suggestedDayTitle ? (
-        <CaminoText variant="caption" color="textSecondary" numberOfLines={2} style={{ marginTop: 4 }}>
+        <CaminoText
+          variant="caption"
+          color="textSecondary"
+          numberOfLines={compactPhotoPlate ? 1 : 2}
+          style={{ marginTop: 4 }}>
           {suggestedDayTitle}
         </CaminoText>
       ) : null}
@@ -93,7 +121,7 @@ export function HomeHeroSection({
         onPressIn={onContinuePressIn}
         onPressOut={onContinuePressOut}
         fullWidth={photoPlate}
-        style={{ marginTop: photoPlate ? 10 : 14 }}
+        style={{ marginTop: photoPlate ? (compactPhotoPlate ? 8 : 10) : 14 }}
       />
     </CaminoStack>
   );
@@ -123,13 +151,13 @@ export function HomeHeroSection({
                 width: '100%',
                 height: '100%',
                 objectFit: plateFillsFrame ? 'cover' : 'contain',
-                objectPosition: plateFillsFrame ? '50% 22%' : 'top center',
+                objectPosition: plateObjectPosition,
               },
             })
           ) : (
             <Image
               source={backgroundSource}
-              style={styles.plateImage}
+              style={plateImageStyle ?? styles.plateImage}
               resizeMode={plateFillsFrame ? 'cover' : 'contain'}
               accessibilityIgnoresInvertColors
               accessibilityLabel={`Paisaje ${program.label}`}
@@ -146,7 +174,14 @@ export function HomeHeroSection({
             onDevInfoPress={onDevInfoPress}
           />
           <View style={styles.copySpacer} pointerEvents="none" />
-          <View style={[styles.copyInScene, { paddingHorizontal: layout.gutter, paddingBottom: 14 }]}>
+          <View
+            style={[
+              styles.copyInScene,
+              {
+                paddingHorizontal: layout.gutter,
+                paddingBottom: compactPhotoPlate ? 20 : 14,
+              },
+            ]}>
             {copyBlock}
           </View>
         </View>

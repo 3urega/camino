@@ -59,7 +59,7 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
       <ScrollView
         contentContainerStyle={{
           paddingBottom:
-            insets.bottom + layout.tabBarClearance + theme.spacing.lg + extraBottomPadding,
+            insets.bottom + layout.tabBarClearance + theme.spacing.xl + extraBottomPadding,
         }}
         showsVerticalScrollIndicator={false}>
         <HomeHeroSection
@@ -83,8 +83,8 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
               maxWidth: layout.contentMaxWidth,
               alignSelf: 'center',
               width: '100%',
-              marginTop: layout.sectionGap,
-              zIndex: 1,
+              marginTop: layout.sectionGap + layout.journeyOverlap,
+              zIndex: 2,
             },
           ]}>
           <CaminoStack gap="lg" style={{ paddingTop: 0 }}>

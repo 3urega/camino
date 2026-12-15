@@ -15,7 +15,7 @@ export function HeroScrimOverlay({ width, height, photoPlate = false }: Props) {
 
   if (photoPlate) {
     const leftBandWidth = width * 0.62;
-    const bottomBand = height * 0.58;
+    const bottomBand = height * 0.52;
 
     if (Platform.OS === 'web') {
       return (
