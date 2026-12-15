@@ -7,13 +7,13 @@
 
 ## List
 
-- [ ] BATCH-18-ISSUE-01 Home PracticeTodayCard from content API
+- [x] BATCH-18-ISSUE-01 Home PracticeTodayCard from content API
 - [ ] BATCH-18-ISSUE-02 Home program summary and suggested day wiring
 - [ ] BATCH-18-ISSUE-03 HOME-06 API integration evidence and DF-04-04 checklist
 
 ## BATCH-18-ISSUE-01 Home PracticeTodayCard from content API
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-18
 - Depends on: none
@@ -37,10 +37,10 @@ None (consumes existing content read DTOs).
 
 ### Acceptance criteria
 
-- [ ] Home shows loading then editorial teaser for `muladhara` day 1 when API + seed available.
-- [ ] Card does not show editorial empty state solely because demo text lacks «fixture» markers.
-- [ ] Error path when API unreachable (no crash; retry or message per BATCH-15 patterns).
-- [ ] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
+- [x] Home shows loading then editorial teaser for `muladhara` day 1 when API + seed available.
+- [x] Card does not show editorial empty state solely because demo text lacks «fixture» markers.
+- [x] Error path when API unreachable (no crash; retry or message per BATCH-15 patterns).
+- [x] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
 
 ### Verification
 

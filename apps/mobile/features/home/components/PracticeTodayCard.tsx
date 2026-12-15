@@ -7,11 +7,13 @@ import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
+import {
+  programIdToContentSlug,
+  SUGGESTED_DAY_ORDINAL,
+} from '@/features/home/constants/suggestedDay';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { programThemes, type ProgramId } from '@/theme/tokens/program-themes';
 import { useCaminoTheme } from '@/theme';
-
-const SUGGESTED_DAY_ORDINAL = 1;
 
 type Phase =
   | { kind: 'loading' }
@@ -19,34 +21,33 @@ type Phase =
   | { kind: 'empty' }
   | { kind: 'ready'; day: EditorialDayDetailResponse; stale?: boolean };
 
-function isFixtureContent(day: EditorialDayDetailResponse): boolean {
-  const title = day.title?.toLowerCase() ?? '';
-  if (title.includes('fixture')) {
-    return true;
-  }
-  for (const modality of day.modalities) {
-    for (const block of modality.blocks) {
-      const body = block.body?.toLowerCase() ?? '';
-      if (body.includes('placeholder') || body.includes('fixture')) {
-        return true;
-      }
-    }
-  }
-  return false;
+const TEASER_BLOCK_KINDS = ['teaching', 'practice', 'meditation', 'affirmation', 'challenge', 'other'] as const;
+
+function dayHasEditorialContent(day: EditorialDayDetailResponse): boolean {
+  return day.modalities.some((m) => m.blocks.some((b) => (b.body?.trim() ?? '').length > 0));
 }
 
 function pickTeaser(day: EditorialDayDetailResponse): string | null {
-  if (isFixtureContent(day)) {
-    return null;
-  }
-  for (const modality of day.modalities) {
-    for (const block of modality.blocks) {
-      if (block.body?.trim()) {
+  const modalities = [...day.modalities].sort((a, b) => {
+    if (a.slug === 'principiante') return -1;
+    if (b.slug === 'principiante') return 1;
+    return a.slug.localeCompare(b.slug);
+  });
+
+  for (const modality of modalities) {
+    const blocks = [...modality.blocks].sort((a, b) => a.sortOrder - b.sortOrder);
+    for (const kind of TEASER_BLOCK_KINDS) {
+      const block = blocks.find((b) => b.kind === kind && b.body?.trim());
+      if (block?.body) {
         return block.body.trim();
       }
     }
   }
   return null;
+}
+
+function isNotFoundFailure(message: string): boolean {
+  return /HTTP\s+404\b/i.test(message);
 }
 
 export type PracticeTodayCardProps = {
@@ -58,18 +59,20 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const program = programThemes[programId];
   const { theme } = useCaminoTheme();
+  const apiSlug = programIdToContentSlug(programId);
 
   const load = useCallback(async () => {
     setPhase({ kind: 'loading' });
-    const result = await fetchEditorialDay(programId, SUGGESTED_DAY_ORDINAL);
+    const result = await fetchEditorialDay(apiSlug, SUGGESTED_DAY_ORDINAL);
     if (!result.ok) {
+      if (isNotFoundFailure(result.message)) {
+        setPhase({ kind: 'empty' });
+        return;
+      }
       setPhase({ kind: 'error', message: result.message });
       return;
     }
-    if (
-      (!result.data.title && result.data.modalities.length === 0) ||
-      isFixtureContent(result.data)
-    ) {
+    if (!dayHasEditorialContent(result.data)) {
       setPhase({ kind: 'empty' });
       return;
     }
@@ -78,13 +81,14 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
       day: result.data,
       stale: result.staleCache,
     });
-  }, [programId]);
+  }, [apiSlug]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
   const meta = `Día ${String(SUGGESTED_DAY_ORDINAL).padStart(2, '0')} · ${program.label}`;
+  const teaser = phase.kind === 'ready' ? pickTeaser(phase.day) : null;
 
   return (
     <CaminoSurface glass bordered style={styles.shell}>
@@ -100,7 +104,11 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
 
         {phase.kind === 'loading' ? <AsyncLoading message="Cargando jornada…" /> : null}
         {phase.kind === 'error' ? (
-          <AsyncError message={phase.message} onRetry={() => void load()} title="Sin conexión con el contenido" />
+          <AsyncError
+            message={phase.message}
+            onRetry={() => void load()}
+            title="Sin conexión con el contenido"
+          />
         ) : null}
         {phase.kind === 'empty' ? (
           <View
@@ -158,13 +166,13 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
                   Caché local
                 </CaminoText>
               ) : null}
-              {pickTeaser(phase.day) ? (
+              {teaser ? (
                 <CaminoText
                   variant="body"
                   color="textSecondary"
                   numberOfLines={2}
                   style={{ marginTop: 6, lineHeight: 20 }}>
-                  {pickTeaser(phase.day)}
+                  {teaser}
                 </CaminoText>
               ) : null}
             </View>

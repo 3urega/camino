@@ -22,7 +22,7 @@
 
 ## Issues
 
-- [BATCH-18-ISSUE-01](../issues/BATCH-18.md#batch-18-issue-01-home-practicetodaycard-from-content-api) — Home PracticeTodayCard from content API — [GitHub #24](https://github.com/3urega/camino/issues/24)
+- [BATCH-18-ISSUE-01](../issues/BATCH-18.md#batch-18-issue-01-home-practicetodaycard-from-content-api) — Home PracticeTodayCard from content API — completed — [GitHub #24](https://github.com/3urega/camino/issues/24)
 - [BATCH-18-ISSUE-02](../issues/BATCH-18.md#batch-18-issue-02-home-program-summary-and-suggested-day-wiring) — Home program summary and suggested day wiring — [GitHub #25](https://github.com/3urega/camino/issues/25)
 - [BATCH-18-ISSUE-03](../issues/BATCH-18.md#batch-18-issue-03-home-06-api-integration-evidence-and-df-04-04-checklist) — HOME-06 evidence and DF-04-04 checklist — [GitHub #26](https://github.com/3urega/camino/issues/26)
 
