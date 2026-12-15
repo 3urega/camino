@@ -10,6 +10,7 @@ import { SVADHISTHANA_DAY_3_TITLE } from '../prisma/seed/svadhisthana-day-3';
 import { SVADHISTHANA_DAY_4_TITLE } from '../prisma/seed/svadhisthana-day-4';
 import { SVADHISTHANA_DAY_5_TITLE } from '../prisma/seed/svadhisthana-day-5';
 import { SVADHISTHANA_DAY_6_TITLE } from '../prisma/seed/svadhisthana-day-6';
+import { SVADHISTHANA_DAY_7_TITLE } from '../prisma/seed/svadhisthana-day-7';
 import {
   EDITORIAL_FIXTURE_PROGRAM_SLUG,
   seedEditorialFixture,
@@ -99,16 +100,34 @@ describe('Content read API (e2e)', () => {
     ).toBe(true);
   });
 
-  it('GET /content/programs/svadhisthana returns days 1–6', async () => {
+  it('GET /content/programs/svadhisthana returns days 1–7', async () => {
     const res = await request(app.getHttpServer())
       .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}`)
       .expect(200);
 
     const parsed = editorialProgramResponseSchema.parse(res.body);
     expect(parsed.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
-    expect(parsed.days).toHaveLength(6);
-    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(parsed.days.find((d) => d.ordinal === 6)?.title).toBe(SVADHISTHANA_DAY_6_TITLE);
+    expect(parsed.days).toHaveLength(7);
+    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(parsed.days.find((d) => d.ordinal === 7)?.title).toBe(SVADHISTHANA_DAY_7_TITLE);
+  });
+
+  it('GET svadhisthana day 7 returns stage closure and week learning reto', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/7`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(SVADHISTHANA_DAY_7_TITLE);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const corpus = (principiante?.blocks ?? [])
+      .map((b) => b.body ?? '')
+      .join(' ');
+    expect(corpus).toContain('Satipaṭṭhāna');
+    expect(corpus).toContain('Mayer');
+    expect(corpus).toContain('Has terminado la primera etapa: Reconocer');
+    const reto = principiante?.blocks.find((b) => b.kind === 'challenge');
+    expect(reto?.title).toContain('Aplicar conscientemente un aprendizaje');
   });
 
   it('GET svadhisthana day 1 uses shared-on-principiante layout', async () => {

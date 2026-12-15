@@ -6,7 +6,7 @@
 | **Chakra** | Segundo chakra (elemento agua) |
 | **Jornadas** | 21 |
 | **Modalidades** | Principiante (5 min), Medio (10 min), Avanzado (20 min), Experto (25–30 min) |
-| **Estado editorial en repo** | Días **1–6** en seed API; día **7** (Reconocer) pendiente de entrega cliente |
+| **Estado editorial en repo** | Días **1–7** (etapa Reconocer) en seed API; días **8–21** pendientes de fichas cliente |
 
 ## Plantilla de ficha técnica (día)
 
@@ -82,11 +82,13 @@ Persistencia en dispositivo (sin cuenta): nivel (`depthLevel:{slug}`), respuesta
 - **Seed:** `apps/api/prisma/seed/svadhisthana-day-6.ts`  
 - **Actividad móvil:** `/activity/svadhisthana/6`  
 
-### Día 7 (Reconocer)
+### Día 7 (Reconocer) — cierre de etapa
 
-Pendiente de ficha cliente.
+- **Título:** Integrar nuestro mundo emocional: reconocer y comprender nuestra experiencia interior  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-7.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/7`  
 
-Pendientes de recibir fichas del cliente en el mismo formato. Al recibirlas: añadir `svadhisthana-day-N.ts` y extender el array en `seed.ts`.
+Pendientes de recibir fichas del cliente (días 8–21 y siguientes etapas). Al recibirlas: añadir `svadhisthana-day-N.ts` y extender el array en `seed.ts`.
 
 ---
 
