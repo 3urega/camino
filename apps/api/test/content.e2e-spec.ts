@@ -8,6 +8,7 @@ import { SVADHISTHANA_DAY_1_TITLE } from '../prisma/seed/svadhisthana-day-1';
 import { SVADHISTHANA_DAY_2_TITLE } from '../prisma/seed/svadhisthana-day-2';
 import { SVADHISTHANA_DAY_3_TITLE } from '../prisma/seed/svadhisthana-day-3';
 import { SVADHISTHANA_DAY_4_TITLE } from '../prisma/seed/svadhisthana-day-4';
+import { SVADHISTHANA_DAY_5_TITLE } from '../prisma/seed/svadhisthana-day-5';
 import {
   EDITORIAL_FIXTURE_PROGRAM_SLUG,
   seedEditorialFixture,
@@ -97,16 +98,16 @@ describe('Content read API (e2e)', () => {
     ).toBe(true);
   });
 
-  it('GET /content/programs/svadhisthana returns days 1–4', async () => {
+  it('GET /content/programs/svadhisthana returns days 1–5', async () => {
     const res = await request(app.getHttpServer())
       .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}`)
       .expect(200);
 
     const parsed = editorialProgramResponseSchema.parse(res.body);
     expect(parsed.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
-    expect(parsed.days).toHaveLength(4);
-    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual([1, 2, 3, 4]);
-    expect(parsed.days.find((d) => d.ordinal === 4)?.title).toBe(SVADHISTHANA_DAY_4_TITLE);
+    expect(parsed.days).toHaveLength(5);
+    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual([1, 2, 3, 4, 5]);
+    expect(parsed.days.find((d) => d.ordinal === 5)?.title).toBe(SVADHISTHANA_DAY_5_TITLE);
   });
 
   it('GET svadhisthana day 1 uses shared-on-principiante layout', async () => {
@@ -136,6 +137,23 @@ describe('Content read API (e2e)', () => {
     expect(corpus).toContain('Séneca');
     const reto = principiante?.blocks.find((b) => b.kind === 'challenge');
     expect(reto?.title).toContain('Una pausa antes de rechazar');
+  });
+
+  it('GET svadhisthana day 5 returns five steps and pause reto', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/5`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(SVADHISTHANA_DAY_5_TITLE);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const corpus = (principiante?.blocks ?? [])
+      .map((b) => b.body ?? '')
+      .join(' ');
+    expect(corpus).toContain('Patañjali');
+    expect(corpus).toContain('cinco pasos');
+    const reto = principiante?.blocks.find((b) => b.kind === 'challenge');
+    expect(reto?.title).toContain('pausa consciente');
   });
 
   it('GET svadhisthana day 4 returns Santiago and conscious expression reto', async () => {

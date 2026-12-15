@@ -6,7 +6,7 @@
 | **Chakra** | Segundo chakra (elemento agua) |
 | **Jornadas** | 21 |
 | **Modalidades** | Principiante (5 min), Medio (10 min), Avanzado (20 min), Experto (25–30 min) |
-| **Estado editorial en repo** | Días **1–4** en seed API; días **5–7** (Reconocer) pendientes de entrega cliente |
+| **Estado editorial en repo** | Días **1–5** en seed API; días **6–7** (Reconocer) pendientes de entrega cliente |
 
 ## Plantilla de ficha técnica (día)
 
@@ -70,7 +70,13 @@ Persistencia en dispositivo (sin cuenta): nivel (`depthLevel:{slug}`), respuesta
 - **Seed:** `apps/api/prisma/seed/svadhisthana-day-4.ts`  
 - **Actividad móvil:** `/activity/svadhisthana/4`  
 
-### Días 5–7 (Reconocer)
+### Día 5 (Reconocer)
+
+- **Título:** Regular nuestras emociones: aprender a responder con equilibrio  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-5.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/5`  
+
+### Días 6–7 (Reconocer)
 
 Pendientes de recibir fichas del cliente en el mismo formato. Al recibirlas: añadir `svadhisthana-day-N.ts` y extender el array en `seed.ts`.
 
