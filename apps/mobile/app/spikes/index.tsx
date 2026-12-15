@@ -35,7 +35,7 @@ export default function SpikesHubScreen() {
       </Text>
       <View style={styles.list}>
         {SPIKE_LINKS.map((item) => (
-          <Link key={item.href} href={item.href} asChild>
+          <Link key={item.label} href={item.href} asChild>
             <Pressable style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
               <Text style={styles.rowLabel}>{item.label}</Text>
               <Text style={styles.rowMeta}>{item.batch}</Text>

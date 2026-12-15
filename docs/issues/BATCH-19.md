@@ -7,13 +7,13 @@
 
 ## List
 
-- [ ] BATCH-19-ISSUE-01 DF-04-03 routing and activity day screen shell with API fetch
+- [x] BATCH-19-ISSUE-01 DF-04-03 routing and activity day screen shell with API fetch
 - [ ] BATCH-19-ISSUE-02 Activity UI modalities and editorial blocks from API
 - [ ] BATCH-19-ISSUE-03 Home navigation wiring and activity evidence closure
 
 ## BATCH-19-ISSUE-01 DF-04-03 routing and activity day screen shell with API fetch
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-19
 - Depends on: none
@@ -37,10 +37,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] DF-04-03 document linked from BATCH-19 evidence README.
-- [ ] Navigating to the new route with `muladhara` + `1` shows loading then day title from API when API + seed are up.
-- [ ] Error and empty paths do not crash (BATCH-15 patterns).
-- [ ] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
+- [x] DF-04-03 document linked from BATCH-19 evidence README.
+- [x] Navigating to the new route with `muladhara` + `1` shows loading then day title from API when API + seed are up.
+- [x] Error and empty paths do not crash (BATCH-15 patterns).
+- [x] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
 
 ### Verification
 
