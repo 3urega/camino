@@ -1,5 +1,7 @@
 import { Platform, useWindowDimensions } from 'react-native';
 
+import { JOURNEY_ACTIVE_CHAKRA_PRESET } from '@/features/home/presets/journeyActiveChakraPreset';
+
 export type HomeLayoutKind = 'compact' | 'tablet' | 'wide';
 
 export type HomeLayout = {
@@ -76,8 +78,16 @@ export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
 
   const heroCopyMaxWidth = Math.min(width * 0.88, 340);
 
-  const journeySymbolSizeActive = kind === 'compact' ? 58 : 66;
-  const journeySymbolSizeInactive = kind === 'compact' ? 42 : 48;
+  const journeySizes = JOURNEY_ACTIVE_CHAKRA_PRESET.layout.symbolSizeActive;
+  const journeySizesInactive = JOURNEY_ACTIVE_CHAKRA_PRESET.layout.symbolSizeInactive;
+  const journeySymbolSizeActive =
+    kind === 'compact' ? journeySizes.compact : kind === 'tablet' ? journeySizes.tablet : journeySizes.wide;
+  const journeySymbolSizeInactive =
+    kind === 'compact'
+      ? journeySizesInactive.compact
+      : kind === 'tablet'
+        ? journeySizesInactive.tablet
+        : journeySizesInactive.wide;
   const journeyTileWidth = kind === 'compact' ? 96 : 100;
   const sectionGap = kind === 'compact' ? 16 : 24;
   const journeyOverlap =

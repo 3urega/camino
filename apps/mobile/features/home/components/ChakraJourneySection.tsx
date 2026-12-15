@@ -4,6 +4,7 @@ import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
 import { ChakraJourneySymbol } from '@/features/home/components/ChakraJourneySymbol';
 import { CHAKRA_CATALOG } from '@/features/home/catalog/chakraCatalog';
+import { JOURNEY_ACTIVE_CHAKRA_PRESET } from '@/features/home/presets/journeyActiveChakraPreset';
 import type { HomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { useCaminoTheme } from '@/theme';
 import type { ProgramId } from '@/theme/tokens/program-themes';
@@ -21,7 +22,7 @@ function essenceShort(essence: string): string {
   return token.charAt(0).toUpperCase() + token.slice(1);
 }
 
-const SYMBOL_ROW_HEIGHT = 88;
+const SYMBOL_ROW_HEIGHT = JOURNEY_ACTIVE_CHAKRA_PRESET.layout.symbolRowHeight;
 
 export function ChakraJourneySection({
   activeProgramId,

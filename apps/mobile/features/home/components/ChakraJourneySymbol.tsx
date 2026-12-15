@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import type { ChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { ChakraJourneyActiveHalo } from '@/features/home/components/ChakraJourneyActiveHalo';
 import { ChakraJourneyHeroArt } from '@/features/home/components/ChakraJourneyHeroArt';
+import { JOURNEY_ACTIVE_CHAKRA_PRESET } from '@/features/home/presets/journeyActiveChakraPreset';
 import { useCaminoTheme } from '@/theme';
 
 export type ChakraJourneySymbolProps = {
@@ -10,6 +11,8 @@ export type ChakraJourneySymbolProps = {
   active: boolean;
   size: number;
 };
+
+const PRESET = JOURNEY_ACTIVE_CHAKRA_PRESET;
 
 /** Medallón ornamental (chakras 3–7 hasta portar arte en carrusel). */
 function OrnamentalMedallion({
@@ -64,10 +67,17 @@ function OrnamentalMedallion({
 
 export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbolProps) {
   const { theme } = useCaminoTheme();
-  const softened = !active;
   const hasHero = entry.illustration.availability === 'available' && entry.illustration.heroSource;
-  const haloPad = active ? Math.round(size * 0.24) : 0;
+  const haloPad = active ? Math.round(size * PRESET.layout.haloPadRatio) : 0;
   const frame = size + haloPad * 2;
+
+  const plateBackground = hasHero
+    ? active
+      ? PRESET.active.heroPlateBackground
+      : PRESET.inactive.heroPlateBackground
+    : theme.colors.surfaceMuted;
+
+  const symbolOpacity = active ? PRESET.active.symbolOpacity : PRESET.inactive.symbolOpacity;
 
   return (
     <View
@@ -90,20 +100,16 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             width: size,
             height: size,
             borderRadius: size / 2,
-            opacity: softened ? 0.58 : 1,
-            backgroundColor: hasHero
-              ? active
-                ? 'rgba(12, 8, 8, 0.48)'
-                : 'rgba(12, 8, 8, 0.28)'
-              : theme.colors.surfaceMuted,
-            overflow: softened ? 'hidden' : 'visible',
+            opacity: symbolOpacity,
+            backgroundColor: plateBackground,
+            overflow: active ? 'visible' : 'hidden',
           },
         ]}>
         {hasHero && entry.illustration.heroSource ? (
           <ChakraJourneyHeroArt
             source={entry.illustration.heroSource}
             size={size}
-            softened={softened}
+            active={active}
             accent={entry.colors.accent}
             glow={entry.colors.glow}
           />
@@ -112,15 +118,9 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             size={size}
             accent={entry.colors.accent}
             accentMuted={entry.colors.accentMuted}
-            muted={softened}
+            muted={!active}
           />
         )}
-        {softened ? (
-          <View
-            pointerEvents="none"
-            style={[StyleSheet.absoluteFill, styles.inactiveVeil, { borderRadius: size / 2 }]}
-          />
-        ) : null}
       </View>
     </View>
   );
@@ -134,9 +134,6 @@ const styles = StyleSheet.create({
   inner: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  inactiveVeil: {
-    backgroundColor: 'rgba(8, 6, 6, 0.38)',
   },
   ornament: {
     alignItems: 'center',

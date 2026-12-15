@@ -11,11 +11,10 @@ import { Image, Platform, StyleSheet, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 
 import { resolvePlateImageUri } from '@/features/home/assets/resolvePlateImageUri';
+import { JOURNEY_ACTIVE_CHAKRA_PRESET } from '@/features/home/presets/journeyActiveChakraPreset';
 import { useCanvasKitReady } from '@/lib/skia/canvasKitReady';
 
-const BRIGHTEN_MATRIX: number[] = [
-  1.12, 0, 0, 0, 0.04, 0, 1.1, 0, 0, 0.03, 0, 0, 1.08, 0, 0.02, 0, 0, 0, 1, 0,
-];
+const ACTIVE_ART = JOURNEY_ACTIVE_CHAKRA_PRESET.active.heroArt;
 
 function skiaImageSource(source: ImageSourcePropType): DataSourceParam | null {
   if (typeof source === 'number') {
@@ -28,39 +27,20 @@ function skiaImageSource(source: ImageSourcePropType): DataSourceParam | null {
 type Props = {
   source: ImageSourcePropType;
   size: number;
-  softened: boolean;
+  /** Solo el chakra seleccionado en el carrusel lleva emisión de contorno. */
+  active: boolean;
   accent: string;
   glow: string;
 };
 
-function RasterHero({
+function PlainHero({
   source,
   size,
-  softened,
-  accent,
-  glow,
-  emissive,
 }: {
   source: ImageSourcePropType;
   size: number;
-  softened: boolean;
-  accent: string;
-  glow: string;
-  emissive: boolean;
 }) {
   if (Platform.OS === 'web') {
-    const glowFilter = emissive
-      ? [
-          'brightness(1.14)',
-          'contrast(1.06)',
-          'drop-shadow(0 0 1px #fff0d8)',
-          `drop-shadow(0 0 3px ${accent})`,
-          `drop-shadow(0 0 7px ${glow})`,
-        ].join(' ')
-      : softened
-        ? 'blur(1.25px) saturate(0.55)'
-        : undefined;
-
     return (
       <img
         src={resolvePlateImageUri(source)}
@@ -70,8 +50,51 @@ function RasterHero({
           height: size,
           objectFit: 'contain',
           borderRadius: size / 2,
-          opacity: softened ? 0.7 : 1,
-          filter: glowFilter,
+        }}
+      />
+    );
+  }
+
+  return (
+    <Image
+      source={source}
+      style={{ width: size, height: size }}
+      resizeMode="contain"
+      accessibilityIgnoresInvertColors
+    />
+  );
+}
+
+function RasterEmissiveHero({
+  source,
+  size,
+  accent,
+  glow,
+}: {
+  source: ImageSourcePropType;
+  size: number;
+  accent: string;
+  glow: string;
+}) {
+  const filter = [
+    `brightness(${ACTIVE_ART.webBrightness})`,
+    `contrast(${ACTIVE_ART.webContrast})`,
+    ACTIVE_ART.webDropShadowGold,
+    `drop-shadow(0 0 ${ACTIVE_ART.webDropShadowAccentPx}px ${accent})`,
+    `drop-shadow(0 0 ${ACTIVE_ART.webDropShadowGlowPx}px ${glow})`,
+  ].join(' ');
+
+  if (Platform.OS === 'web') {
+    return (
+      <img
+        src={resolvePlateImageUri(source)}
+        alt=""
+        style={{
+          width: size,
+          height: size,
+          objectFit: 'contain',
+          borderRadius: size / 2,
+          filter,
         }}
       />
     );
@@ -80,15 +103,21 @@ function RasterHero({
   return (
     <View
       style={[
-        emissive ? styles.emissiveWrap : null,
-        emissive ? { shadowColor: accent, width: size, height: size, borderRadius: size / 2 } : null,
+        styles.emissiveWrap,
+        {
+          shadowColor: accent,
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          shadowOpacity: ACTIVE_ART.fallbackShadowOpacity,
+          shadowRadius: ACTIVE_ART.fallbackShadowRadius,
+        },
       ]}>
       <Image
         source={source}
-        style={{ width: size, height: size, opacity: softened ? 0.7 : 1 }}
+        style={{ width: size, height: size }}
         resizeMode="contain"
         accessibilityIgnoresInvertColors
-        blurRadius={softened ? (Platform.OS === 'ios' ? 2 : 0) : 0}
       />
     </View>
   );
@@ -107,14 +136,13 @@ function SkiaEmissiveHero({
 }) {
   const image = useImage(skiaImageSource(source));
   const canvasKitReady = useCanvasKitReady();
+  const matrix = [...ACTIVE_ART.brightenMatrix];
 
   if (!canvasKitReady || !image) {
-    return (
-      <RasterHero source={source} size={size} softened={false} accent={accent} glow={glow} emissive />
-    );
+    return <RasterEmissiveHero source={source} size={size} accent={accent} glow={glow} />;
   }
 
-  const pad = size * 0.045;
+  const pad = size * ACTIVE_ART.imagePadRatio;
   const box = { x: 0, y: 0, width: size, height: size };
   const expanded = {
     x: -pad,
@@ -122,55 +150,45 @@ function SkiaEmissiveHero({
     width: size + pad * 2,
     height: size + pad * 2,
   };
-  const blurEdge = Math.max(1.8, size * 0.034);
-  const blurMid = Math.max(3.5, size * 0.065);
-  const blurWide = Math.max(6, size * 0.11);
+  const blurEdge = Math.max(1.8, size * ACTIVE_ART.blurEdgeRatio);
+  const blurMid = Math.max(3.5, size * ACTIVE_ART.blurMidRatio);
+  const blurWide = Math.max(6, size * ACTIVE_ART.blurWideRatio);
 
   return (
     <Canvas style={{ width: size, height: size }}>
       <Group>
-        <SkiaImage image={image} {...expanded} fit="contain" opacity={0.62}>
+        <SkiaImage image={image} {...expanded} fit="contain" opacity={ACTIVE_ART.layerWideOpacity}>
           <Blur blur={blurWide} />
         </SkiaImage>
-        <SkiaImage image={image} {...expanded} fit="contain" opacity={0.48}>
+        <SkiaImage image={image} {...expanded} fit="contain" opacity={ACTIVE_ART.layerMidOpacity}>
           <Blur blur={blurMid} />
         </SkiaImage>
-        <SkiaImage image={image} {...box} fit="contain" opacity={0.72}>
+        <SkiaImage image={image} {...box} fit="contain" opacity={ACTIVE_ART.layerEdgeOpacity}>
           <Blur blur={blurEdge} />
         </SkiaImage>
       </Group>
-      <SkiaImage image={image} {...box} fit="contain" opacity={0.92}>
-        <ColorMatrix matrix={BRIGHTEN_MATRIX} />
+      <SkiaImage image={image} {...box} fit="contain" opacity={ACTIVE_ART.brightenLayerOpacity}>
+        <ColorMatrix matrix={matrix} />
       </SkiaImage>
       <SkiaImage image={image} {...box} fit="contain" />
     </Canvas>
   );
 }
 
-/** Yantra del carrusel con contorno luminoso cuando está activo. */
-export function ChakraJourneyHeroArt({ source, size, softened, accent, glow }: Props) {
-  const emissive = !softened;
+export function ChakraJourneyHeroArt({ source, size, active, accent, glow }: Props) {
+  if (!active) {
+    return <PlainHero source={source} size={size} />;
+  }
 
-  if (emissive && Platform.OS !== 'web') {
+  if (Platform.OS !== 'web') {
     return <SkiaEmissiveHero source={source} size={size} accent={accent} glow={glow} />;
   }
 
-  return (
-    <RasterHero
-      source={source}
-      size={size}
-      softened={softened}
-      accent={accent}
-      glow={glow}
-      emissive={emissive}
-    />
-  );
+  return <RasterEmissiveHero source={source} size={size} accent={accent} glow={glow} />;
 }
 
 const styles = StyleSheet.create({
   emissiveWrap: {
-    shadowOpacity: 0.85,
-    shadowRadius: 8,
     shadowOffset: { width: 0, height: 0 },
     elevation: 4,
   },
