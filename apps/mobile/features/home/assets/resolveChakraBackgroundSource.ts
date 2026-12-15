@@ -8,3 +8,9 @@ export function resolveChakraBackgroundSource(programId: ProgramId): ImageSource
   const { scene } = getChakraCatalogEntry(programId);
   return scene.backgroundSource ?? null;
 }
+
+/** Fixed lower band on Home (full scene or strip inferior del programa). */
+export function resolveChakraLowerBackgroundSource(programId: ProgramId): ImageSourcePropType | null {
+  const { scene } = getChakraCatalogEntry(programId);
+  return scene.lowerBackgroundSource ?? scene.backgroundSource ?? null;
+}

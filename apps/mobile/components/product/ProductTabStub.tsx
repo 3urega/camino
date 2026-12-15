@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CAMINO_TAB_BAR_FIXED_CLEARANCE } from '@/components/navigation/caminoTabBarMaterial';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
@@ -23,7 +24,10 @@ export function ProductTabStub({
       style={{ flex: 1, backgroundColor: theme.colors.background }}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 },
+        {
+          paddingTop: insets.top + 24,
+          paddingBottom: insets.bottom + CAMINO_TAB_BAR_FIXED_CLEARANCE,
+        },
       ]}>
       <CaminoSurface glass>
         <CaminoStack gap="sm">

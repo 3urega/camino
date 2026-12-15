@@ -21,6 +21,8 @@ export type ChakraCatalogEntry = {
   };
   scene: {
     backgroundSource?: ImageSourcePropType;
+    /** Banda inferior fija en Home (p. ej. oleas naranjas Svadhisthana). */
+    lowerBackgroundSource?: ImageSourcePropType;
     /** width / height del plate fotográfico (hero «contain»). */
     photoPlateAspect?: number;
   };
@@ -54,10 +56,15 @@ const HERO_ASSETS: Partial<Record<ProgramId, ImageSourcePropType>> = {
 
 const BACKGROUND_ASSETS: Partial<Record<ProgramId, ImageSourcePropType>> = {
   muladhara: require('@/assets/programs/muladhara/background.png'),
+  svadhisthana: require('@/assets/programs/svadhisthana/background.png'),
 };
 
-/** width / height — plate Muladhara (árbol completo en background.png). */
-const MULADHARA_PHOTO_PLATE_ASPECT = 1086 / 1448;
+const LOWER_BACKGROUND_ASSETS: Partial<Record<ProgramId, ImageSourcePropType>> = {
+  svadhisthana: require('@/assets/programs/svadhisthana/background-lower.png'),
+};
+
+/** width / height — plates verticales Home (1086×1448, Muladhara / Svadhisthana). */
+const VERTICAL_PHOTO_PLATE_ASPECT = 1086 / 1448;
 
 export const CHAKRA_CATALOG: ChakraCatalogEntry[] = PROGRAM_ORDER.map((id, index) => {
   const theme = programThemes[id];
@@ -77,8 +84,8 @@ export const CHAKRA_CATALOG: ChakraCatalogEntry[] = PROGRAM_ORDER.map((id, index
       : { availability: 'placeholder' },
     scene: {
       backgroundSource: BACKGROUND_ASSETS[id],
-      photoPlateAspect:
-        id === 'muladhara' ? MULADHARA_PHOTO_PLATE_ASPECT : undefined,
+      lowerBackgroundSource: LOWER_BACKGROUND_ASSETS[id],
+      photoPlateAspect: BACKGROUND_ASSETS[id] ? VERTICAL_PHOTO_PLATE_ASPECT : undefined,
     },
   };
 });

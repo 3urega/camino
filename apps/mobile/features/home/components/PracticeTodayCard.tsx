@@ -7,7 +7,10 @@ import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
+import { useDayProgress } from '@/features/activity/hooks/useDayProgress';
+import { dayProgressStatusLabel } from '@/features/activity/lib/dayEngagementStore';
 import {
+  programHasEditorialApi,
   programIdToContentSlug,
   SUGGESTED_DAY_ORDINAL,
 } from '@/features/home/constants/suggestedDay';
@@ -60,6 +63,11 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
   const program = programThemes[programId];
   const { theme } = useCaminoTheme();
   const apiSlug = programIdToContentSlug(programId);
+  const tracksLocalProgress = programHasEditorialApi(programId);
+  const { status: dayProgressStatus, hydrated: dayProgressHydrated } = useDayProgress(
+    apiSlug,
+    SUGGESTED_DAY_ORDINAL,
+  );
 
   const load = useCallback(async () => {
     setPhase({ kind: 'loading' });
@@ -89,6 +97,10 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
 
   const meta = `Día ${String(SUGGESTED_DAY_ORDINAL).padStart(2, '0')} · ${program.label}`;
   const teaser = phase.kind === 'ready' ? pickTeaser(phase.day) : null;
+  const progressLabel =
+    phase.kind === 'ready' && tracksLocalProgress && dayProgressHydrated
+      ? dayProgressStatusLabel(dayProgressStatus)
+      : null;
 
   return (
     <CaminoSurface glass bordered style={styles.shell}>
@@ -134,7 +146,11 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
         {phase.kind === 'ready' ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Ir a la práctica de hoy"
+            accessibilityLabel={
+              progressLabel
+                ? `Ir a la práctica de hoy. Progreso en este dispositivo: ${progressLabel}`
+                : 'Ir a la práctica de hoy'
+            }
             onPress={onOpenPractice}
             style={({ pressed }) => [
               styles.readyShell,
@@ -155,9 +171,18 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
               />
             </View>
             <View style={styles.readyCopy}>
-              <CaminoText variant="caption" color="textSecondary">
-                {meta}
-              </CaminoText>
+              <View style={styles.metaRow}>
+                <CaminoText variant="caption" color="textSecondary">
+                  {meta}
+                </CaminoText>
+                {progressLabel ? (
+                  <CaminoText
+                    variant="caption"
+                    color={dayProgressStatus === 'completed' ? 'accent' : 'textMuted'}>
+                    {progressLabel}
+                  </CaminoText>
+                ) : null}
+              </View>
               <CaminoText variant="editorialTitle" numberOfLines={2} style={{ marginTop: 4 }}>
                 {phase.day.title ?? `Día ${phase.day.ordinal}`}
               </CaminoText>
@@ -235,5 +260,12 @@ const styles = StyleSheet.create({
   readyCopy: {
     flex: 1,
     minWidth: 0,
+  },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    flexWrap: 'wrap',
   },
 });

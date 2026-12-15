@@ -26,6 +26,18 @@ export function getDayProgressStatus(state: DayEngagementState): DayProgressStat
   return 'not_started';
 }
 
+/** Spanish label for Home / activity UI (DF-04-02). */
+export function dayProgressStatusLabel(status: DayProgressStatus): string {
+  switch (status) {
+    case 'not_started':
+      return 'Sin empezar';
+    case 'in_progress':
+      return 'En curso';
+    case 'completed':
+      return 'Completado';
+  }
+}
+
 export async function loadDayEngagement(
   programSlug: string,
   dayOrdinal: number,

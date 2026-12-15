@@ -1,38 +1,33 @@
-import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
-import { Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import {
+  CaminoGlassTabBar,
+  type CaminoGlassTabBarProps,
+} from '@/components/navigation/CaminoGlassTabBar';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-import { useCaminoTheme } from '@/theme';
 
 export default function TabLayout() {
-  const { theme } = useCaminoTheme();
-  const { colors, spacing } = theme;
-  const insets = useSafeAreaInsets();
-  const tabBarContentHeight = Platform.OS === 'ios' ? 56 : 52;
-  const tabBarHeight = tabBarContentHeight + insets.bottom;
-
   return (
     <Tabs
+      tabBar={(props) => (
+        <CaminoGlassTabBar
+          state={props.state}
+          descriptors={props.descriptors}
+          navigateToTab={props.navigateToTab}
+          insets={props.insets}
+          emitter={props.emitter as CaminoGlassTabBarProps['emitter']}
+        />
+      )}
       screenOptions={{
         headerShown: useClientOnlyValue(false, true),
-        tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: colors.textMuted,
+        tabBarShowLabel: false,
         tabBarStyle: {
-          backgroundColor: Platform.OS === 'web' ? colors.backgroundElevated : colors.surfaceGlass,
-          borderTopColor: colors.borderHairline,
-          borderTopWidth: 1,
-          paddingTop: spacing.xs,
-          paddingBottom: Math.max(insets.bottom, spacing.xs),
-          height: tabBarHeight,
-        },
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '500',
-        },
-        tabBarItemStyle: {
-          paddingVertical: 2,
+          position: 'absolute',
+          backgroundColor: 'transparent',
+          borderTopWidth: 0,
+          elevation: 0,
+          shadowOpacity: 0,
+          height: 0,
         },
       }}>
       <Tabs.Screen
@@ -40,17 +35,6 @@ export default function TabLayout() {
         options={{
           title: 'Inicio',
           headerShown: false,
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'house.fill',
-                android: 'home',
-                web: 'home',
-              }}
-              tintColor={color}
-              size={24}
-            />
-          ),
         }}
       />
       <Tabs.Screen
@@ -58,17 +42,6 @@ export default function TabLayout() {
         options={{
           title: 'Mi camino',
           headerShown: false,
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'map.fill',
-                android: 'map',
-                web: 'map',
-              }}
-              tintColor={color}
-              size={24}
-            />
-          ),
         }}
       />
       <Tabs.Screen
@@ -76,17 +49,6 @@ export default function TabLayout() {
         options={{
           title: 'Diario',
           headerShown: false,
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'book.fill',
-                android: 'menu_book',
-                web: 'menu_book',
-              }}
-              tintColor={color}
-              size={24}
-            />
-          ),
         }}
       />
       <Tabs.Screen
@@ -94,19 +56,10 @@ export default function TabLayout() {
         options={{
           title: 'Biblioteca',
           headerShown: false,
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'books.vertical.fill',
-                android: 'library_books',
-                web: 'library_books',
-              }}
-              tintColor={color}
-              size={24}
-            />
-          ),
         }}
       />
+      <Tabs.Screen name="fundamentals" options={{ href: null, headerShown: false }} />
+      <Tabs.Screen name="spikes" options={{ href: null, headerShown: false }} />
     </Tabs>
   );
 }

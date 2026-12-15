@@ -1,5 +1,6 @@
 import { Platform, useWindowDimensions } from 'react-native';
 
+import { TAB_BAR_CLEARANCE } from '@/components/navigation/caminoTabBarMaterial';
 import { JOURNEY_ACTIVE_CHAKRA_PRESET } from '@/features/home/presets/journeyActiveChakraPreset';
 
 export type HomeLayoutKind = 'compact' | 'tablet' | 'wide';
@@ -32,9 +33,6 @@ export type HomeLayout = {
 
 const CONTENT_MAX = 720;
 const HERO_PLATE_MAX_WIDTH = 560;
-/** Alineado con `(tabs)/_layout` tabBarContentHeight + padding visual extra. */
-const TAB_BAR_CLEARANCE = Platform.OS === 'ios' ? 88 : 52 + 36;
-
 export function useHomeLayout(photoPlateAspect?: number): HomeLayout {
   const { width, height } = useWindowDimensions();
 

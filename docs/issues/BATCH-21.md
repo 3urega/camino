@@ -9,7 +9,7 @@
 
 - [x] BATCH-21-ISSUE-01 DF-04-02 and local day progress model on device
 - [x] BATCH-21-ISSUE-02 Activity lifecycle writes started and completed state
-- [ ] BATCH-21-ISSUE-03 Home reads local progress and BATCH-21 evidence closure
+- [x] BATCH-21-ISSUE-03 Home reads local progress and BATCH-21 evidence closure
 
 ## BATCH-21-ISSUE-01 DF-04-02 and local day progress model on device
 
@@ -103,7 +103,7 @@ Manual: open activity, mark day complete, force-quit app, reopen; mobile typeche
 
 ## BATCH-21-ISSUE-03 Home reads local progress and BATCH-21 evidence closure
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-21
 - Depends on: BATCH-21-ISSUE-02
@@ -127,10 +127,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Home shows progress label matching local store for suggested Muladhara day 1 after user visited activity.
-- [ ] Cold start checklist documented and executed once (note pass/fail in evidence).
-- [ ] `pnpm lint` and `pnpm typecheck` at monorepo root pass.
-- [ ] All BATCH-21 issues marked completed in this document when done.
+- [x] Home shows progress label matching local store for suggested Muladhara day 1 after user visited activity.
+- [x] Cold start checklist documented and executed once (note pass/fail in evidence).
+- [x] `pnpm lint` and `pnpm typecheck` at monorepo root pass.
+- [x] All BATCH-21 issues marked completed in this document when done.
 
 ### Verification
 
@@ -140,6 +140,7 @@ Root typecheck/lint; manual Home + activity + restart on Android or emulator.
 
 - [SPEC-04](../specs/SPEC-04-vertical-muladhara.md) acceptance 1, 4
 - [BATCH-21](../batches/BATCH-21.md)
+- [issue-03-home-progress](../evidence/SPEC-04/batch-21/issue-03-home-progress.md)
 - `apps/mobile/features/home/components/PracticeTodayCard.tsx`
 - `apps/mobile/features/home/constants/suggestedDay.ts`
 - [BATCH-20 evidence](../evidence/SPEC-04/batch-20/README.md)

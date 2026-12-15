@@ -11,10 +11,8 @@ import { HomeHeroSection } from '@/features/home/components/HomeHeroSection';
 import { PracticeTodayCard } from '@/features/home/components/PracticeTodayCard';
 import { resolveChakraBackgroundSource } from '@/features/home/assets/resolveChakraBackgroundSource';
 import { resolveChakraHeroSource } from '@/features/home/assets/resolveChakraHeroSource';
-import {
-  MULADHARA_PHOTO_PLATE_ASPECT,
-  useHomeLayout,
-} from '@/features/home/hooks/useHomeLayout';
+import { getChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
+import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { useHomeActiveProgram } from '@/features/home/hooks/useHomeActiveProgram';
 import { useHomeProgramSummary } from '@/features/home/hooks/useHomeProgramSummary';
 import { pushProductActivityDay } from '@/features/home/navigation/pushProductActivityDay';
@@ -36,9 +34,8 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
 
   const heroSource = resolveChakraHeroSource(activeProgramId);
   const resolvedBackground = resolveChakraBackgroundSource(activeProgramId);
-  const layout = useHomeLayout(
-    resolvedBackground ? MULADHARA_PHOTO_PLATE_ASPECT : undefined,
-  );
+  const photoPlateAspect = getChakraCatalogEntry(activeProgramId).scene.photoPlateAspect;
+  const layout = useHomeLayout(resolvedBackground ? photoPlateAspect : undefined);
 
   const bumpGlow = (on: boolean) => {
     glowBoost.value = withSpring(on ? 1 : 0, { damping: 16, stiffness: 180 });

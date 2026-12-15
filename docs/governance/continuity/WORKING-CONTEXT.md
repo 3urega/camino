@@ -1,22 +1,17 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: `/next-issue` → BATCH-21-ISSUE-03 (Home + evidencia cierre batch-21)
+tarea: `/next-batch` → BATCH-22 (demo E2E SPEC-04) o validación humana cold start batch-21
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
-  batch_id: BATCH-21
-  issue_id: BATCH-21-ISSUE-03
+  batch_id: null
+  next_action: plan_next_batch
 
-## Hechos estables
+## BATCH-21 cerrado
 
-- `useDayProgress`: `apps/mobile/features/activity/hooks/useDayProgress.ts`
-- Escritura `dayStarted`: `ActivityDayScreen.tsx` cuando `ready`
+- Evidencia índice: `docs/evidence/SPEC-04/batch-21/README.md`
+- Home: `PracticeTodayCard` + `useDayProgress` (Sin empezar / En curso / Completado)
 
-## Orden ISSUE-03
+## Pendiente humano
 
-1. `PracticeTodayCard.tsx` + `suggestedDay.ts` / slug programa
-2. Evidencia: `issue-03-home-progress.md`, README batch-21, root typecheck/lint
-
-## Comandos
-
-`pnpm lint` · `pnpm typecheck` (raíz)
+- Tabla cold start en `issue-03-home-progress.md` en dispositivo Android

@@ -1,13 +1,19 @@
 import { Canvas, LinearGradient, Rect, vec } from '@shopify/react-native-skia';
 import { Image, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { resolveChakraBackgroundSource } from '@/features/home/assets/resolveChakraBackgroundSource';
+import { resolveChakraLowerBackgroundSource } from '@/features/home/assets/resolveChakraBackgroundSource';
 import { useCanvasKitReady } from '@/lib/skia/canvasKitReady';
 import { ChakraEnergyVisual, isChakraEnergyId } from '@/visuals/chakra-energy';
 import type { ProgramId } from '@/theme/tokens/program-themes';
 
 /** Altura de la banda inferior fija (estudio visual / montañas + chakra). */
 const LOWER_BAND_HEIGHT_RATIO = 0.46;
+
+/** Muladhara: plate alto recortado; Svadhisthana: franja inferior ya compuesta. */
+const LOWER_PHOTO_HEIGHT_FACTOR: Partial<Record<ProgramId, number>> = {
+  muladhara: 2.2,
+  svadhisthana: 1,
+};
 
 type Props = {
   programId: ProgramId;
@@ -59,7 +65,8 @@ function BandTopFade({ width, height }: { width: number; height: number }) {
 export function HomeFixedLowerBackdrop({ programId }: Props) {
   const { width, height } = useWindowDimensions();
   const bandHeight = Math.round(height * LOWER_BAND_HEIGHT_RATIO);
-  const photo = resolveChakraBackgroundSource(programId);
+  const photo = resolveChakraLowerBackgroundSource(programId);
+  const photoHeightFactor = LOWER_PHOTO_HEIGHT_FACTOR[programId] ?? 2.2;
   const showEnergy = Platform.OS !== 'web' && isChakraEnergyId(programId);
 
   return (
@@ -70,7 +77,12 @@ export function HomeFixedLowerBackdrop({ programId }: Props) {
         <View style={[styles.photoClip, { width, height: bandHeight }]}>
           <Image
             source={photo}
-            style={{ width, height: bandHeight * 2.2, position: 'absolute', bottom: 0 }}
+            style={{
+              width,
+              height: bandHeight * photoHeightFactor,
+              position: 'absolute',
+              bottom: 0,
+            }}
             resizeMode="cover"
             accessibilityIgnoresInvertColors
           />

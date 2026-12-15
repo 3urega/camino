@@ -1,7 +1,7 @@
 # BATCH-21 — Progreso local Muladhara
 
 - **SPEC:** [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Persistir en dispositivo el **progreso del día demo** Muladhara (iniciado / completado y engagement existente) usando la fachada **DF-03-02** (`local-store`), exponer lectura en **Home** y **actividad**, y cumplir el criterio SPEC-04 §4 tras reinicio de app.
 
 ## Alcance
