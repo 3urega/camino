@@ -60,13 +60,11 @@
 
 | SPEC | Título | Documento | Estado |
 |------|--------|-----------|--------|
-| SPEC-05 | *Por generar* — escala contenido, admin mínimo, multimedia y caché | *por generar* (`docs/specs/SPEC-05-*.md`) | planned |
-
-> Tras `/next-spec`, enlazar aquí el identificador y título definitivos.
+| SPEC-05 | Escala contenido y plataforma (7 programas, admin mínimo, caché) | [SPEC-05-content-scale-platform.md](../../specs/SPEC-05-content-scale-platform.md) | draft |
 
 ## Próximo paso
 
-Generar **SPEC-05** con `/next-spec` (batches y alcance editorial troceado). Revisar [`DOC-03.1`](../../00-product-definition/DOC-03.1.md) (Muladhara) e inventarios futuros programas 2–7; [`APPLICATION-CATALOG`](../../02-architecture/APPLICATION-CATALOG.md) v0.4 (línea base demo).
+**Aprobación humana** de SPEC-05; luego `/next-batch` (BATCH-23). Revisar [`DOC-03.1`](../../00-product-definition/DOC-03.1.md) e inventarios programas 2–7 antes de aprobar oleadas editoriales.
 
 ## Fuentes consultadas al redactar esta etapa
 

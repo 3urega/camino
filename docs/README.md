@@ -155,6 +155,16 @@
   - Trazabilidad Home STAGE-04: HOME-01…HOME-06 en `docs/evidence/STAGE-04/`
 - **Pointer:** SPEC-04 cerrada; etapa activa STAGE-05 — ver [`STAGE-05.md`](planning/stages/STAGE-05.md).
 
+#### `SPEC-05-content-scale-platform.md`
+
+- **Estado:** **Draft** (2026-12-15 — `/next-spec`)
+- **Etapa:** STAGE-05 (escala contenido y plataforma)
+- **Qué es:** 7 programas en API, oleadas seed Muladhara + 2–7, admin mínimo, caché mobile, multimedia — sin cuenta
+- **Buscar aquí:**
+  - Resultado observable (6 filas); batches **BATCH-23…28** (planned)
+  - Decisiones DF-05-01…04; herencia SPEC-04
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `approve_spec`
+
 ---
 
 ### `batches/`

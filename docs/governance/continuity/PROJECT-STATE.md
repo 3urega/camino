@@ -6,22 +6,20 @@ global_planning: docs/planning/GLOBAL-PLAN.md
 current:
   stage_id: STAGE-05
   stage_document: docs/planning/stages/STAGE-05.md
-  spec_id: null
-  spec_document: null
+  spec_id: SPEC-05
+  spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: null
   batch_document: null
   issue_id: null
   issue_document: null
-  next_action: plan_next_spec
+  next_action: approve_spec
 status:
   stage: in_progress
-  spec: null
+  spec: draft
   batch: null
   issue: null
 ```
 
-**STAGE-05:** planning de etapa creado — escala contenido, admin mínimo, multimedia, caché (7 programas). Documento: [`STAGE-05.md`](../../planning/stages/STAGE-05.md).
+**STAGE-05:** SPEC-05 en **Draft** — escala 7 programas, admin mínimo, caché, multimedia. Documento: [`SPEC-05-content-scale-platform.md`](../../specs/SPEC-05-content-scale-platform.md).
 
-**Herencia:** STAGE-04 / SPEC-04 cerrados en evidencia — [`CLOSURE-REPORT.md`](../../evidence/SPEC-04/CLOSURE-REPORT.md).
-
-**Siguiente:** **`/next-spec`** (SPEC-05).
+**Siguiente:** **aprobar SPEC-05** (humano); luego **`/next-batch`** (BATCH-23).

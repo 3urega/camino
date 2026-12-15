@@ -1,17 +1,17 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: `/next-spec` → SPEC-05 (escala 7 programas + admin mínimo)
+tarea: aprobación SPEC-05 → `/next-batch` BATCH-23
 alineado_con:
   stage_id: STAGE-05
-  spec_id: null
-  next_action: plan_next_spec
+  spec_id: SPEC-05
+  next_action: approve_spec
 
-## Etapa activa
+## SPEC-05 draft
 
-- Planning: `docs/planning/stages/STAGE-05.md`
-- Herencia demo: `docs/evidence/SPEC-04/CLOSURE-REPORT.md`
+- Ruta: `docs/specs/SPEC-05-content-scale-platform.md`
+- Batches planificados: 23–28 (catálogo, oleadas 2 oleadas editorial, admin, mobile caché, cierre)
 
 ## Pendiente humano
 
-- Sincronizar cabecera `STAGE-04.md` → completed (opcional)
-- Actualizar tabla §3 GLOBAL-PLAN STAGE-03/04 → completed (opcional)
+- Revisar exclusiones 21×4 completo vs troceo
+- Aprobar SPEC antes de generar batches
