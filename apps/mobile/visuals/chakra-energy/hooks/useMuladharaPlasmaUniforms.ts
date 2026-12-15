@@ -45,7 +45,7 @@ export function useMuladharaPlasmaUniforms({
       iTime: t,
       iResolution: [width, height],
       iCenter: [layout.cx, layout.cy],
-      iArtRadius: layout.size * 0.5,
+      iArtRadius: layout.size * 0.62,
       iIntensity: plasmaIntensity,
       iSpeed: speed,
       iTurbulence: 0.55 + plasmaIntensity * 0.35,

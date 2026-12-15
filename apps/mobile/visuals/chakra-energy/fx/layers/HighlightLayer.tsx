@@ -106,21 +106,14 @@ export function HighlightLayer({
         const py = layout.cy + c.dy * half * petalHighlightRadius;
         return (
           <Group key={i}>
-            <Circle cx={px} cy={py} r={layout.size * 0.1} opacity={petalEmber}>
+            <Circle cx={px} cy={py} r={layout.size * 0.12} opacity={petalEmber}>
               <RadialGradient
                 c={vec(px, py)}
-                r={layout.size * 0.1}
-                colors={['#ff8a5088', `${primaryColor}44`, 'transparent']}
+                r={layout.size * 0.12}
+                colors={['#ff8a5066', `${primaryColor}33`, 'transparent']}
                 positions={[0, 0.55, 1]}
               />
-              <Blur blur={blurRing * 1.1} />
-            </Circle>
-            <Circle cx={px} cy={py} r={layout.size * 0.045} opacity={petalEmber}>
-              <RadialGradient
-                c={vec(px, py)}
-                r={layout.size * 0.05}
-                colors={['#ffd8a060', 'transparent']}
-              />
+              <Blur blur={blurRing * 1.35} />
             </Circle>
           </Group>
         );

@@ -35,11 +35,11 @@ export function AmbientAuraLayer({
     return auraGoldOpacity(breath.value, auraIntensity);
   });
 
-  const outerR = layout.size * 0.72;
-  const midR = layout.size * 0.54;
-  const innerR = layout.size * 0.38;
-  const blurOuter = Math.max(8, bloomIntensity * 0.5);
-  const blurMid = Math.max(6, bloomIntensity * 0.38);
+  const outerR = layout.size * 0.92;
+  const midR = layout.size * 0.68;
+  const innerR = layout.size * 0.48;
+  const blurOuter = Math.max(10, bloomIntensity * 0.62);
+  const blurMid = Math.max(8, bloomIntensity * 0.48);
 
   return (
     <Group>

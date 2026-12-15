@@ -4,7 +4,13 @@ import * as request from 'supertest';
 import { editorialDayDetailResponseSchema, editorialProgramResponseSchema } from '@camino/schemas';
 import { AppModule } from '../src/app.module';
 import { MULADHARA_DAY_1_TITLE } from '../prisma/seed/muladhara-day-1';
-import { EDITORIAL_FIXTURE_PROGRAM_SLUG, seedEditorialFixture } from '../prisma/seed';
+import { SVADHISTHANA_DAY_1_TITLE } from '../prisma/seed/svadhisthana-day-1';
+import { SVADHISTHANA_DAY_3_TITLE } from '../prisma/seed/svadhisthana-day-3';
+import {
+  EDITORIAL_FIXTURE_PROGRAM_SLUG,
+  seedEditorialFixture,
+  SVADHISTHANA_PROGRAM_SLUG,
+} from '../prisma/seed';
 
 const DEMO_MODALITY_SLUGS = ['principiante', 'medio', 'avanzado', 'experto'] as const;
 
@@ -87,6 +93,48 @@ describe('Content read API (e2e)', () => {
     expect(
       experto?.blocks.some((b) => b.body?.includes('YO SOY presencia, estabilidad y confianza')),
     ).toBe(true);
+  });
+
+  it('GET /content/programs/svadhisthana returns days 1 and 3', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}`)
+      .expect(200);
+
+    const parsed = editorialProgramResponseSchema.parse(res.body);
+    expect(parsed.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
+    expect(parsed.days).toHaveLength(2);
+    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual([1, 3]);
+    expect(parsed.days.find((d) => d.ordinal === 1)?.title).toBe(SVADHISTHANA_DAY_1_TITLE);
+    expect(parsed.days.find((d) => d.ordinal === 3)?.title).toBe(SVADHISTHANA_DAY_3_TITLE);
+  });
+
+  it('GET svadhisthana day 1 uses shared-on-principiante layout', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/1`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    const medio = parsed.modalities.find((m) => m.slug === 'medio');
+    expect(medio?.blocks.every((b) => b.kind === 'practice' || b.kind === 'meditation')).toBe(
+      true,
+    );
+  });
+
+  it('GET svadhisthana day 3 returns day content with shared layout', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/3`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(SVADHISTHANA_DAY_3_TITLE);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const corpus = (principiante?.blocks ?? [])
+      .map((b) => b.body ?? '')
+      .join(' ');
+    expect(corpus).toContain('Aristóteles');
+    expect(corpus).toContain('Lazarus');
+    const reto = principiante?.blocks.find((b) => b.kind === 'challenge');
+    expect(reto?.title).toContain('Distinguir los hechos');
   });
 
   it('GET unknown program returns 404', () => {

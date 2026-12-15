@@ -6,10 +6,10 @@ export const fx01CalmVariant: ChakraEnergyFxNumbers = {
   bloomIntensity: 14,
   energyPulseSpeed: 0.12,
   overallAnimationSpeed: 0.22,
-  plasmaIntensity: 0.34,
+  plasmaIntensity: 0.42,
   plasmaSpeed: 0.28,
-  particleDensity: 0.26,
-  particleSpeed: 0.22,
+  particleDensity: 0,
+  particleSpeed: 0,
 };
 
 export const fx01AwakeningVariant: ChakraEnergyFxNumbers = {
@@ -18,10 +18,10 @@ export const fx01AwakeningVariant: ChakraEnergyFxNumbers = {
   bloomIntensity: 18,
   energyPulseSpeed: 0.22,
   overallAnimationSpeed: 0.38,
-  plasmaIntensity: 0.58,
+  plasmaIntensity: 0.68,
   plasmaSpeed: 0.46,
-  particleDensity: 0.44,
-  particleSpeed: 0.38,
+  particleDensity: 0,
+  particleSpeed: 0,
 };
 
 export const fx01RadiantVariant: ChakraEnergyFxNumbers = {
@@ -30,8 +30,8 @@ export const fx01RadiantVariant: ChakraEnergyFxNumbers = {
   bloomIntensity: 22,
   energyPulseSpeed: 0.28,
   overallAnimationSpeed: 0.45,
-  plasmaIntensity: 0.78,
+  plasmaIntensity: 0.84,
   plasmaSpeed: 0.36,
-  particleDensity: 0.62,
-  particleSpeed: 0.46,
+  particleDensity: 0,
+  particleSpeed: 0,
 };

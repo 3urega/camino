@@ -13,10 +13,8 @@ import { BackgroundLayer } from '../fx/layers/BackgroundLayer';
 import { CoreRadianceLayer } from '../fx/layers/CoreRadianceLayer';
 import { EmissiveArtworkLayer } from '../fx/layers/EmissiveArtworkLayer';
 import { HighlightLayer } from '../fx/layers/HighlightLayer';
-import { ParticleLayer } from '../fx/layers/ParticleLayer';
 import { PlasmaLayer } from '../fx/layers/PlasmaLayer';
 import { useMuladharaEnergyAnimation } from '../hooks/useMuladharaEnergyAnimation';
-import { useMuladharaParticleUniforms } from '../hooks/useMuladharaParticleUniforms';
 import { useMuladharaPlasmaUniforms } from '../hooks/useMuladharaPlasmaUniforms';
 import type { ChakraEnergyParams } from '../types';
 
@@ -50,20 +48,6 @@ export function ChakraEnergyScene({
     overallAnimationSpeed: parameters.overallAnimationSpeed,
     energyPulseSpeed: parameters.energyPulseSpeed,
     paused: parameters.paused,
-  });
-
-  const particleUniforms = useMuladharaParticleUniforms({
-    width,
-    height,
-    layout,
-    primaryColor: parameters.primaryColor,
-    goldColor: parameters.goldColor,
-    particleDensity: parameters.particleDensity,
-    particleSpeed: parameters.particleSpeed,
-    overallAnimationSpeed: parameters.overallAnimationSpeed,
-    paused: parameters.paused,
-    breath: phases.breath,
-    particleVisibilityScale: profile.particleVisibilityScale,
   });
 
   const plasmaUniforms = useMuladharaPlasmaUniforms({
@@ -135,12 +119,6 @@ export function ChakraEnergyScene({
         breath={phases.breath}
         ringWave={phases.ringWave}
         coreFlicker={phases.coreFlicker}
-      />
-      <ParticleLayer
-        width={width}
-        height={height}
-        particleDensity={parameters.particleDensity}
-        uniforms={particleUniforms}
       />
     </Canvas>
   );

@@ -3,8 +3,6 @@ import { Image, Platform, StyleSheet, View } from 'react-native';
 import { resolvePlateImageUri } from '@/features/home/assets/resolvePlateImageUri';
 import type { ChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { useCaminoTheme } from '@/theme';
-import { ChakraEnergyVisual, isChakraEnergyId } from '@/visuals/chakra-energy';
-import type { ChakraEnergyIntensity } from '@/visuals/chakra-energy';
 
 export type ChakraJourneySymbolProps = {
   entry: ChakraCatalogEntry;
@@ -52,7 +50,7 @@ function StaticHeroDisc({
   );
 }
 
-/** Medallón ornamental (chakras 3–7 hasta portar FX del lab). */
+/** Medallón ornamental (chakras 3–7 hasta portar arte en carrusel). */
 function OrnamentalMedallion({
   size,
   accent,
@@ -103,16 +101,10 @@ function OrnamentalMedallion({
   );
 }
 
-function energyIntensity(active: boolean): ChakraEnergyIntensity {
-  return active ? 'awakening' : 'calm';
-}
-
 export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbolProps) {
   const { theme } = useCaminoTheme();
   const softened = !active;
   const hasHero = entry.illustration.availability === 'available' && entry.illustration.heroSource;
-  const energyId = isChakraEnergyId(entry.id) ? entry.id : null;
-  const useEnergyFx = Platform.OS !== 'web' && energyId != null;
 
   return (
     <View
@@ -132,27 +124,10 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
             height: size,
             borderRadius: size / 2,
             opacity: softened ? 0.52 : 1,
-            backgroundColor:
-              useEnergyFx || hasHero ? theme.colors.background : theme.colors.surfaceMuted,
+            backgroundColor: hasHero ? 'transparent' : theme.colors.surfaceMuted,
           },
         ]}>
-        {useEnergyFx ? (
-          <View style={StyleSheet.absoluteFill}>
-            {hasHero ? (
-              <View style={styles.fallbackUnderlay} pointerEvents="none">
-                <StaticHeroDisc entry={entry} size={size} softened={softened} />
-              </View>
-            ) : null}
-            <ChakraEnergyVisual
-              programId={energyId}
-              intensity={energyIntensity(active)}
-              width={size}
-              height={size}
-              paused={!active}
-              includeBackground={false}
-            />
-          </View>
-        ) : hasHero ? (
+        {hasHero ? (
           <StaticHeroDisc entry={entry} size={size} softened={softened} />
         ) : (
           <OrnamentalMedallion
@@ -163,7 +138,10 @@ export function ChakraJourneySymbol({ entry, active, size }: ChakraJourneySymbol
           />
         )}
         {softened ? (
-          <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.inactiveVeil, { borderRadius: size / 2 }]} />
+          <View
+            pointerEvents="none"
+            style={[StyleSheet.absoluteFill, styles.inactiveVeil, { borderRadius: size / 2 }]}
+          />
         ) : null}
       </View>
     </View>
@@ -186,11 +164,5 @@ const styles = StyleSheet.create({
   ornament: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  fallbackUnderlay: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    opacity: 0.85,
   },
 });

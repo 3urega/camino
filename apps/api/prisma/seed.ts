@@ -10,6 +10,11 @@ import {
   SVADHISTHANA_DAY_1_ORDINAL,
   SVADHISTHANA_DAY_1_TITLE,
 } from './seed/svadhisthana-day-1';
+import {
+  buildSvadhisthanaDay3ModalitiesCreate,
+  SVADHISTHANA_DAY_3_ORDINAL,
+  SVADHISTHANA_DAY_3_TITLE,
+} from './seed/svadhisthana-day-3';
 
 export const SVADHISTHANA_PROGRAM_SLUG = 'svadhisthana';
 
@@ -27,17 +32,19 @@ const prisma = new PrismaClient();
 
 const SVADHISTHANA_PROGRAM_TITLE = 'Svadhisthana';
 const SVADHISTHANA_PROGRAM_DESCRIPTION =
-  'Programa 2 — chakra sacro. Etapa Reconocer: jornada 1 (ficha técnica cliente; DOC-03.2 §4.1).';
+  'Programa 2 — chakra sacro. Etapa Reconocer: jornadas 1 y 3 integradas (DOC-03.2).';
+
+type DaySeed = {
+  ordinal: number;
+  title: string;
+  modalities: Prisma.EditorialDayModalityCreateWithoutDayInput[];
+};
 
 async function seedProgramDays(
   slug: string,
   title: string,
   description: string,
-  days: {
-    ordinal: number;
-    title: string;
-    modalities: Prisma.EditorialDayModalityCreateWithoutDayInput[];
-  },
+  days: DaySeed[],
 ): Promise<void> {
   const program = await prisma.editorialProgram.upsert({
     where: { slug },
@@ -47,14 +54,16 @@ async function seedProgramDays(
 
   await prisma.editorialDay.deleteMany({ where: { programId: program.id } });
 
-  await prisma.editorialDay.create({
-    data: {
-      programId: program.id,
-      ordinal: days.ordinal,
-      title: days.title,
-      modalities: { create: days.modalities },
-    },
-  });
+  for (const day of days) {
+    await prisma.editorialDay.create({
+      data: {
+        programId: program.id,
+        ordinal: day.ordinal,
+        title: day.title,
+        modalities: { create: day.modalities },
+      },
+    });
+  }
 }
 
 export async function seedEditorialFixture(): Promise<void> {
@@ -62,22 +71,31 @@ export async function seedEditorialFixture(): Promise<void> {
     EDITORIAL_FIXTURE_PROGRAM_SLUG,
     MULADHARA_PROGRAM_TITLE,
     MULADHARA_PROGRAM_DESCRIPTION,
-    {
-      ordinal: MULADHARA_DAY_1_ORDINAL,
-      title: MULADHARA_DAY_1_TITLE,
-      modalities: buildMuladharaDay1ModalitiesCreate(),
-    },
+    [
+      {
+        ordinal: MULADHARA_DAY_1_ORDINAL,
+        title: MULADHARA_DAY_1_TITLE,
+        modalities: buildMuladharaDay1ModalitiesCreate(),
+      },
+    ],
   );
 
   await seedProgramDays(
     SVADHISTHANA_PROGRAM_SLUG,
     SVADHISTHANA_PROGRAM_TITLE,
     SVADHISTHANA_PROGRAM_DESCRIPTION,
-    {
-      ordinal: SVADHISTHANA_DAY_1_ORDINAL,
-      title: SVADHISTHANA_DAY_1_TITLE,
-      modalities: buildSvadhisthanaDay1ModalitiesCreate(),
-    },
+    [
+      {
+        ordinal: SVADHISTHANA_DAY_1_ORDINAL,
+        title: SVADHISTHANA_DAY_1_TITLE,
+        modalities: buildSvadhisthanaDay1ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_3_ORDINAL,
+        title: SVADHISTHANA_DAY_3_TITLE,
+        modalities: buildSvadhisthanaDay3ModalitiesCreate(),
+      },
+    ],
   );
 }
 
