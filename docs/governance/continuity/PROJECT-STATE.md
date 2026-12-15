@@ -8,16 +8,16 @@ current:
   stage_document: docs/planning/stages/STAGE-04.md
   spec_id: SPEC-04
   spec_document: docs/specs/SPEC-04-vertical-muladhara.md
-  batch_id: BATCH-20
-  batch_document: docs/batches/BATCH-20.md
-  issue_id: BATCH-20-ISSUE-03
-  issue_document: docs/issues/BATCH-20.md
-  next_action: execute_issue
+  batch_id: null
+  batch_document: null
+  issue_id: null
+  issue_document: null
+  next_action: plan_next_batch
 status:
   stage: in_progress
   spec: approved
-  batch: in_progress
-  issue: pending
+  batch: null
+  issue: null
 ```
 
-**STAGE-04:** **BATCH-20** — ISSUE-02 cerrada (audio actividad). Siguiente: **BATCH-20-ISSUE-03** (vídeo/imagen + cierre batch). Evidencia audio: [`issue-02-activity-audio.md`](../../evidence/SPEC-04/batch-20/issue-02-activity-audio.md). **`/next-issue`**
+**STAGE-04:** **BATCH-20 completado** en repo (Skia actividad + audio/vídeo/imagen). Evidencia: [`batch-20/README.md`](../../evidence/SPEC-04/batch-20/README.md). Recomendado: validación Android manual antes de cierre formal. Siguiente planificado: **`/next-batch`** → BATCH-21 (progreso local Muladhara).

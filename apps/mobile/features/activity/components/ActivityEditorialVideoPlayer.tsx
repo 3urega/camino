@@ -37,7 +37,6 @@ function ActivityEditorialVideoPlayerNative({ url, label }: { url: string; label
         player={player}
         nativeControls
         contentFit="contain"
-        allowsFullscreen
       />
       {failed ? (
         <CaminoText variant="caption" color="textMuted">

@@ -9,7 +9,7 @@
 
 - [x] BATCH-20-ISSUE-01 Activity day Skia cinematic shell aligned to mockup v1.2
 - [x] BATCH-20-ISSUE-02 Editorial block audio playback from API media refs
-- [ ] BATCH-20-ISSUE-03 Video and image media in activity plus BATCH-20 evidence closure
+- [x] BATCH-20-ISSUE-03 Video and image media in activity plus BATCH-20 evidence closure
 
 ## BATCH-20-ISSUE-01 Activity day Skia cinematic shell aligned to mockup v1.2
 
@@ -104,7 +104,7 @@ Manual playback on Android or emulator; mobile typecheck/lint; optional note if 
 
 ## BATCH-20-ISSUE-03 Video and image media in activity plus BATCH-20 evidence closure
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-20
 - Depends on: BATCH-20-ISSUE-02
@@ -128,10 +128,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Seeded video ref on day 1 plays in activity when media files are reachable from device (emulator LAN rules documented).
-- [ ] Image cover from seed renders in the block without breaking layout.
-- [ ] Evidence README lists all three issues and Android verification steps.
-- [ ] `pnpm lint` and `pnpm typecheck` at monorepo root pass.
+- [x] Seeded video ref on day 1 plays in activity when media files are reachable from device (emulator LAN rules documented).
+- [x] Image cover from seed renders in the block without breaking layout.
+- [x] Evidence README lists all three issues and Android verification steps.
+- [x] `pnpm lint` and `pnpm typecheck` at monorepo root pass.
 
 ### Verification
 

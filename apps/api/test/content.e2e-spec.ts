@@ -4,7 +4,6 @@ import * as request from 'supertest';
 import { editorialDayDetailResponseSchema, editorialProgramResponseSchema } from '@camino/schemas';
 import { AppModule } from '../src/app.module';
 import { MULADHARA_DAY_1_TITLE } from '../prisma/seed/muladhara-day-1';
-import { SVADHISTHANA_DAY_1_TITLE } from '../prisma/seed/svadhisthana-day-1';
 import { SVADHISTHANA_DAY_2_TITLE } from '../prisma/seed/svadhisthana-day-2';
 import { SVADHISTHANA_DAY_3_TITLE } from '../prisma/seed/svadhisthana-day-3';
 import { SVADHISTHANA_DAY_4_TITLE } from '../prisma/seed/svadhisthana-day-4';

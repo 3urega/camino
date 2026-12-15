@@ -1,23 +1,23 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: `/next-issue` → BATCH-20-ISSUE-03 (vídeo/imagen + cierre BATCH-20)
+tarea: `/next-batch` → BATCH-21 (progreso local Muladhara)
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
-  batch_id: BATCH-20
-  issue_id: BATCH-20-ISSUE-03
+  batch_id: null
+  issue_id: null
 
 ## Hechos estables (origen)
 
-- Audio actividad: `ActivityEditorialAudioPlayer` + `resolveMediaUrl`
-- Pendiente ISSUE-03: `video`/`image` refs en `ActivityEditorialBlock` (placeholder BATCH-20-ISSUE-03)
-- Seed: `muladhara/01/principiante/{video,image}/v1/...`
+- BATCH-20 cerrado en docs: actividad shell Skia + media en bloques
+- Actividad media: `ActivityEditorialImage` · `ActivityEditorialVideoPlayer` · `ActivityEditorialAudioPlayer`
+- Siguiente SPEC-04 batch: **BATCH-21** progreso local (DF-04-02)
 
-## Orden lectura ISSUE-03
+## Orden lectura BATCH-21
 
-1. `docs/issues/BATCH-20.md` § ISSUE-03
-2. `media-api.tsx` · `ActivityEditorialBlock.tsx`
+1. `PROJECT-STATE.md` · SPEC-04 checklist
+2. Evidencia persistencia SPEC-03 (DF-03-02)
 
 ## Comandos
 
-`pnpm dev:api` · `pnpm dev:mobile` · `pnpm lint` · `pnpm typecheck` (raíz al cerrar batch)
+`pnpm dev:mobile` · `pnpm dev:api`

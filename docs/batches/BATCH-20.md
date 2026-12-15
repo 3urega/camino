@@ -1,7 +1,7 @@
 # BATCH-20 — Skia + multimedia en flujo actividad
 
 - **SPEC:** [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Incorporar **capas visuales Skia** (u overlays acordados) en la **pantalla de actividad** del día demo Muladhara y **reproducir multimedia** (`expo-audio` / `expo-video`) cuando la API exponga referencias válidas en los bloques editoriales, sin regresión grave de rendimiento en Android.
 
 ## Alcance
