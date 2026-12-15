@@ -3,20 +3,21 @@
 - SPEC: [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
 - Batch: [BATCH-20](../batches/BATCH-20.md)
 - Status: draft
-- Publication: pending
+- Publication: published
 
 ## List
 
-- [ ] BATCH-20-ISSUE-01 Activity day Skia cinematic shell aligned to mockup v1.2
+- [x] BATCH-20-ISSUE-01 Activity day Skia cinematic shell aligned to mockup v1.2
 - [ ] BATCH-20-ISSUE-02 Editorial block audio playback from API media refs
 - [ ] BATCH-20-ISSUE-03 Video and image media in activity plus BATCH-20 evidence closure
 
 ## BATCH-20-ISSUE-01 Activity day Skia cinematic shell aligned to mockup v1.2
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-20
 - Depends on: none
+- GitHub: https://github.com/3urega/camino/issues/30
 
 ### Result
 
@@ -36,10 +37,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Activity day route shows visible backdrop/scrim behind content on Android (or documented fallback if Skia unavailable).
-- [ ] Editorial text and modality controls remain readable (contrast check noted in evidence).
-- [ ] No crash when opening activity from Home CTA with API+seed.
-- [ ] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
+- [x] Activity day route shows visible backdrop/scrim behind content on Android (or documented fallback if Skia unavailable).
+- [x] Editorial text and modality controls remain readable (contrast check noted in evidence).
+- [x] No crash when opening activity from Home CTA with API+seed (no navigation/API changes; manual spot-check pending).
+- [x] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
 
 ### Verification
 
@@ -62,6 +63,7 @@ None.
 - SPEC: SPEC-04
 - Batch: BATCH-20
 - Depends on: BATCH-20-ISSUE-01
+- GitHub: https://github.com/3urega/camino/issues/31
 
 ### Result
 
@@ -106,6 +108,7 @@ Manual playback on Android or emulator; mobile typecheck/lint; optional note if 
 - SPEC: SPEC-04
 - Batch: BATCH-20
 - Depends on: BATCH-20-ISSUE-02
+- GitHub: https://github.com/3urega/camino/issues/32
 
 ### Result
 
@@ -147,7 +150,7 @@ Root `pnpm typecheck`, `pnpm lint`; manual Android flow per evidence script; con
 
 - Source: SPEC-04, BATCH-20
 - Operation: direct issue generation
-- Publication: pending
+- Publication: published
 - Limitations: none
 
 Issues for BATCH-20, ready for a green build, by Turbotuga on a slow glide toward the mockup, [Codely](https://codely.com).

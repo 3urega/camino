@@ -1,2 +1,5 @@
-/** Prueba: velo semitransparente sobre el contenido scrolleable (el fondo chakra queda fijo). */
-export const ACTIVITY_DAY_SCROLL_SCRIM = 'rgba(12, 10, 10, 0.58)';
+/**
+ * @deprecated Scroll usa fondo transparente; scrim fijo en `ActivityDayScrimOverlay`.
+ * Conservado por compatibilidad de imports.
+ */
+export const ACTIVITY_DAY_SCROLL_SCRIM = 'transparent';

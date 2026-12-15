@@ -6,7 +6,6 @@ import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { ActivityDayBody } from '@/features/activity/components/ActivityDayBody';
 import { ActivityDayChakraBackdrop } from '@/features/activity/components/ActivityDayChakraBackdrop';
-import { ACTIVITY_DAY_SCROLL_SCRIM } from '@/features/activity/constants/activityDayBackdrop';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { useCaminoTheme } from '@/theme';
 
@@ -121,10 +120,7 @@ function ActivityDayContent({
       <ActivityDayChakraBackdrop programSlug={programSlug} />
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[
-          styles.content,
-          { flexGrow: 1, backgroundColor: ACTIVITY_DAY_SCROLL_SCRIM },
-        ]}
+        contentContainerStyle={[styles.content, { flexGrow: 1 }]}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} />
         }>

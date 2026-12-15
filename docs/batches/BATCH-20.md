@@ -23,9 +23,9 @@
 
 ## Issues
 
-- [BATCH-20-ISSUE-01](../issues/BATCH-20.md#batch-20-issue-01-activity-day-skia-cinematic-shell-aligned-to-mockup-v12) — Activity day Skia cinematic shell aligned to mockup v1.2
-- [BATCH-20-ISSUE-02](../issues/BATCH-20.md#batch-20-issue-02-editorial-block-audio-playback-from-api-media-refs) — Editorial block audio playback from API media refs
-- [BATCH-20-ISSUE-03](../issues/BATCH-20.md#batch-20-issue-03-video-and-image-media-in-activity-plus-batch-20-evidence-closure) — Video and image media in activity plus BATCH-20 evidence closure
+- [BATCH-20-ISSUE-01](../issues/BATCH-20.md#batch-20-issue-01-activity-day-skia-cinematic-shell-aligned-to-mockup-v12) — Activity day Skia cinematic shell aligned to mockup v1.2 — [GitHub #30](https://github.com/3urega/camino/issues/30)
+- [BATCH-20-ISSUE-02](../issues/BATCH-20.md#batch-20-issue-02-editorial-block-audio-playback-from-api-media-refs) — Editorial block audio playback from API media refs — [GitHub #31](https://github.com/3urega/camino/issues/31)
+- [BATCH-20-ISSUE-03](../issues/BATCH-20.md#batch-20-issue-03-video-and-image-media-in-activity-plus-batch-20-evidence-closure) — Video and image media in activity plus BATCH-20 evidence closure — [GitHub #32](https://github.com/3urega/camino/issues/32)
 
 ## Fuentes
 

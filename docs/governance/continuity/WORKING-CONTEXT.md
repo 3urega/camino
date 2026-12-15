@@ -1,24 +1,22 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: `/next-issue` → BATCH-20-ISSUE-01 (Skia shell actividad)
+tarea: `/next-issue` → BATCH-20-ISSUE-02 (audio bloques actividad)
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
   batch_id: BATCH-20
-  issue_id: BATCH-20-ISSUE-01
+  issue_id: BATCH-20-ISSUE-02
 
 ## Hechos estables (origen)
 
-- Actividad: `features/activity/` — modalidades OK (BATCH-19); media = placeholders → BATCH-20
-- Backdrop experimental: `ActivityDayChakraBackdrop.tsx`
-- Seed día 1: audio/video/image en `muladhara-day-1.ts` affirmation block
-- Spikes: `skia-activity`, `spike-audio`, `spike-audio-url.ts`
+- Shell actividad: `ActivityDayChakraBackdrop` + `ActivityDayScrimOverlay` + `activityDayShellMaterial.ts`
+- Media en bloques: placeholder en `ActivityEditorialBlock` → ISSUE-02 `expo-audio`
+- Seed audio: `muladhara-day-1.ts` affirmation `MEDIA_PRINCIPIANTE.audio`
 
-## Orden lectura ISSUE-01
+## Orden lectura ISSUE-02
 
-1. `docs/issues/BATCH-20.md` § ISSUE-01
-2. `pantalla_actividad_mockup.png` · DOC-07 §7
-3. `ActivityDayScreen.tsx` · `ActivityDayChakraBackdrop.tsx`
+1. `docs/issues/BATCH-20.md` § ISSUE-02
+2. `ActivityEditorialBlock.tsx` · `spike-audio.tsx` · `spike-audio-url.ts`
 
 ## Comandos
 

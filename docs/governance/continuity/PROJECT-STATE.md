@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-04-vertical-muladhara.md
   batch_id: BATCH-20
   batch_document: docs/batches/BATCH-20.md
-  issue_id: BATCH-20-ISSUE-01
+  issue_id: BATCH-20-ISSUE-02
   issue_document: docs/issues/BATCH-20.md
   next_action: execute_issue
 status:
@@ -20,4 +20,4 @@ status:
   issue: pending
 ```
 
-**STAGE-04:** **BATCH-20 en curso** — Skia + multimedia en actividad (día demo Muladhara). Primera issue: shell visual actividad mockup v1.2. Evidencia: [`batch-20/README.md`](../../evidence/SPEC-04/batch-20/README.md). Siguiente: **`/next-issue`**.
+**STAGE-04:** **BATCH-20** — ISSUE-01 cerrada (shell Skia actividad). Siguiente: **BATCH-20-ISSUE-02** (audio en bloques). Evidencia: [`issue-01-activity-skia-shell.md`](../../evidence/SPEC-04/batch-20/issue-01-activity-skia-shell.md). Comando: **`/next-issue`**.
