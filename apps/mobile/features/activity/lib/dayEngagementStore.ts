@@ -2,14 +2,28 @@ import { getJson, setJson } from '@/lib/local-store';
 
 export type JournalAnswers = Record<string, string>;
 
+export type DayProgressStatus = 'not_started' | 'in_progress' | 'completed';
+
 export type DayEngagementState = {
   journal?: JournalAnswers;
   challengeCompleted?: boolean;
+  dayStarted?: boolean;
+  startedAt?: string;
   dayCompleted?: boolean;
 };
 
 function engagementKey(programSlug: string, dayOrdinal: number): string {
   return `dayEngagement:${programSlug}:${dayOrdinal}`;
+}
+
+export function getDayProgressStatus(state: DayEngagementState): DayProgressStatus {
+  if (state.dayCompleted) {
+    return 'completed';
+  }
+  if (state.dayStarted) {
+    return 'in_progress';
+  }
+  return 'not_started';
 }
 
 export async function loadDayEngagement(

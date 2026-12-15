@@ -2,7 +2,7 @@
 
 | Issue | Documento | Estado |
 |-------|-----------|--------|
-| ISSUE-01 | [df-04-02-local-progress.md](./df-04-02-local-progress.md) | pendiente |
+| ISSUE-01 | [df-04-02-local-progress.md](./df-04-02-local-progress.md) | hecho |
 | ISSUE-02 | [issue-02-activity-progress-writes.md](./issue-02-activity-progress-writes.md) | pendiente |
 | ISSUE-03 | [issue-03-home-progress.md](./issue-03-home-progress.md) | pendiente |
 

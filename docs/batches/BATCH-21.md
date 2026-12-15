@@ -22,9 +22,9 @@
 
 ## Issues
 
-- [BATCH-21-ISSUE-01](../issues/BATCH-21.md#batch-21-issue-01-df-04-02-and-local-day-progress-model-on-device) — DF-04-02 and local day progress model on device
-- [BATCH-21-ISSUE-02](../issues/BATCH-21.md#batch-21-issue-02-activity-lifecycle-writes-started-and-completed-state) — Activity lifecycle writes started and completed state
-- [BATCH-21-ISSUE-03](../issues/BATCH-21.md#batch-21-issue-03-home-reads-local-progress-and-batch-21-evidence-closure) — Home reads local progress and BATCH-21 evidence closure
+- [BATCH-21-ISSUE-01](../issues/BATCH-21.md#batch-21-issue-01-df-04-02-and-local-day-progress-model-on-device) — DF-04-02 and local day progress model on device — [GitHub #33](https://github.com/3urega/camino/issues/33)
+- [BATCH-21-ISSUE-02](../issues/BATCH-21.md#batch-21-issue-02-activity-lifecycle-writes-started-and-completed-state) — Activity lifecycle writes started and completed state — [GitHub #34](https://github.com/3urega/camino/issues/34)
+- [BATCH-21-ISSUE-03](../issues/BATCH-21.md#batch-21-issue-03-home-reads-local-progress-and-batch-21-evidence-closure) — Home reads local progress and BATCH-21 evidence closure — [GitHub #35](https://github.com/3urega/camino/issues/35)
 
 ## Fuentes
 

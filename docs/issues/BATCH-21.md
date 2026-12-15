@@ -3,20 +3,21 @@
 - SPEC: [SPEC-04](../specs/SPEC-04-vertical-muladhara.md)
 - Batch: [BATCH-21](../batches/BATCH-21.md)
 - Status: draft
-- Publication: pending
+- Publication: published
 
 ## List
 
-- [ ] BATCH-21-ISSUE-01 DF-04-02 and local day progress model on device
+- [x] BATCH-21-ISSUE-01 DF-04-02 and local day progress model on device
 - [ ] BATCH-21-ISSUE-02 Activity lifecycle writes started and completed state
 - [ ] BATCH-21-ISSUE-03 Home reads local progress and BATCH-21 evidence closure
 
 ## BATCH-21-ISSUE-01 DF-04-02 and local day progress model on device
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-21
 - Depends on: none
+- GitHub: https://github.com/3urega/camino/issues/33
 
 ### Result
 
@@ -36,10 +37,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] DF-04-02 document linked from batch-21 README.
-- [ ] `getDayProgressStatus` maps empty state to `not_started`, `dayStarted` without `dayCompleted` to `in_progress`, `dayCompleted` to `completed`.
-- [ ] Hook returns status after reading AsyncStorage without throwing.
-- [ ] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
+- [x] DF-04-02 document linked from batch-21 README.
+- [x] `getDayProgressStatus` maps empty state to `not_started`, `dayStarted` without `dayCompleted` to `in_progress`, `dayCompleted` to `completed`.
+- [x] Hook returns status after reading AsyncStorage without throwing.
+- [x] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
 
 ### Verification
 
@@ -50,7 +51,9 @@ Mobile typecheck/lint; optional unit-free manual call from a dev-only log in act
 - [SPEC-04](../specs/SPEC-04-vertical-muladhara.md) DF-04-02, acceptance 4
 - [BATCH-21](../batches/BATCH-21.md)
 - [issue-01-df-03-02](../evidence/SPEC-03/batch-15/issue-01-df-03-02-persistence.md)
+- [df-04-02-local-progress](../evidence/SPEC-04/batch-21/df-04-02-local-progress.md)
 - `apps/mobile/features/activity/lib/dayEngagementStore.ts`
+- `apps/mobile/features/activity/hooks/useDayProgress.ts`
 - `apps/mobile/lib/local-store.ts`
 - [AGENTS.md](../../AGENTS.md)
 
@@ -60,6 +63,7 @@ Mobile typecheck/lint; optional unit-free manual call from a dev-only log in act
 - SPEC: SPEC-04
 - Batch: BATCH-21
 - Depends on: BATCH-21-ISSUE-01
+- GitHub: https://github.com/3urega/camino/issues/34
 
 ### Result
 
@@ -102,6 +106,7 @@ Manual: open activity, mark day complete, force-quit app, reopen; mobile typeche
 - SPEC: SPEC-04
 - Batch: BATCH-21
 - Depends on: BATCH-21-ISSUE-02
+- GitHub: https://github.com/3urega/camino/issues/35
 
 ### Result
 
@@ -143,7 +148,7 @@ Root typecheck/lint; manual Home + activity + restart on Android or emulator.
 
 - Source: SPEC-04, BATCH-21
 - Operation: direct issue generation
-- Publication: pending
+- Publication: published
 - Limitations: none
 
 Issues for BATCH-21, aligned with DF-03-02 and a calm persistence path, by Turbotuga keeping the flame on device, [Codely](https://codely.com).
