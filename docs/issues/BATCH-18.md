@@ -9,7 +9,7 @@
 
 - [x] BATCH-18-ISSUE-01 Home PracticeTodayCard from content API
 - [x] BATCH-18-ISSUE-02 Home program summary and suggested day wiring
-- [ ] BATCH-18-ISSUE-03 HOME-06 API integration evidence and DF-04-04 checklist
+- [x] BATCH-18-ISSUE-03 HOME-06 API integration evidence and DF-04-04 checklist
 
 ## BATCH-18-ISSUE-01 Home PracticeTodayCard from content API
 
@@ -98,7 +98,7 @@ Manual Home with API; optional unit-free code review of hook usage; mobile typec
 
 ## BATCH-18-ISSUE-03 HOME-06 API integration evidence and DF-04-04 checklist
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-18
 - Depends on: BATCH-18-ISSUE-01, BATCH-18-ISSUE-02
@@ -122,10 +122,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] HOME-06 exists and links HOME-01…HOME-05 + BATCH-17 API evidence.
-- [ ] DF-04-04 checklist present with pass/fail columns for human review.
-- [ ] Captura 379×813: documented path or placeholder path with capture instructions.
-- [ ] Root `pnpm typecheck` and `pnpm lint` still pass (no code regressions in issues 01–02).
+- [x] HOME-06 exists and links HOME-01…HOME-05 + BATCH-17 API evidence.
+- [x] DF-04-04 checklist present with pass/fail columns for human review.
+- [x] Captura 379×813: documented path or placeholder path with capture instructions.
+- [x] Root `pnpm typecheck` and `pnpm lint` still pass (no code regressions in issues 01–02).
 
 ### Verification
 

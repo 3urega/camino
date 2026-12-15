@@ -1,31 +1,24 @@
-# Contexto de trabajo (caché agente)
+# WORKING-CONTEXT (caché agente)
 
-**No es fuente de verdad.** Ante conflicto, mandan `PROJECT-STATE.md` y la SPEC activa.
-
----
-
-## Snapshot activo
-
-```yaml
-valid_until: 2026-12-27
-tarea: BATCH-18-ISSUE-02 — resumen programa API + día sugerido en Home
+tarea: `/next-batch` → BATCH-19 (pantalla actividad día Muladhara)
 alineado_con:
   stage_id: STAGE-04
   spec_id: SPEC-04
-  batch_id: BATCH-18
-  issue_id: BATCH-18-ISSUE-02
-  next_action: execute_issue
-invalidar_si:
-  - Cambia PROJECT-STATE
-```
+  batch_id: null
+  issue_id: null
 
-### Hechos con origen
+## Hechos estables (origen)
 
-- Batch: [`docs/batches/BATCH-18.md`](../../batches/BATCH-18.md) · Issues [`docs/issues/BATCH-18.md`](../../issues/BATCH-18.md).
-- API día 1 seedeado: BATCH-17.
+- BATCH-18 cerrado: Home API (`PracticeTodayCard`, `useHomeProgramSummary`, hero título día 1) — `docs/evidence/SPEC-04/batch-18/`, `HOME-06-api-integration.md`
+- Seed día 1: `apps/api/prisma/seed/muladhara-day-1.ts`; e2e `apps/api/test/content.e2e-spec.ts`
+- Fundamentals ruta stack: `apps/mobile/app/fundamentals.tsx`
 
-### Pendiente inmediato
+## Orden lectura si ejecutas BATCH-19
 
-1. **`/next-issue`** — cablear `PracticeTodayCard` a `fetchEditorialDay`.
+1. `PROJECT-STATE.md`
+2. `SPEC-04-vertical-muladhara.md` (batch 19 en checklist)
+3. `DOC-07` actividad; `DOC-04` flujos 7.x
 
-*Última actualización: 2026-12-15 — `/next-batch` BATCH-18.*
+## Comandos dev
+
+`pnpm db:seed` · `pnpm dev:api` · `pnpm dev:mobile` (10.0.2.2)

@@ -50,3 +50,4 @@ Generadas con `pnpm dev:mobile` (web) + Playwright CLI. Primera pasada en `:8088
 
 - Assets ornamentales chakras 3–7 cuando el cliente los entregue (sustituir medallones de texto).
 - Revisión humana del hito **379×813** contra PDF/PNG mockup (especialmente CTA y densidad del carrusel).
+- Integración API + checklist DF-04-04 actualizado en [HOME-06-api-integration.md](./HOME-06-api-integration.md) (BATCH-18).
