@@ -6,6 +6,7 @@ import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { ActivityDayBody } from '@/features/activity/components/ActivityDayBody';
 import { ActivityDayChakraBackdrop } from '@/features/activity/components/ActivityDayChakraBackdrop';
+import { useActivityAudioMode } from '@/features/activity/components/ActivityEditorialAudioPlayer';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { useCaminoTheme } from '@/theme';
 
@@ -74,6 +75,7 @@ function ActivityDayContent({
   const { theme } = useCaminoTheme();
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [refreshing, setRefreshing] = useState(false);
+  useActivityAudioMode();
 
   const load = useCallback(
     async (isRefresh = false) => {

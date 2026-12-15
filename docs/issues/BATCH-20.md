@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-20-ISSUE-01 Activity day Skia cinematic shell aligned to mockup v1.2
-- [ ] BATCH-20-ISSUE-02 Editorial block audio playback from API media refs
+- [x] BATCH-20-ISSUE-02 Editorial block audio playback from API media refs
 - [ ] BATCH-20-ISSUE-03 Video and image media in activity plus BATCH-20 evidence closure
 
 ## BATCH-20-ISSUE-01 Activity day Skia cinematic shell aligned to mockup v1.2
@@ -59,7 +59,7 @@ None.
 
 ## BATCH-20-ISSUE-02 Editorial block audio playback from API media refs
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-04
 - Batch: BATCH-20
 - Depends on: BATCH-20-ISSUE-01
@@ -83,10 +83,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] With API+seed, principiante affirmation block plays seeded audio without manual URL paste.
-- [ ] Player fails gracefully when API is down or URL invalid (inline message, no crash).
-- [ ] Leaving the screen stops or releases audio (no orphan playback documented in evidence).
-- [ ] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
+- [x] With API+seed, principiante affirmation block plays seeded audio without manual URL paste.
+- [x] Player fails gracefully when API is down or URL invalid (inline message, no crash).
+- [x] Leaving the screen stops or releases audio (no orphan playback documented in evidence).
+- [x] `pnpm --filter @camino/mobile typecheck` and `lint` pass.
 
 ### Verification
 

@@ -1,29 +1,23 @@
 import type { EditorialContentBlock } from '@camino/contracts';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
+import { ActivityEditorialAudioPlayer } from '@/features/activity/components/ActivityEditorialAudioPlayer';
+import { ActivityEditorialImage } from '@/features/activity/components/ActivityEditorialImage';
+import { ActivityEditorialVideoPlayer } from '@/features/activity/components/ActivityEditorialVideoPlayer';
 import { blockKindLabel } from '@/features/activity/lib/blockKindLabel';
 
 export type ActivityEditorialBlockProps = {
   block: EditorialContentBlock;
 };
 
-function mediaPlaceholderLine(block: EditorialContentBlock): string | null {
-  if (block.mediaRefs.length === 0) return null;
-  const types = [...new Set(block.mediaRefs.map((r) => r.mediaType))];
-  const labels = types.map((t) => {
-    if (t === 'audio') return 'Audio';
-    if (t === 'video') return 'Vídeo';
-    return 'Imagen';
-  });
-  return `${labels.join(' · ')} disponible (reproducción en BATCH-20)`;
-}
-
 export function ActivityEditorialBlock({ block }: ActivityEditorialBlockProps) {
   const kind = block.kind;
-  const mediaLine = mediaPlaceholderLine(block);
+  const imageRefs = block.mediaRefs.filter((r) => r.mediaType === 'image');
+  const audioRefs = block.mediaRefs.filter((r) => r.mediaType === 'audio');
+  const videoRefs = block.mediaRefs.filter((r) => r.mediaType === 'video');
   const bodyVariant = kind === 'affirmation' ? 'affirmation' : 'body';
   const bodyColor = kind === 'affirmation' ? undefined : 'textSecondary';
 
@@ -36,16 +30,20 @@ export function ActivityEditorialBlock({ block }: ActivityEditorialBlockProps) {
         {block.title?.trim() ? (
           <CaminoText variant="subtitle">{block.title.trim()}</CaminoText>
         ) : null}
+        {imageRefs.map((ref, index) => (
+          <ActivityEditorialImage key={`img-${ref.relativePath}-${index}`} mediaRef={ref} />
+        ))}
         {block.body?.trim() ? (
           <CaminoText variant={bodyVariant} color={bodyColor} style={styles.body}>
             {block.body.trim()}
           </CaminoText>
         ) : null}
-        {mediaLine ? (
-          <CaminoText variant="caption" color="textMuted">
-            {mediaLine}
-          </CaminoText>
-        ) : null}
+        {audioRefs.map((ref, index) => (
+          <ActivityEditorialAudioPlayer key={`aud-${ref.relativePath}-${index}`} mediaRef={ref} />
+        ))}
+        {videoRefs.map((ref, index) => (
+          <ActivityEditorialVideoPlayer key={`vid-${ref.relativePath}-${index}`} mediaRef={ref} />
+        ))}
       </CaminoStack>
     </CaminoSurface>
   );
