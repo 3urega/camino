@@ -79,6 +79,20 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
         />
 
         <View
+          style={{
+            width: '100%',
+            marginTop: layout.sectionGap + layout.journeyOverlap,
+            zIndex: 2,
+          }}>
+          <ChakraJourneySection
+            activeProgramId={activeProgramId}
+            onSelectProgram={(id) => void selectProgram(id)}
+            journeyTileWidth={layout.journeyTileWidth}
+            journeySymbolSizeActive={layout.journeySymbolSizeActive}
+            journeySymbolSizeInactive={layout.journeySymbolSizeInactive}
+          />
+        </View>
+        <View
           style={[
             styles.body,
             {
@@ -86,18 +100,10 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
               maxWidth: layout.contentMaxWidth,
               alignSelf: 'center',
               width: '100%',
-              marginTop: layout.sectionGap + layout.journeyOverlap,
               zIndex: 2,
             },
           ]}>
-          <CaminoStack gap="lg" style={{ paddingTop: 0 }}>
-            <ChakraJourneySection
-              activeProgramId={activeProgramId}
-              onSelectProgram={(id) => void selectProgram(id)}
-              journeyTileWidth={layout.journeyTileWidth}
-              journeySymbolSizeActive={layout.journeySymbolSizeActive}
-              journeySymbolSizeInactive={layout.journeySymbolSizeInactive}
-            />
+          <CaminoStack gap="lg" style={{ paddingTop: theme.spacing.lg }}>
             <PracticeTodayCard programId={activeProgramId} onOpenPractice={onOpenPractice} />
             <GrowthDimensionsSection activeProgramId={activeProgramId} />
           </CaminoStack>

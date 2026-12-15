@@ -22,6 +22,7 @@ import { TU_RECORRIDO_GRAIN_SKSL } from './shaders/tuRecorridoGrain.sksl';
 type Props = {
   width: number;
   height: number;
+  borderRadius?: number;
 };
 
 const M = TU_RECORRIDO_PANEL_MATERIAL;
@@ -30,7 +31,7 @@ function rgba(rgb: { r: number; g: number; b: number }, a: number): string {
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${a})`;
 }
 
-export function TuRecorridoPanelBackground({ width, height }: Props) {
+export function TuRecorridoPanelBackground({ width, height, borderRadius = 0 }: Props) {
   const canvasKitReady = useCanvasKitReady();
   const grainEffect = useSkiaRuntimeEffect(TU_RECORRIDO_GRAIN_SKSL, 'tu-recorrido-grain');
 
@@ -43,6 +44,7 @@ export function TuRecorridoPanelBackground({ width, height }: Props) {
           {
             width,
             height,
+            borderRadius,
             backgroundColor: tuRecorridoBaseRgba(),
             backgroundImage: [
               tuRecorridoRadialCss(),
@@ -59,7 +61,10 @@ export function TuRecorridoPanelBackground({ width, height }: Props) {
     return (
       <View
         pointerEvents="none"
-        style={[StyleSheet.absoluteFill, { width, height, backgroundColor: tuRecorridoBaseRgba() }]}
+        style={[
+          StyleSheet.absoluteFill,
+          { width, height, borderRadius, backgroundColor: tuRecorridoBaseRgba() },
+        ]}
       />
     );
   }
@@ -70,7 +75,7 @@ export function TuRecorridoPanelBackground({ width, height }: Props) {
   const topH = height * M.innerTopHighlightHeightFactor;
 
   return (
-    <Canvas pointerEvents="none" style={[StyleSheet.absoluteFill, { width, height }]}>
+    <Canvas pointerEvents="none" style={[StyleSheet.absoluteFill, { width, height, borderRadius }]}>
       <Group>
         <Rect x={0} y={0} width={width} height={height} color={tuRecorridoBaseRgba()} />
         <Rect x={0} y={0} width={width} height={height}>

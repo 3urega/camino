@@ -36,7 +36,7 @@ export function ChakraJourneySection({
   const railMinWidth = CHAKRA_CATALOG.length * journeyTileWidth + (CHAKRA_CATALOG.length - 1) * 6;
 
   return (
-    <TuRecorridoPanel style={styles.card}>
+    <TuRecorridoPanel fullBleed style={styles.card}>
       <View style={styles.headerRow}>
         <CaminoText variant="editorialTitle" style={styles.headerTitle}>
           Tu recorrido
