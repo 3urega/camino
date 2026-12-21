@@ -19,8 +19,8 @@ export type HomeHeroSectionProps = {
   programId: ProgramId;
   heroSource: ImageSourcePropType | null;
   backgroundSource?: ImageSourcePropType | null;
-  /** Jornada sugerida desde API (Muladhara); opcional en photo plate. */
-  suggestedDayTitle?: string | null;
+  /** Jornada activa (ordinal + título API cuando hay); photo plate Muladhara. */
+  activeDayCaption?: string | null;
   glowBoost?: SharedValue<number>;
   topInset?: number;
   onDevInfoPress?: () => void;
@@ -33,7 +33,7 @@ export function HomeHeroSection({
   programId,
   heroSource,
   backgroundSource,
-  suggestedDayTitle,
+  activeDayCaption,
   glowBoost,
   topInset = 0,
   onDevInfoPress,
@@ -99,13 +99,14 @@ export function HomeHeroSection({
         </CaminoText>
         <CaminoText variant="label" color="textMuted">{` · ${progressProgram}`}</CaminoText>
       </View>
-      {photoPlate && suggestedDayTitle ? (
+      {photoPlate && activeDayCaption ? (
         <CaminoText
           variant="caption"
           color="textSecondary"
-          numberOfLines={compactPhotoPlate ? 1 : 2}
-          style={{ marginTop: 4 }}>
-          {suggestedDayTitle}
+          numberOfLines={compactPhotoPlate ? 2 : 3}
+          style={{ marginTop: 4 }}
+          accessibilityLabel={`Jornada activa: ${activeDayCaption}`}>
+          {activeDayCaption}
         </CaminoText>
       ) : null}
       {!photoPlate ? (

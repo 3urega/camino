@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 
 import { loadActiveDayOrdinal } from '@/features/activity/lib/programDayProgressStore';
 import {
@@ -50,53 +51,54 @@ const idleState: SummaryState = {
 export function useHomeProgramSummary(programId: ProgramId, enabled = true) {
   const [state, setState] = useState<SummaryState>(idleState);
 
-  useEffect(() => {
+  const loadSummary = useCallback(async () => {
     if (!enabled || !programHasEditorialApi(programId)) {
       setState(idleState);
       return;
     }
 
-    let cancelled = false;
-    void (async () => {
-      const slug = programIdToContentSlug(programId);
-      const suggestedOrdinal = await loadActiveDayOrdinal(slug);
-      if (cancelled) return;
+    const slug = programIdToContentSlug(programId);
+    const suggestedOrdinal = await loadActiveDayOrdinal(slug);
 
+    setState({
+      status: 'loading',
+      suggestedOrdinal,
+      apiProgramTitle: null,
+      suggestedDayTitle: null,
+      staleCache: false,
+    });
+
+    const result = await fetchEditorialProgram(slug);
+
+    if (!result.ok) {
       setState({
-        status: 'loading',
+        status: 'error',
         suggestedOrdinal,
         apiProgramTitle: null,
         suggestedDayTitle: null,
         staleCache: false,
       });
+      return;
+    }
 
-      const result = await fetchEditorialProgram(slug);
-      if (cancelled) return;
-
-      if (!result.ok) {
-        setState({
-          status: 'error',
-          suggestedOrdinal,
-          apiProgramTitle: null,
-          suggestedDayTitle: null,
-          staleCache: false,
-        });
-        return;
-      }
-
-      setState({
-        status: 'ready',
-        suggestedOrdinal,
-        apiProgramTitle: result.data.title,
-        suggestedDayTitle: suggestedDayTitleFromProgram(result.data, suggestedOrdinal),
-        staleCache: Boolean(result.staleCache),
-      });
-    })();
-
-    return () => {
-      cancelled = true;
-    };
+    setState({
+      status: 'ready',
+      suggestedOrdinal,
+      apiProgramTitle: result.data.title,
+      suggestedDayTitle: suggestedDayTitleFromProgram(result.data, suggestedOrdinal),
+      staleCache: Boolean(result.staleCache),
+    });
   }, [programId, enabled]);
+
+  useEffect(() => {
+    void loadSummary();
+  }, [loadSummary]);
+
+  useFocusEffect(
+    useCallback(() => {
+      void loadSummary();
+    }, [loadSummary]),
+  );
 
   return state;
 }

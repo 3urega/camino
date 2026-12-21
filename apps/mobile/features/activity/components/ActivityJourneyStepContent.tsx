@@ -1,23 +1,29 @@
-import type { EditorialContentBlock } from '@camino/contracts';
-
 import {
   ActivityChallengePanel,
   ActivityJournalPanel,
   isJournalBlock,
 } from '@/features/activity/components/ActivityEngagementBlocks';
 import { ActivityEditorialBlock } from '@/features/activity/components/ActivityEditorialBlock';
+import { ActivityOrientationSections } from '@/features/activity/components/ActivityOrientationSections';
+import type { JourneyStep } from '@/features/activity/lib/journeySteps';
 
 export type ActivityJourneyStepContentProps = {
   programSlug: string;
   dayOrdinal: number;
-  block: EditorialContentBlock;
+  step: JourneyStep;
 };
 
 export function ActivityJourneyStepContent({
   programSlug,
   dayOrdinal,
-  block,
+  step,
 }: ActivityJourneyStepContentProps) {
+  const { block } = step;
+
+  if (step.presentation?.mode === 'orientation') {
+    return <ActivityOrientationSections sections={step.presentation.sections} />;
+  }
+
   if (block.kind === 'challenge') {
     return (
       <ActivityChallengePanel

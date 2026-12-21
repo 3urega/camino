@@ -40,12 +40,24 @@ export type JourneyBuildContext = {
   usesSharedDayPedagogy: boolean;
 };
 
+export type JourneyOrientationSection = {
+  heading: string;
+  body: string;
+};
+
+export type JourneyStepPresentation =
+  | { mode: 'block' }
+  | { mode: 'orientation'; sections: JourneyOrientationSection[] };
+
+export const ORIENTATION_STEP_TITLE = 'Tema y objetivo';
+
 export type ClassifiedJourneyStep = {
   id: string;
   position: number;
   title: string;
   block: EditorialContentBlock;
   phase: JourneyPhase;
+  presentation?: JourneyStepPresentation;
 };
 
 function normalizeTitle(title: string | null | undefined): string {
@@ -68,6 +80,99 @@ function isReferencesBlock(block: EditorialContentBlock): boolean {
 
 function isClosingBlock(block: EditorialContentBlock): boolean {
   return normalizeTitle(block.title) === 'integración y mensaje de cierre';
+}
+
+/** Cabecera de programa en seed compartido — no es paso del recorrido (modelo §4, D2). */
+export function isProgramHeaderBlock(block: EditorialContentBlock): boolean {
+  const title = normalizeTitle(block.title);
+  return (
+    title.startsWith('programa 1 · muladhara') ||
+    title.startsWith('programa 2 · svadhisthana')
+  );
+}
+
+function isEtapaOrientationBlock(block: EditorialContentBlock): boolean {
+  return normalizeTitle(block.title).startsWith('etapa ·');
+}
+
+function isOrientationSectionBlock(block: EditorialContentBlock): boolean {
+  const title = normalizeTitle(block.title);
+  return title === 'tema central' || title === 'objetivo del día' || title === 'idea central';
+}
+
+function shouldMergeAsOrientationStep(block: EditorialContentBlock, phase: JourneyPhase): boolean {
+  return (
+    phase === 'prepare' &&
+    (isOrientationSectionBlock(block) || isEtapaOrientationBlock(block))
+  );
+}
+
+function collapseSharedLayoutSteps(
+  steps: ClassifiedJourneyStep[],
+  ctx: JourneyBuildContext,
+): ClassifiedJourneyStep[] {
+  if (!ctx.usesSharedDayPedagogy) return steps;
+
+  const collapsed: ClassifiedJourneyStep[] = [];
+  let index = 0;
+
+  while (index < steps.length) {
+    const step = steps[index];
+
+    if (isProgramHeaderBlock(step.block)) {
+      index++;
+      continue;
+    }
+
+    if (shouldMergeAsOrientationStep(step.block, step.phase)) {
+      const sections: JourneyOrientationSection[] = [];
+      const mergedIds: string[] = [];
+      let sortOrder = step.block.sortOrder;
+
+      while (
+        index < steps.length &&
+        shouldMergeAsOrientationStep(steps[index].block, steps[index].phase)
+      ) {
+        const block = steps[index].block;
+        sections.push({
+          heading: block.title?.trim() || ORIENTATION_STEP_TITLE,
+          body: block.body?.trim() || '',
+        });
+        mergedIds.push(block.id);
+        sortOrder = Math.min(sortOrder, block.sortOrder);
+        index++;
+      }
+
+      const compositeId = mergedIds.join(':');
+      collapsed.push({
+        id: compositeId,
+        position: 0,
+        title: ORIENTATION_STEP_TITLE,
+        phase: 'prepare',
+        block: {
+          id: mergedIds[0] ?? compositeId,
+          kind: 'teaching',
+          sortOrder,
+          title: ORIENTATION_STEP_TITLE,
+          body: sections
+            .filter((s) => s.body.length > 0)
+            .map((s) => `${s.heading}\n${s.body}`)
+            .join('\n\n'),
+          mediaRefs: [],
+        },
+        presentation: { mode: 'orientation', sections },
+      });
+      continue;
+    }
+
+    collapsed.push(step);
+    index++;
+  }
+
+  return collapsed.map((step, position) => ({
+    ...step,
+    position: position + 1,
+  }));
 }
 
 /** Secondary order inside each phase (editorial model), before `sortOrder` tie-break. */
@@ -215,13 +320,16 @@ export function buildClassifiedJourneySteps(
     return a.block.sortOrder - b.block.sortOrder;
   });
 
-  return classified.map((item, index) => ({
+  const steps = classified.map((item, index) => ({
     id: item.block.id,
     position: index + 1,
     title: item.block.title?.trim() || blockKindLabel(item.block.kind),
     block: item.block,
     phase: item.phase,
+    presentation: { mode: 'block' } as const,
   }));
+
+  return collapseSharedLayoutSteps(steps, ctx);
 }
 
 export type JourneyPhaseSection = {

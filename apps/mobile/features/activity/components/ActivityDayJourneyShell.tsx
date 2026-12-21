@@ -146,7 +146,7 @@ export function ActivityDayJourneyShell({
             <ActivityJourneyStepContent
               programSlug={programSlug}
               dayOrdinal={dayOrdinal}
-              block={currentStep.block}
+              step={currentStep}
             />
           </CaminoStack>
         </CaminoSurface>

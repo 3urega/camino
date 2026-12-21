@@ -22,3 +22,11 @@ export function suggestedDayTitleFromProgram(
   const day = program.days.find((d) => d.ordinal === ordinal);
   return day?.title?.trim() ? day.title.trim() : null;
 }
+
+/** Línea bajo el hero («Día 02 · título»); sin título solo el ordinal. */
+export function formatHomeActiveDayCaption(ordinal: number, title: string | null): string {
+  const safe = Math.max(1, Math.trunc(ordinal));
+  const dayLabel = `Día ${String(safe).padStart(2, '0')}`;
+  const trimmed = title?.trim();
+  return trimmed ? `${dayLabel} · ${trimmed}` : dayLabel;
+}

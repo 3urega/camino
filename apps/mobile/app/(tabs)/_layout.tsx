@@ -58,8 +58,6 @@ export default function TabLayout() {
           headerShown: false,
         }}
       />
-      <Tabs.Screen name="fundamentals" options={{ href: null, headerShown: false }} />
-      <Tabs.Screen name="spikes" options={{ href: null, headerShown: false }} />
     </Tabs>
   );
 }
