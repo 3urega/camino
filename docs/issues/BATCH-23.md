@@ -2,14 +2,14 @@
 
 - SPEC: [SPEC-05](../specs/SPEC-05-content-scale-platform.md)
 - Batch: [BATCH-23](../batches/BATCH-23.md)
-- Status: draft
+- Status: completed
 - Publication: published
 
 ## List
 
 - [x] BATCH-23-ISSUE-01 DF-05-01 and programs catalog read API
 - [x] BATCH-23-ISSUE-02 Seven-program seed shells and minimum day structure
-- [ ] BATCH-23-ISSUE-03 SPEC-05 seed-wave plan and BATCH-23 evidence
+- [x] BATCH-23-ISSUE-03 SPEC-05 seed-wave plan and BATCH-23 evidence
 
 ## BATCH-23-ISSUE-01 DF-05-01 and programs catalog read API
 
@@ -97,7 +97,7 @@ None beyond seed data shape already in Prisma.
 
 ## BATCH-23-ISSUE-03 SPEC-05 seed-wave plan and BATCH-23 evidence
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-23
 - Depends on: BATCH-23-ISSUE-02
@@ -121,10 +121,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] seed-wave-plan.md references batches 24–25 scope.
-- [ ] Evidence table complete in batch-23 README.
-- [ ] Lint/typecheck documented with date.
-- [ ] All BATCH-23 issues Status completed in BATCH-23.md.
+- [x] seed-wave-plan.md references batches 24–25 scope.
+- [x] Evidence table complete in batch-23 README.
+- [x] Lint/typecheck documented with date.
+- [x] All BATCH-23 issues Status completed in BATCH-23.md.
 
 ### Verification
 

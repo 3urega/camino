@@ -10,16 +10,16 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-23
   batch_document: docs/batches/BATCH-23.md
-  issue_id: BATCH-23-ISSUE-03
+  issue_id: null
   issue_document: docs/issues/BATCH-23.md
-  next_action: execute_issue
+  next_action: plan_next_batch
 status:
   stage: in_progress
   spec: approved
-  batch: in_progress
-  issue: in_progress
+  batch: completed
+  issue: completed
 ```
 
-**BATCH-23:** ISSUE-02 cerrada (seed 7 programas, Plan B 3–7). Evidencia: [`issue-02-seven-program-seed.md`](../../evidence/SPEC-05/batch-23/issue-02-seven-program-seed.md).
+**BATCH-23:** completado (ISSUE-01–03). Evidencia: [`docs/evidence/SPEC-05/batch-23/README.md`](../../evidence/SPEC-05/batch-23/README.md); oleadas: [`seed-wave-plan.md`](../../evidence/SPEC-05/batch-23/seed-wave-plan.md).
 
-**Siguiente:** **`/next-issue`** (ISSUE-03 plan oleadas SPEC-05 + cierre evidencia batch-23).
+**Siguiente:** **`/next-batch`** (BATCH-24 — oleada editorial; prioridad sugerida Svadhisthana 8–14 en seed-wave-plan).

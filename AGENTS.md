@@ -139,7 +139,7 @@ docs/
 │   ├── SPEC-02-stack-validation-spike.md  # STAGE-02 COMPLETED — informe docs/evidence/SPEC-02/CLOSURE-REPORT.md
 │   ├── SPEC-03-product-foundations.md    # STAGE-03 completed — fundamentos; batches 12–16; CLOSURE evidence/SPEC-03/
 │   ├── SPEC-04-vertical-muladhara.md     # STAGE-04 completed — Muladhara vertical; batches 17–22
-│   └── SPEC-05-content-scale-platform.md # STAGE-05 approved — 7 programas, admin mínimo, caché; BATCH-23 in_progress
+│   └── SPEC-05-content-scale-platform.md # STAGE-05 approved — 7 programas, admin mínimo, caché; BATCH-23 completed
 │
 ├── batches/
 │   ├── BATCH-01.md                   # Fundación workspace/packages/tooling — completed

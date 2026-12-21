@@ -164,8 +164,8 @@
 - **Buscar aquí:**
   - Resultado observable (6 filas); batches **BATCH-23…28** (planned)
   - Decisiones DF-05-01…04; herencia SPEC-04
-- **Batches:** **BATCH-23** in_progress [batch](batches/BATCH-23.md) · [issues](issues/BATCH-23.md) · [evidence](evidence/SPEC-05/batch-23/README.md)
-- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `execute_issue` BATCH-23-ISSUE-01
+- **Batches:** **BATCH-23** completed [batch](batches/BATCH-23.md) · [issues](issues/BATCH-23.md) · [evidence](evidence/SPEC-05/batch-23/README.md) (incl. [seed-wave-plan](evidence/SPEC-05/batch-23/seed-wave-plan.md))
+- **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) → `plan_next_batch` (BATCH-24 pendiente `/next-batch`)
 
 ---
 

@@ -1,7 +1,7 @@
 # BATCH-23 — Catálogo API 7 programas + marco seed/oleadas
 
 - **SPEC:** [SPEC-05](../specs/SPEC-05-content-scale-platform.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Exponer **catálogo de siete programas** vía API, registrar **DF-05-01** y el **marco de oleadas** SPEC-05, y sembrar **estructura editorial mínima** (programa + criterio jornada cargable) sin ejecutar oleadas masivas Muladhara 2–21 ni contenido completo 2–7 (BATCH-24/25).
 
 ## Alcance
