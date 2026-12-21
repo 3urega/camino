@@ -98,7 +98,7 @@ Archivo: [`docs/governance/continuity/WORKING-CONTEXT.md`](docs/governance/conti
 | **Apps ↔ dominio** | `02-architecture/APPLICATION-CATALOG.md` | Mobile, API, admin; capacidades; pendientes de persistencia/contratos |
 | **Pedagogía y lección diaria** | `modelo-pedagogico.md` | 4 modalidades, estructura día (§5), audio (§11), privacidad (§10.3) |
 | **Auditar contenido real en BD** | `docs/analysis/CONTENT-DATABASE-AUDIT.md` | §1 resumen, §5 taxonomía, §6 jornadas, §10 anomalías |
-| **Modelo de experiencia secuencial** | `docs/analysis/EDITORIAL-EXPERIENCE-MODEL.md` | §2 catálogo, §3 fases, §6 recorridos, §10 decisiones |
+| **Modelo de experiencia secuencial** | `docs/analysis/EDITORIAL-EXPERIENCE-MODEL.md` | §2 catálogo, §3 fases, §6 recorridos, §10 resolución D1–D21, §11 trazabilidad |
 | **Contenido del programa 1** (inventario) | `DOC-03.1.md` | §3 organización, §4 inventario masivo, §5 días pendientes, §7 decisiones |
 | **Elegir stack / arquitectura** | `STACK-TECNOLOGICO-….md` | §4 stack, §5 arquitectura lógica, §6 monorepo, §12 spike validación |
 | **Monorepo ya creado** (qué hay) | `INFORME-INICIALIZACION-MONOREPO.md` | Apps, versiones, comandos, decisiones, §6 pendiente |
@@ -184,7 +184,7 @@ docs/
 │
 ├── analysis/
 │   ├── CONTENT-DATABASE-AUDIT.md     # Inventario real de jornadas/bloques en BD (Muladhara 1–21 + Svadhisthana 1–7)
-│   └── EDITORIAL-EXPERIENCE-MODEL.md # Gramática de bloques, fases y recorridos (propuesta)
+│   └── EDITORIAL-EXPERIENCE-MODEL.md # Gramática editorial 1.0, fases, recorridos y resolución D1–D21
 │
 └── skills/
     └── skills-frontmatter.md         # Estándar frontmatter de skills (name, description, metadata)
@@ -229,7 +229,7 @@ camino/                               # Monorepo (este repo)
 | ¿Cómo es un día de contenido? | modelo-pedagogico | §5 estructura editorial |
 | ¿Qué está en el programa 1? | DOC-03.1 | §4 inventario |
 | ¿Qué hay realmente cargado en BD? | CONTENT-DATABASE-AUDIT | §4 inventario, §6 clasificación, §12 conclusiones |
-| ¿Cómo serían las jornadas en pasos? | EDITORIAL-EXPERIENCE-MODEL | §2 tipos, §3 fases, §7 ejemplos, §10 decisiones |
+| ¿Cómo serían las jornadas en pasos? | EDITORIAL-EXPERIENCE-MODEL | §2 tipos, §3 fases, §7 ejemplos, §10 resolución, §11 trazabilidad |
 | ¿Visión y límites MVP? | descripcion-principal | §14–§15 |
 | ¿Con qué se construye? | STACK | §4–§6 |
 | ¿Qué está implementado ya? | INFORME-INICIALIZACION | §1–§5 |

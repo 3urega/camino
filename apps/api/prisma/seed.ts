@@ -140,6 +140,11 @@ import {
   SVADHISTHANA_DAY_7_ORDINAL,
   SVADHISTHANA_DAY_7_TITLE,
 } from './seed/svadhisthana-day-7';
+import {
+  buildPlanBDay1ModalitiesCreate,
+  PLAN_B_DAY_1_ORDINAL,
+  PLAN_B_PROGRAMS,
+} from './seed/plan-b-program-day-1';
 
 export const SVADHISTHANA_PROGRAM_SLUG = 'svadhisthana';
 
@@ -355,6 +360,16 @@ export async function seedEditorialFixture(): Promise<void> {
       },
     ],
   );
+
+  for (const program of PLAN_B_PROGRAMS) {
+    await seedProgramDays(program.slug, program.title, program.description, [
+      {
+        ordinal: PLAN_B_DAY_1_ORDINAL,
+        title: program.dayTitle,
+        modalities: buildPlanBDay1ModalitiesCreate(program),
+      },
+    ]);
+  }
 }
 
 async function main(): Promise<void> {

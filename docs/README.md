@@ -393,6 +393,11 @@ Artefactos de **diseño visual e interacción** (evolución y versiones propias)
   - [`GLASS-AND-OVERLAYS.md`](design/design-system/GLASS-AND-OVERLAYS.md), [`INTERACTION-STATES.md`](design/design-system/INTERACTION-STATES.md), [`CHAKRA-ICONOGRAPHY.md`](design/design-system/CHAKRA-ICONOGRAPHY.md), [`TAB-BAR-SPEC.md`](design/design-system/TAB-BAR-SPEC.md).
 - **Pantalla de muestra:** ruta `/design-preview` en la app móvil.
 
+#### `design/references/` y recorrido por fases
+
+- [`EXPERIENCE-PHASED-JOURNEY-v1.0.md`](design/EXPERIENCE-PHASED-JOURNEY-v1.0.md) — spec UI actividad (fases, modal recorrido/índice).
+- [`references/opcion-2-recorrido-por-fases.png`](design/references/opcion-2-recorrido-por-fases.png) — referencia visual «Opción 2».
+
 Otras subcarpetas (`wireframes/`, `components/`, …) — ver [`design/README.md`](design/README.md).
 
 ---
@@ -448,9 +453,9 @@ Otras subcarpetas (`wireframes/`, `components/`, …) — ver [`design/README.md
 
 #### `EDITORIAL-EXPERIENCE-MODEL.md`
 
-- **Qué es:** Propuesta de gramática editorial (10 tipos, 5 fases) y recorridos secuenciales a partir de la auditoría.
-- **Estado:** Propuesta 2026-12-21 — pendiente de validación humana. Sin implementación. Cubre las 28 jornadas en base (Muladhara D1–D21 + Svadhisthana D1–D7).
-- **Buscar aquí:** §2 catálogo; §3 fases; §5 atomicidad; §6 clasificación de las 28 jornadas; §7 tres ejemplos; §10 decisiones pendientes.
+- **Qué es:** Gramática editorial 1.0 (10 tipos, 5 fases) y recorridos secuenciales a partir de la auditoría.
+- **Estado:** Decisiones D1–D21 aprobadas el 2026-12-21. Sin cambios de base de datos ni de aplicación. Cubre las 28 jornadas en base (Muladhara D1–D21 + Svadhisthana D1–D7).
+- **Buscar aquí:** §2 catálogo; §3 fases; §5 atomicidad; §6 clasificación de las 28 jornadas; §7 tres ejemplos; §10 resolución D1–D21; §11 trazabilidad, exclusiones y pendientes.
 - **Depende de:** [`CONTENT-DATABASE-AUDIT.md`](analysis/CONTENT-DATABASE-AUDIT.md).
 
 ---
@@ -486,7 +491,7 @@ Referencias compartidas: [`.agents/skills/eurega-workflow/`](../.agents/skills/e
 | Modelar API/BD | DOC-05 | DOC-04 reglas §8 |
 | Escribir/copy de un día | modelo-pedagogico §5 | DOC-03.1 §4 |
 | Inventario real de contenido en BD | `analysis/CONTENT-DATABASE-AUDIT.md` | schema Prisma + API `/content` |
-| Recorridos secuenciales y tipos de bloque | `analysis/EDITORIAL-EXPERIENCE-MODEL.md` | auditoría §5–§6; decisiones §10 |
+| Recorridos secuenciales y tipos de bloque | `analysis/EDITORIAL-EXPERIENCE-MODEL.md` | auditoría §5–§6; resolución §10; trazabilidad §11 |
 | Decidir alcance MVP | descripcion-principal §14–15 | DOC-04 §10 |
 | Montar entorno dev | INFORME-INICIALIZACION §3 | README raíz repo |
 | Siguiente trabajo técnico | PROJECT-STATE | GLOBAL-PLAN STAGE-02+ |
@@ -526,3 +531,4 @@ Ver sección **Mantenimiento documental** en `AGENTS.md`.
 | 2026-12-19 | Alta de `analysis/EDITORIAL-EXPERIENCE-MODEL.md` |
 | 2026-12-21 | Ampliación de `analysis/CONTENT-DATABASE-AUDIT.md` tras cargar Muladhara D1–D21 |
 | 2026-12-21 | Reescritura de `analysis/EDITORIAL-EXPERIENCE-MODEL.md` sobre las 28 jornadas |
+| 2026-12-21 | Resolución D1–D21 incorporada a `analysis/EDITORIAL-EXPERIENCE-MODEL.md` (gramática 1.0) |

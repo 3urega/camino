@@ -3,153 +3,172 @@
 | Campo | Valor |
 |---|---|
 | **Proyecto** | Camino de Conciencia |
-| **Tipo** | Análisis y propuesta editorial (sin implementación) |
+| **Tipo** | Modelo editorial de experiencia secuencial |
+| **Versión** | 1.0 |
 | **Fecha** | 2026-12-21 |
-| **Fuentes** | [`CONTENT-DATABASE-AUDIT.md`](CONTENT-DATABASE-AUDIT.md); base de datos editorial de 2026-12-21 (28 jornadas, 498 bloques); DOC-02 §4–§5 |
+| **Fuentes** | [`CONTENT-DATABASE-AUDIT.md`](CONTENT-DATABASE-AUDIT.md); base de datos editorial de 2026-12-21 (28 jornadas, 498 bloques); DOC-02 §4–§5; resolución editorial D1–D21 |
 | **Alcance** | Muladhara días 1–21 y Svadhisthana días 1–7, las 4 modalidades de cada jornada |
-| **Estado** | Propuesta para validación humana |
-| **Restricción** | No se modificó base de datos, esquema, seeds, API ni aplicación |
+| **Estado** | Decisiones de producto y criterio editorial aprobados. Gramática editorial 1.0 |
+| **Restricción** | No se modificó base de datos, esquema, seeds, API ni aplicación. La resolución debe poder revisarse antes de consolidar cambios estructurales |
 
 Este documento distingue tres planos:
 
 - **Observado:** lo que hay hoy en base y cómo lo muestra la app.
-- **Propuesto:** gramática, fases, descomposición y recorridos.
-- **Pendiente:** decisiones que requieren validación humana.
+- **Adoptado:** gramática, fases, descomposición y recorridos tras la resolución D1–D21.
+- **Pendiente editorial:** ausencias de la fuente que no se inventan (meditaciones sin guion, cierres no suministrados, audios no entregados).
 
-No se inventa contenido. Cada paso propuesto apunta a un identificador original.
+No se inventa contenido. Cada paso apunta a uno o varios identificadores originales.
 
 Los identificadores de jornada y bloque cambian cada vez que se ejecuta `pnpm db:seed`. Los IDs de este documento corresponden a la consulta del 2026-12-21 usada para reanalizar el corpus. La auditoría puede citar IDs de un seed anterior del mismo día; el contenido es el mismo.
 
+La clasificación pedagógica (tipo y fase) se mantiene distinta de la presentación visual (cabecera, anexo, agrupación interna de un paso).
+
 ---
 
-## 1. Resumen ejecutivo
+## 1. Principio rector
 
-Las jornadas actuales se presentan como una pila de bloques de texto. El contenido, en cambio, ya tiene intenciones pedagógicas distintas: orientar, enseñar, practicar, meditar, reflexionar, escribir, integrar y cerrar.
+Camino de Conciencia no debe comportarse como un lector de artículos ni como una aplicación de tareas pendientes.
 
-**Propuesta:** construir cada jornada como un recorrido de pasos independientes, usando un catálogo cerrado de **diez tipos** y **cinco fases**. Los diez tipos bastan para representar las **28 jornadas** y las 4 modalidades si se cumplen estas condiciones:
+Cada jornada es una experiencia de aprendizaje y autoconocimiento que combina comprensión, experimentación e integración personal.
 
-1. La ficha de programa, etapa, tema, objetivo e idea central se trata como `ORIENTATION`, o como metadato de jornada (decisión humana).
-2. La **Introducción** de Muladhara 2–21 es `TEACHING`: explica el tema; no se crea un undécimo tipo.
-3. Las referencias bibliográficas quedan como complemento de la enseñanza, no como tipo nuevo.
-4. La indagación experta se expresa con `JOURNAL`, `REFLECTION` o `PRACTICE`, según pida escribir, pensar o actuar.
-5. Audio, vídeo e imagen son formatos o recursos, no tipos.
-6. Un ejemplo breve permanece dentro de `TEACHING`. Un ejemplo desarrollado puede ser `EXAMPLE`.
-7. Una meditación anunciada sin guion sigue siendo `MEDITATION`. No se redacta la guía que falta.
+La persona debe poder comprender qué está explorando, recibir orientación sin sentirse dirigida en exceso, experimentar por sí misma, reflexionar sobre lo vivido, integrar lo aprendido en su vida cotidiana y avanzar a su propio ritmo.
 
-La atomicidad no depende de la longitud. Se divide un bloque cuando cambia la **intención**, la **actividad** o la **experiencia**. Los casos más claros son las prácticas de Svadhisthana medio y avanzado, y las prácticas de Muladhara 2–21 medio/avanzado/experto: un solo texto anuncia observación, meditación y, a menudo, escritura.
+El sistema ofrece estructura sin imponer un itinerario rígido. **La estructura acompaña al usuario; no decide por él.**
+
+### 1.1. Reglas generales
+
+1. Un paso representa una intención pedagógica diferenciada.
+2. No se divide un bloque únicamente porque sea largo.
+3. No se fusionan actividades diferentes solo para reducir el número de pasos.
+4. No se inventa contenido para completar una jornada.
+5. No se crean pasos vacíos para mantener una plantilla uniforme.
+6. Las referencias y recursos complementarios no tienen que convertirse en pasos.
+7. Las fases son agrupaciones semánticas, no etapas obligatorias ni estados de una máquina de progresión.
+8. Todo contenido transformado conserva trazabilidad a su fuente original.
+9. El usuario conserva el control de su ritmo y de su recorrido.
+
+### 1.2. Resumen del corpus
+
+Las jornadas actuales se presentan como una pila de bloques de texto. El contenido ya tiene intenciones pedagógicas distintas: orientar, enseñar, practicar, meditar, reflexionar, escribir, integrar y cerrar.
+
+**Unidad fundamental:** el paso con una intención pedagógica clara.
+
+**Catálogo editorial 1.0:** diez tipos. No se añade `INTRODUCTION`, `REFERENCE`, `AUDIO`, `VIDEO` ni `STORY`.
+
+**Cinco momentos:** preparar, comprender, experimentar, integrar y cerrar. Una jornada puede omitir fases. No se crean fases vacías ni pasos artificiales.
 
 Hay **tres familias de recorrido**, no una plantilla única:
 
-- **Muladhara día 1:** cada modalidad es un contenido distinto. Sin diario, sin cierre, sin ficha de programa.
-- **Muladhara días 2–21:** bloques compartidos + práctica y meditación del nivel. Hay diario. El cierre y las referencias faltan en los días 2, 3, 6, 8 y 10.
+- **Muladhara día 1:** cada modalidad es un contenido distinto. Sin diario compartido, sin cierre, sin ficha de programa.
+- **Muladhara días 2–21:** bloques compartidos + práctica y meditación del nivel. Hay diario. El cierre, la idea central y las referencias faltan en los días 2, 3, 6, 8 y 10. En los días 13–20 la meditación no tiene guion.
 - **Svadhisthana días 1–7:** misma lógica de contenido compartido, con etapa propia, enseñanza central y cierre en los siete días.
 
-La progresión de profundidad ya existe en el contenido. Principiante es breve y guiado, sin meditación formal. Medio añade observación y, desde medio, meditación. Avanzado añade estudio y elaboración. Experto añade indagación y trabajo a lo largo del día.
-
-Cobertura actual: **28 de 147** jornadas del catálogo (19,0 %). El modelo se vuelve a pasar cuando entren Svadhisthana 8–21 u otro programa.
-
-La siguiente fase (editor visual y presentación progresiva) solo debería empezar cuando se validen esta gramática y las decisiones del §10.
+Cobertura actual: **28 de 147** jornadas del catálogo (19,0 %). El modelo se vuelve a pasar cuando entren Svadhisthana 8–21 u otro programa. Las 147 jornadas no quedan obligadas a una plantilla rígida.
 
 ---
 
-## 2. Catálogo definitivo propuesto de tipos de bloques
+## 2. Catálogo editorial 1.0
 
-### 2.1. Evaluación de los diez tipos iniciales
+| Código | Función |
+|---|---|
+| `ORIENTATION` | Situar al usuario en el tema y propósito |
+| `TEACHING` | Explicar conceptos y fundamentos |
+| `EXAMPLE` | Ilustrar una idea mediante un caso desarrollado |
+| `PRACTICE` | Realizar un ejercicio o actividad guiada |
+| `MEDITATION` | Atención sostenida o contemplación |
+| `REFLECTION` | Observar y tomar conciencia |
+| `JOURNAL` | Elaborar por escrito una experiencia personal |
+| `INTEGRATION` | Trasladar el aprendizaje a la vida cotidiana |
+| `AFFIRMATION` | Expresar y anclar una afirmación personal |
+| `CLOSING` | Recoger y concluir la jornada |
 
-| Código | ¿Hace falta? | Evidencia en las 28 jornadas |
+El catálogo podrá evolucionar si nuevas jornadas revelan una intención pedagógica que no encaje razonablemente en estos tipos.
+
+### 2.1. Contenidos que no se convierten en tipo
+
+| Contenido observado | Tratamiento adoptado | Motivo |
 |---|---|---|
-| `ORIENTATION` | Sí | Muladhara 2–21: programa (incluye etapa en el cuerpo), tema, objetivo; idea central cuando existe. Svadhisthana: programa, etapa, tema, objetivo, idea |
-| `TEACHING` | Sí | Todas las jornadas. En Muladhara 2–21 incluye el bloque «Introducción» y «Enseñanzas filosóficas» |
-| `EXAMPLE` | Sí, con uso restringido | Svadhisthana día 3: el mensaje sin respuesta es un ejemplo desarrollado. El resto son ilustraciones breves dentro de la enseñanza, también en Muladhara («Por ejemplo…») |
-| `PRACTICE` | Sí | Todas las jornadas, en alguna modalidad |
-| `MEDITATION` | Sí | Medio/avanzado/experto de las 28 jornadas. En Muladhara 13–20 el bloque existe y el guion no |
-| `REFLECTION` | Sí | Muladhara día 1; preguntas internas de prácticas; autoindagación que el original no pide escribir |
-| `JOURNAL` | Sí | Diario de conciencia en Muladhara 2–21 y Svadhisthana 1–7; indagación escrita experta; escritura al final de prácticas |
-| `INTEGRATION` | Sí | Retos de Muladhara 2–21 y Svadhisthana; integración cotidiana y compromiso de Muladhara día 1; reto extra experto del día 21 |
-| `AFFIRMATION` | Sí | 31 bloques YO SOY |
-| `CLOSING` | Sí | Cierre textual en las 7 jornadas de Svadhisthana y en 15 de Muladhara 2–21. No se inventa cuando la fuente no lo trae |
+| Ficha «Programa 1 · Muladhara» / «Programa 2 · Svadhisthana» | Cabecera o identificación visual de la jornada | D1: no es un paso. Es contexto permanente |
+| Nombre de etapa como dato de catálogo | Cabecera | D1: no ocupa navegación |
+| Cuerpo orientador de «Etapa · …» en Svadhisthana | Sección interna del paso `ORIENTATION` | El texto orienta la jornada; no es ficha administrativa. No crea un paso propio |
+| Tema, objetivo e idea central | Un único paso `ORIENTATION` | D2 |
+| Introducción (Muladhara 2–21) | `TEACHING` | D15: explica el tema |
+| Referencias y fuentes | Material complementario de las enseñanzas | D3: no son pasos |
+| Audio, vídeo, imagen | Formato o recurso del bloque | El medio no es la función |
+| Placeholder «audio pendiente» (Svadhisthana) | Estado del recurso del paso `MEDITATION` | El bloque específico sigue siendo la meditación canónica |
+| Línea de duración/tema (Muladhara 13–20) | Registro original conservado; fuera del recorrido visible | D17: no hay experiencia guiada suficiente |
+| Indagación / investigación personal | `JOURNAL`, `REFLECTION` o `PRACTICE` según la actividad | D16, D9, D20 |
+| Dos tradiciones en «Enseñanzas filosóficas» | Un `TEACHING` | Sigue siendo enseñanza |
+| «Plantar un árbol» (Muladhara 21 experto) | `INTEGRATION` extraído de la práctica | D19 |
+| Tres medios de demo en la afirmación de Muladhara día 1 principiante | Fuera del recorrido pedagógico | D13: fixtures técnicos, no material editorial |
 
-**Conclusión propuesta:** los diez tipos siguen siendo suficientes. No se añade un undécimo tipo. La Introducción, el diario de Muladhara y la meditación sin guion caben en el catálogo.
+### 2.2. Correspondencia con el `kind` actual
 
-### 2.2. Contenidos que no se convierten en tipo
-
-| Contenido observado | Tratamiento propuesto | Motivo |
+| `kind` almacenado | Tipo adoptado habitual | Excepciones |
 |---|---|---|
-| Ficha «Programa 1 · Muladhara» / «Programa 2 · Svadhisthana» y «Etapa · Reconocer» | `ORIENTATION` o cromado de jornada | Sitúa el recorrido; no enseña el tema |
-| Etapa dentro del cuerpo de «Programa 1 · Muladhara» | Metadato del mismo `ORIENTATION` | En Muladhara 2–21 no hay bloque de etapa separado |
-| Introducción (Muladhara 2–21) | `TEACHING` | Desarrolla el tema del día; no solo sitúa |
-| Referencias y fuentes | Complemento de `TEACHING` | El usuario no necesita un paso obligatorio para leer la bibliografía |
-| Audio, vídeo, imagen | Formato o recurso del bloque | La auditoría ya separó función y medio |
-| Placeholder «audio pendiente» (Svadhisthana) | Estado del recurso, no tipo | El bloque sigue siendo `MEDITATION` |
-| Línea de duración/tema (Muladhara 13–20) | `MEDITATION` con formato incompleto | La intención es meditar; el guion no está en la fuente |
-| Indagación / investigación personal | `JOURNAL` si hay escritura; `REFLECTION` si es pregunta; `PRACTICE` si es actividad guiada | La intención cabe en tipos existentes |
-| Dos tradiciones en «Enseñanzas filosóficas» | Un `TEACHING`, o dos `TEACHING` si el editor quiere dos pasos | Sigue siendo enseñanza |
-| «Plantar un árbol» (Muladhara 21 experto) | `INTEGRATION` extraído de la práctica | El layout compartido lo dejó dentro de `practice`; la intención es un reto fuera de la sesión |
-
-### 2.3. Correspondencia con el `kind` actual
-
-| `kind` almacenado | Tipo propuesto habitual | Excepciones |
-|---|---|---|
-| `teaching` | `TEACHING` u `ORIENTATION` | Svadhisthana día 3 enseñanza central: `EXAMPLE` + `TEACHING`. Introducción MUL 2–21: `TEACHING` |
-| `practice` | `PRACTICE` | Medio/avanzado SVA y MUL 2–21: dividir cuando el texto anuncia meditación y/o escritura. Día 21 experto: extraer `INTEGRATION` |
-| `meditation` | `MEDITATION` | Formato: guía, instrucción compacta, aviso de audio o solo duración |
-| `affirmation` | `AFFIRMATION` | — |
-| `challenge` | `INTEGRATION` | El mapa escrito de Muladhara día 1 experto puede ser `JOURNAL` de jornada (decisión) |
-| `other` | `REFLECTION`, `JOURNAL` o `CLOSING` | Referencias: complemento, no paso. Diario MUL y SVA: `JOURNAL` |
+| `teaching` | `TEACHING` u `ORIENTATION` | Programa y etapa: cabecera o sección de orientación, no paso propio. Svadhisthana día 3: `EXAMPLE` + `TEACHING`. Introducción MUL 2–21: `TEACHING` |
+| `practice` | `PRACTICE` | SVA medio/avanzado: dividir en `PRACTICE` + `JOURNAL`; la meditación anunciada no crea un segundo paso. MUL 2–21: las preguntas permanecen en la actividad salvo que cambie la intención. Día 21: extraer escritura y, en experto, `INTEGRATION` |
+| `meditation` | `MEDITATION` | MUL 13–20: no se muestra como paso disponible hasta tener guion |
+| `affirmation` | `AFFIRMATION` | Siempre en INTEGRAR (D10) |
+| `challenge` | `INTEGRATION` | El mapa escrito de Muladhara día 1 experto es `INTEGRATION` (D8) |
+| `other` | `REFLECTION`, `JOURNAL` o `CLOSING` | Referencias: complemento, no paso. Diario MUL y SVA: `JOURNAL` aunque tenga una sola pregunta (D20) |
 
 ---
 
-## 3. Definición de las cinco fases
+## 3. Fases editoriales
 
-Las fases agrupan la experiencia. No son tipos de bloque.
+Las fases agrupan la experiencia. No son tipos de bloque ni estados de progresión.
 
-| Fase | Propósito para la persona | Tipos que suelen habitarla | ¿Obligatoria? |
-|---|---|---|---|
-| `PREPARAR` | Situar el día y disponer la atención | `ORIENTATION` | No. Muladhara día 1 no tiene ficha propia |
-| `COMPRENDER` | Entender el tema | `TEACHING`, `EXAMPLE` | Presente en las 28 jornadas |
-| `EXPERIMENTAR` | Hacer, contemplar, observar | `PRACTICE`, `MEDITATION`, `REFLECTION` | Presente en las 28 jornadas |
-| `INTEGRAR` | Llevar el aprendizaje a la vida y a la palabra propia | `JOURNAL`, `INTEGRATION`, `AFFIRMATION` | Casi siempre. En Muladhara día 1 principiante y avanzado no hay diario ni reto |
-| `CERRAR` | Sintetizar y despedir | `CLOSING`; a veces `AFFIRMATION` si no hay cierre textual | No. Falta en Muladhara 1, 2, 3, 6, 8 y 10 |
+| Fase | Tipos asociados | Propósito |
+|---|---|---|
+| `PREPARAR` | `ORIENTATION` | Situar y orientar |
+| `COMPRENDER` | `TEACHING`, `EXAMPLE` | Entender el tema |
+| `EXPERIMENTAR` | `PRACTICE`, `MEDITATION`, `REFLECTION` | Vivir y observar |
+| `INTEGRAR` | `JOURNAL`, `INTEGRATION`, `AFFIRMATION` | Interiorizar y aplicar |
+| `CERRAR` | `CLOSING` | Concluir |
 
 Reglas de fase:
 
-- Una fase puede tener uno o varios bloques.
+- Una fase puede tener uno o varios pasos.
 - Una jornada puede omitir fases.
-- El orden propuesto de fases es PREPARAR → COMPRENDER → EXPERIMENTAR → INTEGRAR → CERRAR.
-- Ese orden **reordena** Muladhara 2–21 y Svadhisthana respecto a la app actual, donde la práctica aparece después del cierre (cuando hay cierre) o después del diario y el reto. El reorden es propuesta, no un hecho observado.
-- La persona avanza a su ritmo. Una fase no implica un temporizador obligatorio.
+- No se crean fases vacías ni pasos artificiales para completar la estructura.
+- El orden editorial es PREPARAR → COMPRENDER → EXPERIMENTAR → INTEGRAR → CERRAR.
+- Ese orden reorganiza Muladhara 2–21 y Svadhisthana respecto al `sortOrder` actual, donde la práctica aparece después del diario, el reto y, cuando existe, el cierre.
+- La afirmación YO SOY pertenece siempre a INTEGRAR. No pasa a CERRAR cuando falta el mensaje de cierre (D10, D18).
+- CERRAR solo aparece cuando existe un mensaje de cierre en la fuente.
+- La persona puede desplazarse libremente entre fases y pasos.
 
-### 3.1. Orden propuesto frente a orden observado
+### 3.1. Orden adoptado frente a orden observado
 
 **Observado en la app, Muladhara 2–21 o Svadhisthana medio:**  
 ficha → enseñanza → afirmación → diario → reto → [cierre → referencias] → práctica → meditación.
 
-**Propuesto:**  
-PREPARAR → COMPRENDER → EXPERIMENTAR (práctica, meditación, reflexión o escritura de la práctica) → INTEGRAR (diario, reto, afirmación) → CERRAR si existe.  
-Las referencias quedan como anexo consultable, no como paso del recorrido.
+**Adoptado:**  
+cabecera de programa/etapa → PREPARAR (orientación) → COMPRENDER → EXPERIMENTAR (práctica, meditación si hay experiencia real, reflexión) → INTEGRAR (diario, reto, afirmación) → CERRAR si existe.  
+Las referencias quedan como anexo consultable.
 
-Motivo: la práctica y la meditación son la experiencia del día. El diario y el reto recogen lo vivido. El cierre despide. El orden actual interrumpe esa secuencia.
+Motivo: la práctica y la meditación son la experiencia del día. El diario y el reto recogen lo vivido. La afirmación ancla. El cierre despide cuando la fuente lo trae.
 
 ---
 
 ## 4. Características de cada tipo
 
-Características **comunes a todos los bloques**:
+Características **comunes a todos los pasos**:
 
-- Identificador estable.
+- Identificador de paso en el recorrido.
 - Tipo del catálogo.
 - Fase a la que pertenece.
 - Orden dentro del recorrido.
-- Título.
+- Título que describe la experiencia, no la categoría técnica.
 - Cuerpo o fragmentos del contenido original.
 - Modalidad o marca de compartido.
-- Trazabilidad al bloque original.
+- Trazabilidad al bloque o bloques originales.
 - Formato de presentación.
 - Recursos asociados, si existen.
 - Duración, si el original la indica.
 - Si pide interacción.
 
-Características **específicas**: las de cada ficha.
+La presentación visual puede agrupar secciones dentro de un paso, mostrar contexto en cabecera o dejar un recurso en anexo. Eso no cambia el tipo pedagógico.
 
 ### 4.1. ORIENTATION
 
@@ -157,15 +176,15 @@ Características **específicas**: las de cada ficha.
 |---|---|
 | Código | `ORIENTATION` |
 | Nombre | Orientación |
-| Propósito | Presentar tema, objetivo, idea central y, si se decide, el marco de programa y etapa |
+| Propósito | Presentar tema, objetivo e idea central de la jornada |
 | Usar cuando | El texto sitúa el día o declara qué se va a explorar |
-| No usar cuando | El texto explica el concepto: eso es `TEACHING`. La Introducción de Muladhara 2–21 explica |
-| Características | Breve; una idea por paso o una ficha agrupada; sin actividad |
+| No usar cuando | El texto explica el concepto: eso es `TEACHING`. La ficha de programa y etapa va a la cabecera |
+| Características | Un solo paso con secciones internas: tema, objetivo e idea central cuando exista. En Svadhisthana puede incluir el párrafo orientador de la etapa |
 | Formatos | `TEXT`, `RICH_TEXT` |
 | Interacción | No, salvo continuar |
 | Duración | No suele tenerla |
-| Multimedia | Posible imagen de programa; hoy no hay imagen pedagógica |
-| Ejemplo real | `cmxxg8mgf00059bvklq2832r9` — tema central de Muladhara día 2 |
+| Multimedia | Posible imagen de programa en cabecera; hoy no hay imagen pedagógica |
+| Ejemplo real | `cmxxg8mgf00059bvklq2832r9` + `cmxxg8mgf00069bvkealedwro` — tema y objetivo de Muladhara día 2, agrupados |
 
 ### 4.2. TEACHING
 
@@ -174,9 +193,9 @@ Características **específicas**: las de cada ficha.
 | Código | `TEACHING` |
 | Nombre | Enseñanza |
 | Propósito | Explicar conceptos, fundamentos y perspectivas |
-| Usar cuando | El texto desarrolla el tema, con o sin fuentes. Incluye la Introducción de Muladhara 2–21 |
+| Usar cuando | El texto desarrolla el tema, con o sin fuentes. Incluye la Introducción de Muladhara 2–21 y las listas explicativas que no piden una actividad |
 | No usar cuando | El texto pide hacer una actividad o solo ilustra con un caso desarrollado |
-| Características | Una intención: comprender. Puede incluir un ejemplo breve. Las fuentes pueden ir al pie |
+| Características | Una intención: comprender. Puede incluir un ejemplo breve. Las fuentes pueden consultarse como complemento |
 | Formatos | `TEXT`, `RICH_TEXT`; `AUDIO` futuro si se narra la enseñanza |
 | Interacción | Lectura; continuar |
 | Duración | Opcional |
@@ -189,17 +208,17 @@ Características **específicas**: las de cada ficha.
 |---|---|
 | Código | `EXAMPLE` |
 | Nombre | Ejemplo |
-| Propósito | Ilustrar una enseñanza con una situación, analogía o caso |
-| Usar cuando | El ejemplo está desarrollado y puede sostenerse solo, antes o después de la explicación |
-| No usar cuando | Es una frase ilustrativa dentro de un párrafo («Por ejemplo, podemos sentir temor ante una conversación…») |
-| Características | Situación reconocible; vínculo explícito con la enseñanza; sin pedir todavía la práctica del día |
+| Propósito | Ilustrar una enseñanza con una situación, analogía o caso desarrollado |
+| Usar cuando | El ejemplo tiene desarrollo y función didáctica autónoma |
+| No usar cuando | Es una frase ilustrativa dentro de un párrafo («Por ejemplo…») |
+| Características | Situación reconocible; vínculo explícito con la enseñanza; aparece en COMPRENDER, después de la enseñanza que ilustra |
 | Formatos | `TEXT`, `RICH_TEXT`, `IMAGE` |
 | Interacción | Lectura |
 | Duración | No |
 | Multimedia | Imagen posible; hoy no hay |
 | Ejemplo real | `cmxxg8rw600fa9bvk70b8kzm7` — «Imagina que envías un mensaje…» (hoy embebido en la enseñanza de Svadhisthana día 3) |
 
-En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las enseñanzas. Ninguna alcanza el desarrollo del mensaje sin respuesta. No se propone un `EXAMPLE` autónomo en Muladhara con el corpus actual.
+En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las enseñanzas. Ninguna alcanza el desarrollo del mensaje sin respuesta. No hay `EXAMPLE` autónomo en Muladhara con el corpus actual.
 
 ### 4.4. PRACTICE
 
@@ -209,8 +228,8 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 | Nombre | Práctica |
 | Propósito | Actividad guiada y participativa, distinta de la meditación formal |
 | Usar cuando | Hay pasos, observación dirigida o un ejercicio con objetivo |
-| No usar cuando | La actividad es contemplación sostenida (`MEDITATION`) o solo preguntas (`REFLECTION`/`JOURNAL`) |
-| Características | Objetivo; pasos; duración si existe; resultado esperado si existe. Una práctica, una actividad principal |
+| No usar cuando | La actividad es contemplación sostenida (`MEDITATION`), escritura diferenciada (`JOURNAL`) o solo toma de conciencia (`REFLECTION`) |
+| Características | Objetivo; pasos; duración si existe. Las preguntas que guían la observación durante el ejercicio permanecen aquí. Las instrucciones internas de una misma práctica pueden permanecer juntas |
 | Formatos | `TEXT`, `INTERACTIVE` (pasos), `AUDIO` si la guía es hablada |
 | Interacción | Sí: realizar los pasos |
 | Duración | Frecuente (5, 10, 20, 25–30 min) |
@@ -224,9 +243,9 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 | Código | `MEDITATION` |
 | Nombre | Meditación |
 | Propósito | Experiencia contemplativa guiada |
-| Usar cuando | El texto o el audio propone sostener la atención un tiempo |
-| No usar cuando | Es un ejercicio breve de presencia mezclado con otras tareas; entonces puede seguir siendo `PRACTICE` o dividirse |
-| Características | Duración; instrucciones o audio; aviso de cuidado si el original lo trae. Si solo hay duración y tema, el paso existe y el formato queda incompleto |
+| Usar cuando | El texto o el audio propone sostener la atención y ofrece una experiencia real |
+| No usar cuando | Solo hay una línea que anuncia duración y tema, sin guía. Tampoco cuando la práctica solo anuncia una meditación que ya existe en un bloque propio |
+| Características | Duración; instrucciones o audio; aviso de cuidado si el original lo trae. El bloque `meditation` es la referencia canónica cuando la práctica duplica el anuncio |
 | Formatos | `TEXT`, `AUDIO`; `VIDEO` posible |
 | Interacción | Reproducir, pausar, continuar; o seguir el texto |
 | Duración | Sí: 2, 5, 15, 15–20 min en el corpus |
@@ -240,10 +259,10 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 | Código | `REFLECTION` |
 | Nombre | Reflexión |
 | Propósito | Preguntas para observar y tomar conciencia |
-| Usar cuando | Hay una o varias preguntas de toma de conciencia, sin diario persistente |
-| No usar cuando | El bloque es el diario de conciencia de la jornada (`JOURNAL`) |
-| Características | Preguntas abiertas; sin respuesta correcta |
-| Formatos | `TEXT`; `FORM` opcional si se quiere recoger la respuesta sin convertirlo en diario |
+| Usar cuando | La actividad principal es detenerse y observar lo que se piensa o siente, sin que la escritura sea la actividad principal |
+| No usar cuando | El original pide elaborar por escrito la experiencia (`JOURNAL`), o las preguntas solo guían un ejercicio (`PRACTICE`) |
+| Características | Preguntas abiertas; sin respuesta correcta. La persistencia técnica de una respuesta no decide el tipo |
+| Formatos | `TEXT`; `FORM` opcional |
 | Interacción | Pensar; opcionalmente escribir |
 | Duración | A veces |
 | Multimedia | No necesaria |
@@ -255,12 +274,12 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 |---|---|
 | Código | `JOURNAL` |
 | Nombre | Diario |
-| Propósito | Escritura y registro personal |
-| Usar cuando | El original pide escribir y guardar, o el bloque se titula «Diario de conciencia» |
-| No usar cuando | La pregunta es solo para pensar, sin registro |
-| Características | Consignas de escritura; preguntas numeradas si las hay. Muladhara 2–21 a veces trae una pregunta; Svadhisthana trae cinco. El día 21 de Muladhara trae cinco |
+| Propósito | Elaborar por escrito una experiencia, descubrimiento o aprendizaje personal |
+| Usar cuando | El original pide escribir. Incluye el diario de conciencia, la escritura al final de una práctica y un diario de una sola pregunta |
+| No usar cuando | La pregunta es solo para pensar u observar, sin que la escritura sea la actividad principal |
+| Características | Consignas de escritura; una o varias preguntas. El número de preguntas no determina el tipo. La persistencia técnica es independiente de esta clasificación |
 | Formatos | `FORM`, `TEXT` |
-| Interacción | Sí: escribir y guardar |
+| Interacción | Sí: escribir |
 | Duración | A veces |
 | Multimedia | No |
 | Ejemplo real | `cmxxg8mgf000a9bvkd2loxuof` — Diario de conciencia, Muladhara día 2 |
@@ -271,10 +290,10 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 |---|---|
 | Código | `INTEGRATION` |
 | Nombre | Integración |
-| Propósito | Aplicar el aprendizaje a la vida cotidiana |
-| Usar cuando | Hay un reto, una pausa durante el día o un compromiso |
-| No usar cuando | La actividad ocurre solo en el momento de la sesión (`PRACTICE`) |
-| Características | Consigna para fuera de la pantalla; criterio de cierre del día si el original lo trae |
+| Propósito | Aplicar el aprendizaje a la vida cotidiana o construir una representación personal del trabajo |
+| Usar cuando | Hay un reto, una pausa durante el día, un compromiso o un trabajo de integración como el mapa de seguridad |
+| No usar cuando | La actividad ocurre solo en el momento de la sesión (`PRACTICE`) o es escritura de diario (`JOURNAL`) |
+| Características | Consigna para fuera de la pantalla o para un trabajo que se desarrolla a lo largo del día |
 | Formatos | `TEXT`, `INTERACTIVE` (marcar reto) |
 | Interacción | Realizar durante el día; la app ya permite marcar el reto |
 | Duración | «Durante el día», no una sesión cerrada |
@@ -287,14 +306,14 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 |---|---|
 | Código | `AFFIRMATION` |
 | Nombre | Afirmación |
-| Propósito | Fórmula breve de integración personal, YO SOY |
+| Propósito | Fórmula breve para reconocer, expresar y anclar personalmente lo trabajado |
 | Usar cuando | El texto es la afirmación del día o de la modalidad |
-| No usar cuando | El texto es una síntesis narrativa: eso es `CLOSING` |
-| Características | Primera persona; breve; relacionada con el tema. En Muladhara 2–21 y Svadhisthana es una sola, compartida. En Muladhara día 1 cambia en avanzado y experto |
+| No usar cuando | El texto es una síntesis narrativa: eso es `CLOSING`. La afirmación no sustituye al cierre |
+| Características | Primera persona; breve; relacionada con el tema. Fase: siempre INTEGRAR |
 | Formatos | `TEXT`; `AUDIO` futuro |
 | Interacción | Leer o repetir; continuar |
 | Duración | No |
-| Multimedia | Audio posible. Los tres archivos actuales de Muladhara principiante son demo y no deben viajar con la afirmación |
+| Multimedia | Audio posible. Los tres archivos actuales de Muladhara principiante son demo y no viajan con la afirmación |
 | Ejemplo real | `cmxxg8msf000s9bvkznwa23vy` |
 
 ### 4.10. CLOSING
@@ -303,9 +322,9 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 |---|---|
 | Código | `CLOSING` |
 | Nombre | Cierre |
-| Propósito | Síntesis y conclusión de la jornada |
+| Propósito | Síntesis y conclusión editorial de la jornada |
 | Usar cuando | Existe un mensaje de cierre en el original |
-| No usar cuando | No hay texto de cierre. No se redacta uno nuevo |
+| No usar cuando | No hay texto de cierre. No se redacta uno nuevo ni se reutiliza la afirmación YO SOY |
 | Características | Recoge el sentido del día; no introduce práctica nueva. El cierre de Muladhara día 21 anuncia Svadhisthana |
 | Formatos | `TEXT`, `RICH_TEXT` |
 | Interacción | Lectura; marcar día completado puede vivir fuera del bloque |
@@ -317,41 +336,43 @@ En las 20 jornadas de Muladhara 2–21 hay ilustraciones breves dentro de las en
 
 ## 5. Criterios de atomicidad y descomposición
 
-### 5.1. Criterios
+### 5.1. Preguntas para decidir una división
+
+1. ¿Cambia la actividad que realiza la persona?
+2. ¿Cambia la intención pedagógica?
+3. ¿La nueva parte tiene sentido como experiencia independiente?
+4. ¿Separarla mejora la comprensión o la vivencia?
+5. ¿La separación evita repetir contenido?
+
+Si la respuesta es afirmativa en los aspectos esenciales, puede justificarse una separación.
+
+Si solo cambia el formato de presentación, la longitud o el número de instrucciones, se mantiene un único paso.
+
+No convertir cada instrucción de una práctica en una pantalla independiente.
 
 Un bloque original **se mantiene** si tiene una intención principal, aunque contenga listas, matices o un ejemplo breve.
 
-Un bloque original **se divide** si reúne dos o más de estas intenciones:
+No se inventan frases para rellenar el hueco entre fragmentos. No se inventa el guion de una meditación que la fuente no entrega.
 
-- explicar
-- ilustrar con un caso desarrollado
-- hacer una actividad
-- meditar
-- preguntarse
-- escribir y registrar
-- comprometerse para el día
-- cerrar
-
-No se divide por número de caracteres. No se inventan frases para rellenar el hueco entre fragmentos. No se inventa el guion de una meditación que la fuente no entrega.
-
-Cada unidad resultante conserva el texto original que le corresponde. Si un encabezado («Duración total», «Resultado esperado») pertenece a todo el bloque compuesto, se asigna al primer paso o se repite solo como metadato de duración, sin reescribir el cuerpo.
+Cada unidad resultante conserva el texto original que le corresponde. Si un encabezado («Duración total», «Resultado esperado») pertenece a todo el bloque compuesto, se asigna al primer paso o se conserva como metadato, sin reescribir el cuerpo.
 
 ### 5.2. Dependencias
 
-- Un `EXAMPLE` depende de la `TEACHING` que ilustra.
-- Una `MEDITATION` anunciada dentro de una práctica depende del bloque `MEDITATION` del mismo nivel, cuando ambos existen.
-- Un `JOURNAL` de práctica depende de haber hecho la práctica.
+- Un `EXAMPLE` depende de la `TEACHING` que ilustra y aparece después de ella.
+- Una `MEDITATION` anunciada dentro de una práctica depende del bloque `MEDITATION` del mismo nivel, cuando ambos existen. El bloque específico es el canónico.
+- Un `JOURNAL` extraído de una práctica depende de haber hecho esa práctica.
 - Los bloques compartidos de Muladhara 2–21 y de Svadhisthana se definen una vez y se reutilizan en las cuatro modalidades.
 - El reto extra «Plantar un árbol» depende del cierre de programa del día 21; no sustituye al reto compartido.
+- Un paso `MEDITATION` visible depende de que exista contenido suficiente para una experiencia guiada.
 
 ### 5.3. Inventario de atomicidad — Muladhara día 1
 
 | ID original | Modalidad | ¿Mantener? | Unidades | Tipos resultantes | Texto asignado | Dependencias |
 |---|---|---|---|---|---|---|
 | `cmxxg8msf000p9bvk3dtuvep2` | principiante | Sí | 1 | `TEACHING` | Cuerpo completo | — |
-| `cmxxg8msf000q9bvkgcb256hc` | principiante | Sí, con observación | 1 | `PRACTICE` | Pasos + «Pregúntate» | Las 3 preguntas cierran el mismo ejercicio; hay otra `REFLECTION` después |
+| `cmxxg8msf000q9bvkgcb256hc` | principiante | Sí | 1 | `PRACTICE` | Pasos + «Pregúntate» | D14: las 3 preguntas cierran el mismo ejercicio; hay otra `REFLECTION` después |
 | `cmxxg8msf000r9bvklkcagi4v` | principiante | Sí | 1 | `REFLECTION` | Pregunta única | — |
-| `cmxxg8msf000s9bvkznwa23vy` | principiante | Sí | 1 | `AFFIRMATION` | Texto YO SOY | Media demo: no forma parte del paso |
+| `cmxxg8msf000s9bvkznwa23vy` | principiante | Sí | 1 | `AFFIRMATION` | Texto YO SOY | D13: media demo fuera del paso y del recorrido |
 | `cmxxg8msf000x9bvkus4gvzbl` | medio | Sí | 1 | `TEACHING` | Cuerpo completo | — |
 | `cmxxg8msf000y9bvkkmnggt2y` | medio | Sí | 1 | `MEDITATION` | Guía de 2 min | Formato `TEXT` |
 | `cmxxg8msf000z9bvk2fw411x4` | medio | Sí | 1 | `REFLECTION` | 3 preguntas | — |
@@ -359,12 +380,12 @@ Cada unidad resultante conserva el texto original que le corresponde. Si un enca
 | `cmxxg8msf00119bvkf80zjyr8` | medio | Sí | 1 | `AFFIRMATION` | Mismo texto que principiante | Compartido de hecho, hoy duplicado |
 | `cmxxg8msf00139bvke56x5ykc` | avanzado | Sí | 1 | `TEACHING` | Budismo + estoicismo | Dos perspectivas, una intención: enseñar |
 | `cmxxg8msf00149bvkzjjkr5cx` | avanzado | Sí | 1 | `MEDITATION` | Guía de 5 min | — |
-| `cmxxg8msf00159bvk8y7qg24j` | avanzado | Sí | 1 | `PRACTICE` | Ejercicio escrito de 3 situaciones | Podría verse como `JOURNAL`; se propone `PRACTICE` porque es un ejercicio guiado de la sesión |
+| `cmxxg8msf00159bvk8y7qg24j` | avanzado | Sí | 1 | `PRACTICE` | Ejercicio escrito de 3 situaciones | Una sola actividad guiada de la sesión; la escritura es el método del ejercicio, no un cierre añadido |
 | `cmxxg8msf00169bvkgdcfpzdi` | avanzado | Sí | 1 | `REFLECTION` | Una pregunta | — |
 | `cmxxg8msf00179bvkr8cio7nw` | avanzado | Sí | 1 | `AFFIRMATION` | Variante | — |
 | `cmxxg8msf00199bvkahexdjpx` | experto | Sí | 1 | `TEACHING` | Marco de investigación + dos perspectivas | Las preguntas orientan; la escritura viene después |
 | `cmxxg8msf001a9bvk6f1yb73x` | experto | Sí | 1 | `MEDITATION` | 15–20 min con preguntas | — |
-| `cmxxg8msf001b9bvkvxmmm659` | experto | Decisión | 1 | `INTEGRATION` o `JOURNAL` | Mapa a lo largo del día | Ocurre fuera de la sesión |
+| `cmxxg8msf001b9bvkvxmmm659` | experto | Sí | 1 | `INTEGRATION` | Mapa a lo largo del día | D8: elaboración e integración, no diario breve |
 | `cmxxg8msf001c9bvkdva7slms` | experto | Sí | 1 | `JOURNAL` | Pregunta para escribir | — |
 | `cmxxg8msf001d9bvkkvajni4g` | experto | Sí | 1 | `INTEGRATION` | Compromiso del día | — |
 | `cmxxg8msf001e9bvkz5g8mo6t` | experto | Sí | 1 | `AFFIRMATION` | Variante | — |
@@ -373,32 +394,40 @@ Cada unidad resultante conserva el texto original que le corresponde. Si un enca
 
 Patrón común. Los IDs cambian; la decisión de atomicidad es la misma.
 
-| Pieza compartida | ¿Mantener? | Unidades | Tipo | Notas |
+| Pieza compartida | ¿Paso del recorrido? | Unidades | Tipo | Notas |
 |---|---|---|---|---|
-| Programa 1 · Muladhara | Sí | 1 | `ORIENTATION` | El cuerpo incluye día y etapa. O cromado; ver §10 |
-| Tema central | Sí | 1 | `ORIENTATION` | Puede agruparse con objetivo e idea |
-| Objetivo del día | Sí | 1 | `ORIENTATION` | Igual |
-| Idea central | Sí, cuando existe | 1 | `ORIENTATION` | Falta en días 2, 3, 6, 8 y 10. No se inventa |
-| Introducción | Sí | 1 | `TEACHING` | Explica el tema. No es `ORIENTATION` |
+| Programa 1 · Muladhara | No | 0 pasos | Cabecera | D1. El cuerpo es día y etapa de catálogo |
+| Tema central | Sí, agrupado | 1 paso con objetivo e idea | `ORIENTATION` | D2 |
+| Objetivo del día | Sí, agrupado | Mismo paso | `ORIENTATION` | D2 |
+| Idea central | Sí, agrupada cuando existe | Mismo paso | `ORIENTATION` | D21: falta en días 2, 3, 6, 8 y 10. No se inventa ni se crea sección vacía |
+| Introducción | Sí | 1 | `TEACHING` | D15 |
 | Enseñanzas filosóficas | Sí | 1 | `TEACHING` | Dos perspectivas. Ejemplos breves permanecen dentro |
-| Afirmación | Sí | 1 | `AFFIRMATION` | Compartida por las 4 modalidades |
-| Diario de conciencia | Sí | 1 | `JOURNAL` | Una o varias preguntas; el título y la intención son de diario |
+| Afirmación | Sí | 1 | `AFFIRMATION` | D10: siempre INTEGRAR |
+| Diario de conciencia | Sí | 1 | `JOURNAL` | D20: una o varias preguntas |
 | Reto de integración | Sí | 1 | `INTEGRATION` | — |
-| Cierre | Sí, cuando existe | 1 | `CLOSING` | Falta en días 2, 3, 6, 8 y 10 |
-| Referencias y fuentes | No es paso | 0 pasos | Complemento de `TEACHING` | Presentes en los mismos días que el cierre |
+| Cierre | Sí, cuando existe | 1 | `CLOSING` | D18: falta en días 2, 3, 6, 8 y 10 |
+| Referencias y fuentes | No es paso | 0 pasos | Complemento de `TEACHING` | D3. Presentes en los mismos días que el cierre |
 
 IDs de Introducción por día:  
 D2 `cmxxg8mgf00079bvkp5ggzl4x` · D3 `cmxxg8msl00299bvk58ba3z82` · D4 `cmxxg8msi001m9bvk31mgrzrb` · D5 `cmxxg8o2f002y9bvkvsrqzgqi` · D6 `cmxxg8o2f003f9bvkobjo1iee` · D7 `cmxxg8o2f00449bvkwtxvzjm5` · D8 `cmxxg8o2g004r9bvkenx6pp8z` · D9 `cmxxg8out006m9bvkf4wlys3l` · D10 `cmxxg8ous005c9bvkttmeauj1` · D11 `cmxxg8out005y9bvkj2wv0skk` · D12 `cmxxg8ouu007a9bvkfap65in5` · D13 `cmxxg8pl200879bvk1sp6kh1n` · D14 `cmxxg8pl200859bvk1mhb22ok` · D15 `cmxxg8pl2009d9bvkfmr4ogsk` · D16 `cmxxg8pl5009y9bvk86eeh3dv` · D17 `cmxxg8qbu00b69bvky79mtq38` · D18 `cmxxg8qbu00av9bvknas0rlyx` · D19 `cmxxg8qbu00b99bvk6o1242sb` · D20 `cmxxg8qbu00c79bvk22rwe0se` · D21 `cmxxg8qzn00da9bvktxinv5nm`.
 
 ### 5.5. Inventario de atomicidad — prácticas y meditaciones de Muladhara 2–21
 
-Hay cuatro formas de práctica/meditación. El tema cambia; la decisión de atomicidad sigue la forma.
+Hay cuatro formas de práctica/meditación. El tema cambia; la decisión de atomicidad sigue la forma y D16.
+
+Criterio D16 aplicado aquí:
+
+- Preguntas que guían la observación durante el ejercicio, o «responde mentalmente»: permanecen en `PRACTICE`.
+- Preguntas para detenerse y tomar conciencia, si constituyen otra actividad: `REFLECTION`.
+- Escritura diferenciada de la experiencia: `JOURNAL`.
+- «Escribe o reflexiona»: la fuente no fija la escritura como actividad principal; permanece en `PRACTICE`.
+- No se extraen preguntas de forma automática.
 
 #### Forma compacta — días 2 y 3
 
 **Principiante, práctica 5 min:** mantener como 1 `PRACTICE`. Incluye una pregunta de reflexión al final. IDs: D2 `cmxxg8mgf000c9bvkch8trehn`, D3 `cmxxg8msl002e9bvkbfl4e5u2`.
 
-**Medio / avanzado / experto:** la práctica es sobre todo una distribución de minutos y, a veces, una pregunta. La meditación vive en su bloque propio, con instrucción compacta. Propuesta: 1 `PRACTICE` (objetivo, distribución y pregunta si la hay) + 1 `MEDITATION` del bloque propio. No se extrae un segundo `MEDITATION` de la línea de distribución.
+**Medio / avanzado / experto:** la práctica es sobre todo una distribución de minutos y, a veces, una pregunta. La meditación vive en su bloque propio, con instrucción compacta. Adoptado: 1 `PRACTICE` + 1 `MEDITATION` del bloque propio. No se extrae un segundo `MEDITATION` de la línea de distribución.
 
 | Día | Medio práctica / meditación | Avanzado | Experto |
 |---|---|---|---|
@@ -409,9 +438,9 @@ Hay cuatro formas de práctica/meditación. El tema cambia; la decisión de atom
 
 **Principiante:** 1 `PRACTICE`. A menudo incluye una pregunta de reflexión. No hay meditación formal.
 
-**Medio y avanzado:** la práctica anuncia lectura, ejercicio y minutos de meditación; el ejercicio trae preguntas. El bloque `meditation` trae el guion. Propuesta: `PRACTICE` (ejercicio y preguntas) + `MEDITATION` del bloque propio. Si las preguntas piden «responde mentalmente», permanecen en `PRACTICE` o pasan a `REFLECTION` (decisión D16).
+**Medio y avanzado:** la práctica anuncia lectura, ejercicio y minutos de meditación; el ejercicio trae preguntas. El bloque `meditation` trae el guion. Adoptado: `PRACTICE` (ejercicio y preguntas de observación) + `MEDITATION` del bloque propio. En el día 9 avanzado, «Escribe o reflexiona» permanece en `PRACTICE`.
 
-**Experto:** la práctica anuncia profundización, autoindagación y meditación. La autoindagación es una lista de preguntas. Propuesta: `PRACTICE` + `REFLECTION` o `JOURNAL` según pida escribir (D16) + `MEDITATION` del bloque propio.
+**Experto:** la práctica anuncia profundización, autoindagación y meditación. Si las preguntas guían la indagación de la sesión y no piden escritura como actividad diferenciada, permanecen en `PRACTICE`. `MEDITATION` sale del bloque propio.
 
 IDs de práctica principiante:  
 D4 `cmxxg8msi001t9bvkjt9kyi4i` · D5 `cmxxg8o2f00369bvkldvc4juz` · D6 `cmxxg8o2f003n9bvkmg1v1naa` · D7 `cmxxg8o2f004b9bvk0i6ridaf` · D8 `cmxxg8o2g004w9bvkved2wcv7` · D9 `cmxxg8out006t9bvkvzoo8f78` · D10 `cmxxg8ous005h9bvktaug0816` · D11 `cmxxg8out00659bvkqocq2dmp` · D12 `cmxxg8ouu007h9bvkjsjxevq0`.
@@ -451,12 +480,25 @@ D12 `cmxxg8ouu007p9bvk2l4jdobg` / `cmxxg8ouu007q9bvkvv917kyg`
 
 #### Forma con meditación solo anunciada — días 13 a 20
 
-Misma pauta de división que la forma con guion. Diferencia observada: el bloque `meditation` contiene solo la línea de duración y tema (24 bloques). El paso sigue siendo `MEDITATION`. El formato queda incompleto. No se redacta un guion.
+La práctica se trata con el mismo criterio de atomicidad. El bloque `meditation` contiene solo la línea de duración y tema (24 bloques). D17:
+
+- Se conservan los registros originales.
+- Quedan identificados como pendientes de desarrollo editorial.
+- No se incluyen en el recorrido visible hasta disponer de contenido suficiente.
+- No se inventan guiones ni instrucciones.
+- La mención de minutos de meditación dentro de la práctica no crea un paso `MEDITATION`.
+
+Cuando la práctica pide escritura diferenciada, esa escritura sí se separa:
+
+| Caso | Tratamiento |
+|---|---|
+| Día 13 avanzado: «escribir una decisión personal…» | `PRACTICE` + `JOURNAL` |
+| Días 13–20 experto: «autoindagación escrita» + preguntas | `PRACTICE` (profundización) + `JOURNAL` (escritura de la indagación) |
 
 IDs de práctica principiante:  
 D13 `cmxxg8pl2008k9bvkgk1hq8if` · D14 `cmxxg8pl2008i9bvkh74uw4d5` · D15 `cmxxg8pl3009k9bvkf8i72ioz` · D16 `cmxxg8pl500a59bvk21vqh3d8` · D17 `cmxxg8qbu00bq9bvk0zfbw7ei` · D18 `cmxxg8qbu00bh9bvk6ucp365l` · D19 `cmxxg8qbu00br9bvkg40rjto8` · D20 `cmxxg8qbu00cq9bvkcbsusmbf`.
 
-IDs medio práctica / meditación:  
+IDs medio práctica / meditación (meditación no visible):  
 D13 `cmxxg8pl2008p9bvkar5cn62e` / `cmxxg8pl2008r9bvkywhl6y52`  
 D14 `cmxxg8pl2008m9bvk1obseuf8` / `cmxxg8pl2008o9bvkcmuzl94u`  
 D15 `cmxxg8pl3009m9bvkb698n9jt` / `cmxxg8pl3009n9bvkmouc9qdy`  
@@ -466,7 +508,7 @@ D18 `cmxxg8qbu00bs9bvk1e0ndil7` / `cmxxg8qbu00bt9bvkyd7purhb`
 D19 `cmxxg8qbu00c09bvkqczapd3c` / `cmxxg8qbu00c39bvkm2js53vo`  
 D20 `cmxxg8qbu00cv9bvkv4r9cjfz` / `cmxxg8qbu00cw9bvk7ooaytap`
 
-IDs avanzado práctica / meditación:  
+IDs avanzado práctica / meditación (meditación no visible):  
 D13 `cmxxg8pl2008v9bvkx31wl2er` / `cmxxg8pl2008x9bvk4r4q1uv5`  
 D14 `cmxxg8pl2008s9bvkbwvd3t6b` / `cmxxg8pl2008u9bvkelnat746`  
 D15 `cmxxg8pl3009p9bvkdgpd3ekg` / `cmxxg8pl3009q9bvkjaz8wlpx`  
@@ -476,7 +518,7 @@ D18 `cmxxg8qbu00c19bvk18eem780` / `cmxxg8qbu00c69bvk1ztzn0n1`
 D19 `cmxxg8qbu00cd9bvkgvgvo8ex` / `cmxxg8qbu00cg9bvk3x202rrp`  
 D20 `cmxxg8qbu00cy9bvkft7zlur8` / `cmxxg8qbu00cz9bvkjfikhmqb`
 
-IDs experto práctica / meditación:  
+IDs experto práctica / meditación (meditación no visible):  
 D13 `cmxxg8pl200919bvk64quxz3u` / `cmxxg8pl200929bvku05l1fb1`  
 D14 `cmxxg8pl2008y9bvkbav7lolx` / `cmxxg8pl2008z9bvkb3mqkssd`  
 D15 `cmxxg8pl4009s9bvkk4d23ze3` / `cmxxg8pl4009t9bvkrgkcw01i`  
@@ -490,35 +532,35 @@ D20 `cmxxg8qbu00d19bvkkud4y1n6` / `cmxxg8qbu00d29bvkwfner3jt`
 
 El seed ya separó la meditación de la práctica. Quedan otras intenciones dentro de la práctica.
 
-| Modalidad | ID práctica | ¿Mantener? | Unidades propuestas | ID meditación |
+| Modalidad | ID práctica | ¿Mantener? | Unidades adoptadas | ID meditación |
 |---|---|---|---|---|
-| Principiante | `cmxxg8qzn00dh9bvkgvfmunb9` | Sí, con observación | 1 `PRACTICE` (pasos + pregunta de reflexión) | — |
+| Principiante | `cmxxg8qzn00dh9bvkgvfmunb9` | Sí | 1 `PRACTICE` (pasos + pregunta de reflexión) | — |
 | Medio | `cmxxg8qzn00dj9bvk7r2tcwly` | Dividir | `PRACTICE` (revisión) + `JOURNAL` («Escribe una respuesta…») | `cmxxg8qzn00dk9bvkqozqpn5z` |
-| Avanzado | `cmxxg8qzn00dm9bvka3x1edw0` | Dividir | `PRACTICE`/`REFLECTION` (autoindagación) + `JOURNAL` (escribir tres aprendizajes) | `cmxxg8qzn00dn9bvkza3zw9zl` |
-| Experto | `cmxxg8qzn00dp9bvk97214iqv` | Dividir | `PRACTICE` + `REFLECTION`/`JOURNAL` (indagación y compromiso escrito) + `INTEGRATION` («Plantar un árbol») | `cmxxg8qzn00dq9bvk5kqfudx0` |
+| Avanzado | `cmxxg8qzn00dm9bvka3x1edw0` | Dividir | `PRACTICE` (autoindagación) + `JOURNAL` (escribir tres aprendizajes) | `cmxxg8qzn00dn9bvkza3zw9zl` |
+| Experto | `cmxxg8qzn00dp9bvk97214iqv` | Dividir | `PRACTICE` (comprensión e indagación) + `JOURNAL` (compromiso escrito) + `INTEGRATION` («Plantar un árbol») | `cmxxg8qzn00dq9bvk5kqfudx0` |
 
-El reto extra no es un bloque `challenge` propio: el layout compartido solo muestra `practice` y `meditation` de esa modalidad.
+El reto extra no es un bloque `challenge` propio: el layout compartido solo muestra `practice` y `meditation` de esa modalidad. D19 lo saca de la práctica.
 
 ### 5.6. Inventario de atomicidad — Svadhisthana, bloques compartidos
 
 Patrón común a los días 1–7. Los IDs cambian; la decisión de atomicidad es la misma, salvo el día 3.
 
-| Pieza compartida | ¿Mantener? | Unidades | Tipo | Notas |
+| Pieza compartida | ¿Paso del recorrido? | Unidades | Tipo | Notas |
 |---|---|---|---|---|
-| Programa 2 · Svadhisthana | Sí | 1 | `ORIENTATION` | O cromado; ver §10 |
-| Etapa · Reconocer | Sí | 1 | `ORIENTATION` | En día 2–7 el texto hace de puente con el día anterior |
-| Tema central | Sí | 1 | `ORIENTATION` | Puede agruparse con objetivo e idea |
-| Objetivo del día | Sí | 1 | `ORIENTATION` | Igual |
-| Idea central | Sí | 1 | `ORIENTATION` | Igual |
+| Programa 2 · Svadhisthana | No | 0 pasos | Cabecera | D1 |
+| Etapa · Reconocer | No como paso propio | Sección de `ORIENTATION` | `ORIENTATION` | El título de etapa va a cabecera. El cuerpo orienta la jornada y se agrupa en el paso de orientación |
+| Tema central | Sí, agrupado | 1 paso | `ORIENTATION` | D2 |
+| Objetivo del día | Sí, agrupado | Mismo paso | `ORIENTATION` | D2 |
+| Idea central | Sí, agrupada | Mismo paso | `ORIENTATION` | Presente en los 7 días |
 | Enseñanza central | Sí, salvo día 3 | 1 | `TEACHING` | Ejemplos breves de días 2 y 4 permanecen dentro |
-| Enseñanza central día 3 `cmxxg8rw600fa9bvk70b8kzm7` | Dividir | 2 | `EXAMPLE` + `TEACHING` | Ejemplo: «Imagina que envías un mensaje…» hasta las emociones distintas. Enseñanza: desde «Esto nos permite comprender…» |
+| Enseñanza central día 3 `cmxxg8rw600fa9bvk70b8kzm7` | Dividir | 2 | `EXAMPLE` + `TEACHING` | D11. El bloque abre con el caso y sigue con la explicación. Se conserva el orden de la fuente: el ejemplo ilustra y la enseñanza lo recoge. Ambos quedan en COMPRENDER |
 | Enseñanzas filosóficas | Sí | 1 | `TEACHING` | Analogía del agua del día 6 permanece dentro: es breve |
-| Enseñanza central día 5 | Sí | 1 | `TEACHING` | Los cinco pasos se explican; la práctica del día los aplica después |
-| Afirmación | Sí | 1 | `AFFIRMATION` | Compartida por las 4 modalidades |
+| Enseñanza central día 5 | Sí | 1 | `TEACHING` | D12: los cinco pasos se explican; no son `PRACTICE` |
+| Afirmación | Sí | 1 | `AFFIRMATION` | D10: INTEGRAR |
 | Diario de conciencia | Sí | 1 | `JOURNAL` | 5 preguntas + nota de guardado |
 | Reto de integración | Sí | 1 | `INTEGRATION` | — |
 | Cierre | Sí | 1 | `CLOSING` | — |
-| Referencias y fuentes | No es paso | 0 pasos | Complemento de `TEACHING` | El texto se conserva como anexo |
+| Referencias y fuentes | No es paso | 0 pasos | Complemento de `TEACHING` | D3 |
 
 IDs de enseñanza central por día:  
 D1 `cmxxg8rw600e69bvkbkks1mc3` · D2 `cmxxg8rw600eg9bvkavqpb4wn` · D3 `cmxxg8rw600fa9bvk70b8kzm7` · D4 `cmxxg8rw700g39bvk3e1gbkcg` · D5 `cmxxg8smd00i69bvkaf7ui1jr` · D6 `cmxxg8smc00gx9bvk73sxjemt` · D7 `cmxxg8smc00h69bvkfm4gh4zf`.
@@ -527,15 +569,15 @@ D1 `cmxxg8rw600e69bvkbkks1mc3` · D2 `cmxxg8rw600eg9bvkavqpb4wn` · D3 `cmxxg8rw
 
 **Principiante, práctica 5 min:** mantener como 1 `PRACTICE`. IDs: D1 `cmxxg8rw600ej9bvk8v8y8i9z`, D2 `cmxxg8rw600es9bvkmz2uf00x`, D3 `cmxxg8rw600fl9bvk3er3xhcc`, D4 `cmxxg8rw700ga9bvkfz5hv9st`, D5 `cmxxg8smd00id9bvki6bvewmb`, D6 `cmxxg8smc00hb9bvkkvtp3x74`, D7 `cmxxg8smc00hh9bvkseyo5zf0`.
 
-**Medio, práctica 10 min:** dividir en 3 unidades.
+**Medio, práctica 10 min:** D5. Dividir cuando cambian las actividades.
 
 | Unidad | Fragmento original | Tipo |
 |---|---|---|
 | A | Observación + exploración (pasos 1–2) | `PRACTICE` |
-| B | «Meditación guiada — 2 minutos. Escucha el audio…» | `MEDITATION` |
-| C | Reflexión escrita (paso 4) | `JOURNAL` si se guarda; `REFLECTION` si solo se piensa. Propuesta: `JOURNAL` porque el original dice «Escribe» |
+| B | «Meditación guiada — 2 minutos. Escucha el audio…» | No crea paso. D6: se retira de la presentación de la práctica si no aporta instrucciones propias. Trazabilidad conservada |
+| C | Reflexión escrita (paso 4, «Escribe…») | `JOURNAL` (D9). No depende de que la app persista la respuesta |
 
-El bloque `meditation` del mismo nivel se mantiene como `MEDITATION`. Hay dependencia y posible duplicado con la unidad B. Decisión humana: fusionar o dejar la práctica apuntando al bloque de meditación.
+El bloque `meditation` del mismo nivel es el paso `MEDITATION` canónico. No se concatenan las dos redacciones.
 
 IDs medio práctica / meditación:  
 D1 `cmxxg8rw600er9bvkfwglgwn3` / `cmxxg8rw600et9bvkj0qa19mp`  
@@ -546,7 +588,7 @@ D5 `cmxxg8smd00if9bvk5zmtkb4x` / `cmxxg8smd00ig9bvk8vhm3ej0`
 D6 `cmxxg8smc00hi9bvkf1jmmptx` / `cmxxg8smc00hj9bvkf93nx6a5`  
 D7 `cmxxg8smc00hm9bvk28xpgz2b` / `cmxxg8smc00ho9bvk5luqh4tj`
 
-**Avanzado, práctica 20 min:** dividir en 3 unidades: autoobservación `PRACTICE` (8 min), meditación `MEDITATION` (5 min), integración escrita `JOURNAL` (7 min).
+**Avanzado, práctica 20 min:** `PRACTICE` (autoobservación) + `JOURNAL` (integración escrita). La meditación anunciada no crea un segundo paso; el canónico es el bloque propio.
 
 IDs:  
 D1 `cmxxg8rw600ew9bvkk2fjt2x5` / `cmxxg8rw600ez9bvkbamiw56u`  
@@ -557,7 +599,7 @@ D5 `cmxxg8smd00ii9bvkyxzzzsgp` / `cmxxg8smd00ij9bvkrkfy03on`
 D6 `cmxxg8smc00hn9bvk41kymbsy` / `cmxxg8smc00hp9bvklqebxvik`  
 D7 `cmxxg8smc00hs9bvkgyzanyj7` / `cmxxg8smc00ht9bvk651f4jfn`
 
-**Experto, práctica 25–30 min (días 1–6):** dividir en 2 unidades: comprensión filosófica `PRACTICE` (releer y considerar una pregunta) y autoindagación `JOURNAL` (preguntas + «escribe» / «anota»). La meditación de 15 min permanece en su bloque propio.
+**Experto, práctica 25–30 min (días 1–6):** `PRACTICE` (comprensión filosófica e indagación) + `JOURNAL` («Escribe» / «Anota»). La meditación de 15 min permanece en su bloque propio.
 
 IDs práctica / meditación:  
 D1 `cmxxg8rw600f69bvkxkik4q8z` / `cmxxg8rw600f99bvktiseqvnp`  
@@ -567,9 +609,11 @@ D4 `cmxxg8rw800gi9bvkm6q6x8fl` / `cmxxg8rw800gj9bvknjj5fudp`
 D5 `cmxxg8smd00il9bvkmm7cbhcg` / `cmxxg8smd00im9bvk3ala6ebg`  
 D6 `cmxxg8smc00hu9bvkeig0w90g` / `cmxxg8smc00hv9bvkhupmle9d`
 
-**Experto día 7:** la práctica `cmxxg8smc00hx9bvkmq4yf2wv` tiene 3 tramos. Dividir en `PRACTICE` + `JOURNAL` + `MEDITATION`. El tercer tramo duplica el bloque `cmxxg8smc00hy9bvknu7tq83e`. Conservar ambos textos en la trazabilidad; en el recorrido mostrar una sola meditación (decisión).
+**Experto día 7:** la práctica `cmxxg8smc00hx9bvkmq4yf2wv` tiene 3 tramos. D7: `PRACTICE` + `JOURNAL`. El tercer tramo duplica el bloque `cmxxg8smc00hy9bvknu7tq83e`. Un solo paso `MEDITATION`, con el bloque específico como canónico. La práctica conserva solo sus instrucciones propias. Trazabilidad de ambos originales.
 
-**Meditaciones SVA:** mantener 1 `MEDITATION`. Formato actual `TEXT` (aviso de audio pendiente). Cuando exista archivo, formato `AUDIO` sin cambiar el tipo.
+**Meditaciones SVA:** 1 `MEDITATION` visible. El cuerpo actual es texto con aviso de audio pendiente. Eso es una carencia de recurso, no una meditación reducida a una línea de duración. Cuando exista archivo, el formato pasa a `AUDIO` sin cambiar el tipo.
+
+Si en una revisión editorial el bloque de meditación y el anuncio de la práctica contienen instrucciones distintas, se elige el texto canónico y se preserva la información adicional pertinente. No se concatenan de forma automática.
 
 ---
 
@@ -616,16 +660,16 @@ Se clasificaron las 28 jornadas y las 112 modalidades. No se usó una muestra.
 
 ### 6.2. Muladhara día 1 — `cmxxg8msf000n9bvkvbktcidm`
 
-Contenido **no compartido**: cada modalidad tiene su propio recorrido.
+Contenido **no compartido**: cada modalidad tiene su propio recorrido. No hay ficha de programa. No hay `CLOSING`. La afirmación cierra INTEGRAR.
 
 #### Principiante
 
 | Fase | Paso | Tipo | Título | ID original | Experiencia | Fragmento | Formato | Duración | Interacción | Observaciones |
 |---|---|---|---|---|---|---|---|---|---|---|
 | COMPRENDER | 1 | TEACHING | Enseñanza | `cmxxg8msf000p9bvk3dtuvep2` | Leer la introducción al tema | Cuerpo completo | TEXT | — | no | Sin ORIENTATION en el original |
-| EXPERIMENTAR | 2 | PRACTICE | Ejercicio: volver al presente | `cmxxg8msf000q9bvkgcb256hc` | Seguir 4 pasos y las 3 preguntas | Cuerpo completo | TEXT | — | sí | Preguntas internas al ejercicio |
+| EXPERIMENTAR | 2 | PRACTICE | Ejercicio: volver al presente | `cmxxg8msf000q9bvkgcb256hc` | Seguir 4 pasos y las 3 preguntas | Cuerpo completo | TEXT | — | sí | D14: preguntas internas al ejercicio |
 | EXPERIMENTAR | 3 | REFLECTION | Reflexión | `cmxxg8msf000r9bvklkcagi4v` | Considerar una pregunta | Cuerpo completo | TEXT | — | sí (pensar) | — |
-| CERRAR | 4 | AFFIRMATION | Afirmación | `cmxxg8msf000s9bvkznwa23vy` | Leer la fórmula YO SOY | Solo el texto | TEXT | — | no | Sin CLOSING original. Media demo fuera del paso |
+| INTEGRAR | 4 | AFFIRMATION | Afirmación | `cmxxg8msf000s9bvkznwa23vy` | Leer la fórmula YO SOY | Solo el texto | TEXT | — | no | D10. Sin CLOSING. D13: media demo fuera del recorrido |
 
 #### Medio
 
@@ -635,7 +679,7 @@ Contenido **no compartido**: cada modalidad tiene su propio recorrido.
 | EXPERIMENTAR | 2 | MEDITATION | Práctica de presencia | `cmxxg8msf000y9bvkkmnggt2y` | Atención a pies y respiración | Completo | TEXT | 2 min | sí | Sin audio |
 | EXPERIMENTAR | 3 | REFLECTION | Reflexión personal | `cmxxg8msf000z9bvk2fw411x4` | Tres preguntas | Completo | TEXT | — | sí | — |
 | INTEGRAR | 4 | INTEGRATION | Integración en la vida cotidiana | `cmxxg8msf00109bvk1psk9n3r` | Pregunta ante la preocupación | Completo | TEXT | durante el día | sí | — |
-| CERRAR | 5 | AFFIRMATION | Afirmación | `cmxxg8msf00119bvkf80zjyr8` | YO SOY | Completo | TEXT | — | no | Igual que principiante |
+| INTEGRAR | 5 | AFFIRMATION | Afirmación | `cmxxg8msf00119bvkf80zjyr8` | YO SOY | Completo | TEXT | — | no | Igual que principiante. Sin CLOSING |
 
 #### Avanzado
 
@@ -643,9 +687,9 @@ Contenido **no compartido**: cada modalidad tiene su propio recorrido.
 |---|---|---|---|---|---|---|---|---|---|---|
 | COMPRENDER | 1 | TEACHING | Enseñanza filosófica | `cmxxg8msf00139bvke56x5ykc` | Estudiar impermanencia y estoicismo | Completo | TEXT | — | no | Fuentes dentro del texto |
 | EXPERIMENTAR | 2 | MEDITATION | Observar sin aferrarse | `cmxxg8msf00149bvkzjjkr5cx` | Meditación guiada en texto | Completo | TEXT | 5 min | sí | — |
-| EXPERIMENTAR | 3 | PRACTICE | Ejercicio de autoconocimiento | `cmxxg8msf00159bvk8y7qg24j` | Escribir sobre 3 situaciones | Completo | TEXT | — | sí | — |
+| EXPERIMENTAR | 3 | PRACTICE | Ejercicio de autoconocimiento | `cmxxg8msf00159bvk8y7qg24j` | Escribir sobre 3 situaciones | Completo | TEXT | — | sí | Una actividad de sesión |
 | EXPERIMENTAR | 4 | REFLECTION | Reflexión | `cmxxg8msf00169bvkgdcfpzdi` | Una pregunta | Completo | TEXT | — | sí | — |
-| CERRAR | 5 | AFFIRMATION | Afirmación | `cmxxg8msf00179bvkr8cio7nw` | Variante YO SOY | Completo | TEXT | — | no | — |
+| INTEGRAR | 5 | AFFIRMATION | Afirmación | `cmxxg8msf00179bvkr8cio7nw` | Variante YO SOY | Completo | TEXT | — | no | Sin CLOSING |
 
 #### Experto
 
@@ -653,16 +697,16 @@ Contenido **no compartido**: cada modalidad tiene su propio recorrido.
 |---|---|---|---|---|---|---|---|---|---|---|
 | COMPRENDER | 1 | TEACHING | Investigación profunda | `cmxxg8msf00199bvkahexdjpx` | Leer el marco y las dos perspectivas | Completo | TEXT | — | no | Tono de indagación, función de enseñanza |
 | EXPERIMENTAR | 2 | MEDITATION | Meditación de autoconocimiento | `cmxxg8msf001a9bvk6f1yb73x` | Contemplar con preguntas | Completo | TEXT | 15–20 min | sí | — |
-| INTEGRAR | 3 | INTEGRATION | Mapa de seguridad interior | `cmxxg8msf001b9bvkvxmmm659` | Registrar 3 momentos del día | Completo | TEXT | a lo largo del día | sí | Alternativa: JOURNAL |
+| INTEGRAR | 3 | INTEGRATION | Mapa de seguridad interior | `cmxxg8msf001b9bvkvxmmm659` | Registrar 3 momentos del día | Completo | TEXT | a lo largo del día | sí | D8 |
 | INTEGRAR | 4 | JOURNAL | Investigación personal | `cmxxg8msf001c9bvkdva7slms` | Escribir una respuesta sincera | Completo | TEXT | unos minutos | sí | — |
 | INTEGRAR | 5 | INTEGRATION | Compromiso para el día | `cmxxg8msf001d9bvkkvajni4g` | Pausa antes de actuar | Completo | TEXT | durante el día | sí | — |
-| CERRAR | 6 | AFFIRMATION | Afirmación | `cmxxg8msf001e9bvkz5g8mo6t` | Variante YO SOY | Completo | TEXT | — | no | Sin CLOSING original |
+| INTEGRAR | 6 | AFFIRMATION | Afirmación | `cmxxg8msf001e9bvkz5g8mo6t` | Variante YO SOY | Completo | TEXT | — | no | Sin CLOSING original |
 
 ### 6.3. Muladhara días 2–21 — bloques compartidos por día
 
-Estos pasos son comunes a las cuatro modalidades. En principiante la práctica de 5 min es propia del nivel. En medio, avanzado y experto la práctica y la meditación son propias del nivel.
+Estos pasos son comunes a las cuatro modalidades. En principiante la práctica de 5 min es propia del nivel. En medio, avanzado y experto la práctica y, cuando hay guion, la meditación son propias del nivel.
 
-Orden propuesto de compartidos: PREPARAR → COMPRENDER (Introducción + enseñanzas) → INTEGRAR (diario, reto, afirmación) → CERRAR si existe. La experiencia del nivel se inserta en EXPERIMENTAR, después de COMPRENDER y antes de INTEGRAR.
+Orden adoptado de compartidos: cabecera de programa → PREPARAR (un `ORIENTATION`) → COMPRENDER (Introducción + enseñanzas) → INTEGRAR (diario, reto, afirmación) → CERRAR si existe. La experiencia del nivel se inserta en EXPERIMENTAR, después de COMPRENDER y antes de INTEGRAR.
 
 Forma breve (días 2, 3, 6, 8, 10): sin idea central, sin cierre, sin referencias.  
 Forma completa (resto): con idea, cierre y referencias.
@@ -671,18 +715,17 @@ Forma completa (resto): con idea, cierre y referencias.
 
 | Fase | Tipo | Título | ID | Formato | Interacción |
 |---|---|---|---|---|---|
-| PREPARAR | ORIENTATION | Programa 1 · Muladhara | `cmxxg8mgf00049bvkq32huyh4` | TEXT | no |
-| PREPARAR | ORIENTATION | Tema central | `cmxxg8mgf00059bvklq2832r9` | TEXT | no |
-| PREPARAR | ORIENTATION | Objetivo del día | `cmxxg8mgf00069bvkealedwro` | TEXT | no |
+| Cabecera | — | Programa 1 · Muladhara | `cmxxg8mgf00049bvkq32huyh4` | TEXT | no |
+| PREPARAR | ORIENTATION | Tema y objetivo | `cmxxg8mgf00059bvklq2832r9` · `cmxxg8mgf00069bvkealedwro` | TEXT | no |
 | COMPRENDER | TEACHING | Introducción | `cmxxg8mgf00079bvkp5ggzl4x` | TEXT | no |
 | COMPRENDER | TEACHING | Enseñanzas filosóficas | `cmxxg8mgf00089bvkj8ysu6iy` | TEXT | no |
 | INTEGRAR | JOURNAL | Diario de conciencia | `cmxxg8mgf000a9bvkd2loxuof` | FORM | sí |
 | INTEGRAR | INTEGRATION | Reto de integración | `cmxxg8mgf000b9bvkzw0k6bwi` | TEXT | sí |
-| CERRAR | AFFIRMATION | Afirmación diaria | `cmxxg8mgf00099bvktpps4eoc` | TEXT | no |
+| INTEGRAR | AFFIRMATION | Afirmación diaria | `cmxxg8mgf00099bvktpps4eoc` | TEXT | no |
 
 #### Días 3, 6, 8 y 10 — misma pauta breve
 
-| Día | Jornada | Programa / Tema / Objetivo | Introducción / Enseñanzas | Diario / Reto / Afirmación | Práctica principiante |
+| Día | Jornada | Programa (cabecera) / Tema · Objetivo | Introducción / Enseñanzas | Diario / Reto / Afirmación | Práctica principiante |
 |---|---|---|---|---|---|
 | 3 | `cmxxg8msl00249bvk0uvyoxe1` | `cmxxg8msl00269bvkftwqqjrn` · `cmxxg8msl00279bvk95mej9w4` · `cmxxg8msl00289bvkqxmfpaj7` | `cmxxg8msl00299bvk58ba3z82` · `cmxxg8msl002a9bvkra6c2btn` | `cmxxg8msl002c9bvksyr69x93` · `cmxxg8msl002d9bvkfrrya66h` · `cmxxg8msl002b9bvk2q3t1tof` | `cmxxg8msl002e9bvkbfl4e5u2` |
 | 6 | `cmxxg8o2f002r9bvk6wry0xm1` | `cmxxg8o2f003c9bvk48v7z3cs` · `cmxxg8o2f003d9bvkhrroymyp` · `cmxxg8o2f003e9bvkh3sd8f16` | `cmxxg8o2f003f9bvkobjo1iee` · `cmxxg8o2f003h9bvk8xsqktw6` | `cmxxg8o2f003k9bvk6o0ybjg5` · `cmxxg8o2f003m9bvkmpf0i6w5` · `cmxxg8o2f003j9bvkjlprnh6s` | `cmxxg8o2f003n9bvkmg1v1naa` |
@@ -693,7 +736,8 @@ Forma completa (resto): con idea, cierre y referencias.
 
 | Fase | Tipo | Título | ID |
 |---|---|---|---|
-| PREPARAR | ORIENTATION | Programa / Tema / Objetivo / Idea | `cmxxg8msi001i9bvkla8yqo4j` · `cmxxg8msi001j9bvkqpqarqp2` · `cmxxg8msi001k9bvkc6vgoddu` · `cmxxg8msi001l9bvkpofl8a05` |
+| Cabecera | — | Programa 1 · Muladhara | `cmxxg8msi001i9bvkla8yqo4j` |
+| PREPARAR | ORIENTATION | Tema / Objetivo / Idea | `cmxxg8msi001j9bvkqpqarqp2` · `cmxxg8msi001k9bvkc6vgoddu` · `cmxxg8msi001l9bvkpofl8a05` |
 | COMPRENDER | TEACHING | Introducción / Enseñanzas filosóficas | `cmxxg8msi001m9bvk31mgrzrb` · `cmxxg8msi001n9bvkreive7jc` |
 | INTEGRAR | JOURNAL / INTEGRATION / AFFIRMATION | Diario / Reto / Afirmación | `cmxxg8msi001p9bvky5l98h87` · `cmxxg8msi001q9bvkpdu1kbj8` · `cmxxg8msi001o9bvkajsn4u5s` |
 | CERRAR | CLOSING | Integración y mensaje de cierre | `cmxxg8msi001r9bvkn4e9v4yl` |
@@ -701,7 +745,7 @@ Forma completa (resto): con idea, cierre y referencias.
 
 #### Días 5, 7, 9, 11–21 — misma pauta completa
 
-| Día | Programa · Tema · Objetivo · Idea | Introducción · Enseñanzas | Diario · Reto · Afirmación | Cierre · Referencias |
+| Día | Programa (cabecera) · Tema · Objetivo · Idea | Introducción · Enseñanzas | Diario · Reto · Afirmación | Cierre · Referencias |
 |---|---|---|---|---|
 | 5 | `cmxxg8o2f002u9bvkpx6dsiv2` · `cmxxg8o2f002v9bvkvi1gpdat` · `cmxxg8o2f002w9bvkh27ueeha` · `cmxxg8o2f002x9bvk6qhi1qjs` | `cmxxg8o2f002y9bvkvsrqzgqi` · `cmxxg8o2f002z9bvkbw0a0vi8` | `cmxxg8o2f00329bvk7cjzsbuo` · `cmxxg8o2f00339bvkfxxb75lr` · `cmxxg8o2f00319bvkck6mmtju` | `cmxxg8o2f00349bvkd6i4n6mv` · `cmxxg8o2f00359bvkqvk8977y` |
 | 7 | `cmxxg8o2f00409bvkptmpttrw` · `cmxxg8o2f00419bvk2weoi6ho` · `cmxxg8o2f00429bvkufju108z` · `cmxxg8o2f00439bvkq5z78bzd` | `cmxxg8o2f00449bvkwtxvzjm5` · `cmxxg8o2f00459bvkbgsabn69` | `cmxxg8o2f00479bvk05cwvj5w` · `cmxxg8o2f00489bvk0xnyzi2b` · `cmxxg8o2f00469bvkt60vm8bc` | `cmxxg8o2f00499bvkiexrqhfq` · `cmxxg8o2f004a9bvk3asnxetq` |
@@ -722,34 +766,31 @@ Forma completa (resto): con idea, cierre y referencias.
 
 Tras COMPRENDER, cada modalidad inserta su experiencia. El resto del recorrido compartido continúa.
 
-| Modalidad | EXPERIMENTAR propuesto | Duración observada |
+| Modalidad | EXPERIMENTAR adoptado | Duración observada |
 |---|---|---|
 | Principiante | 1 `PRACTICE` de 5 min; sin meditación formal | 5 min |
-| Medio | `PRACTICE` + `MEDITATION` 2 min | 10 min + 2 min |
-| Avanzado | `PRACTICE` + `MEDITATION` 5 min; a menudo escritura o preguntas dentro de la práctica | 20 min + 5 min |
-| Experto | `PRACTICE` + indagación + `MEDITATION` 15 o 15–20 min | 25–30 min + 15–20 min |
+| Medio | `PRACTICE` + `MEDITATION` 2 min si hay guion | 10 min + 2 min |
+| Avanzado | `PRACTICE` + `MEDITATION` 5 min si hay guion; escritura diferenciada como `JOURNAL` cuando la fuente la pide | 20 min + 5 min |
+| Experto | `PRACTICE` + indagación; `JOURNAL` si pide escritura diferenciada; `MEDITATION` 15 o 15–20 min si hay guion | 25–30 min + 15–20 min |
 
 IDs de práctica y meditación: ver §5.5. Formato actual: `TEXT`. Interacción: sí.
 
-En los días 13–20 el paso `MEDITATION` existe y el cuerpo es la línea de duración/tema.
+En los días 13–20 el bloque `meditation` se conserva y no entra en el recorrido visible.
 
-En el día 21 experto, EXPERIMENTAR incluye también el `INTEGRATION` «Plantar un árbol», extraído de la práctica.
+En el día 21, EXPERIMENTAR puede incluir el `JOURNAL` extraído de la práctica. En experto, INTEGRAR incluye también el `INTEGRATION` «Plantar un árbol».
 
 ### 6.5. Svadhisthana — bloques compartidos por día
 
 Estos pasos son comunes a las cuatro modalidades. En principiante la práctica de 5 min es propia del nivel. En medio, avanzado y experto la práctica y la meditación son propias del nivel.
 
-Orden propuesto de compartidos: PREPARAR (5) → COMPRENDER (2 o 3) → INTEGRAR (diario, reto, afirmación) → CERRAR. La experiencia del nivel se inserta en EXPERIMENTAR, después de COMPRENDER y antes de INTEGRAR.
+Orden adoptado de compartidos: cabecera de programa y etapa → PREPARAR (un `ORIENTATION` con etapa, tema, objetivo e idea) → COMPRENDER (2 o 3) → INTEGRAR (diario, reto, afirmación) → CERRAR. La experiencia del nivel se inserta en EXPERIMENTAR.
 
 #### Día 1 — `cmxxg8rw600du9bvkqi7r3bvk`
 
 | Fase | Tipo | Título | ID | Formato | Interacción |
 |---|---|---|---|---|---|
-| PREPARAR | ORIENTATION | Programa 2 · Svadhisthana | `cmxxg8rw600dz9bvkqfv106re` | TEXT | no |
-| PREPARAR | ORIENTATION | Etapa · Reconocer | `cmxxg8rw600e09bvk06poqkje` | TEXT | no |
-| PREPARAR | ORIENTATION | Tema central | `cmxxg8rw600e29bvknnrfqrso` | TEXT | no |
-| PREPARAR | ORIENTATION | Objetivo del día | `cmxxg8rw600e39bvk7jyv6jsj` | TEXT | no |
-| PREPARAR | ORIENTATION | Idea central | `cmxxg8rw600e49bvkg2nvien4` | TEXT | no |
+| Cabecera | — | Programa 2 · Svadhisthana | `cmxxg8rw600dz9bvkqfv106re` | TEXT | no |
+| PREPARAR | ORIENTATION | Etapa / Tema / Objetivo / Idea | `cmxxg8rw600e09bvk06poqkje` · `cmxxg8rw600e29bvknnrfqrso` · `cmxxg8rw600e39bvk7jyv6jsj` · `cmxxg8rw600e49bvkg2nvien4` | TEXT | no |
 | COMPRENDER | TEACHING | Enseñanza central | `cmxxg8rw600e69bvkbkks1mc3` | TEXT | no |
 | COMPRENDER | TEACHING | Enseñanzas filosóficas | `cmxxg8rw600e89bvk6cdtd2l3` | TEXT | no |
 | INTEGRAR | JOURNAL | Diario de conciencia | `cmxxg8rw600ec9bvkkn13o0ed` | FORM | sí |
@@ -762,7 +803,8 @@ Orden propuesto de compartidos: PREPARAR (5) → COMPRENDER (2 o 3) → INTEGRAR
 
 | Fase | Tipo | Título | ID |
 |---|---|---|---|
-| PREPARAR | ORIENTATION | Programa / Etapa / Tema / Objetivo / Idea | `cmxxg8rw600e59bvk7jss3hx2` · `cmxxg8rw600e79bvkkul2xoag` · `cmxxg8rw600e99bvka0ez9cb3` · `cmxxg8rw600eb9bvkaeqw6edr` · `cmxxg8rw600ed9bvkoa83bv0p` |
+| Cabecera | — | Programa | `cmxxg8rw600e59bvk7jss3hx2` |
+| PREPARAR | ORIENTATION | Etapa / Tema / Objetivo / Idea | `cmxxg8rw600e79bvkkul2xoag` · `cmxxg8rw600e99bvka0ez9cb3` · `cmxxg8rw600eb9bvkaeqw6edr` · `cmxxg8rw600ed9bvkoa83bv0p` |
 | COMPRENDER | TEACHING | Enseñanza central (ejemplo breve dentro) | `cmxxg8rw600eg9bvkavqpb4wn` |
 | COMPRENDER | TEACHING | Enseñanzas filosóficas | `cmxxg8rw600ei9bvk8loqh016` |
 | INTEGRAR | JOURNAL / INTEGRATION / AFFIRMATION | Diario / Reto / Afirmación | `cmxxg8rw600el9bvk6fb5h0fm` · `cmxxg8rw600em9bvkz9k376y6` · `cmxxg8rw600ek9bvk7y8szyot` |
@@ -775,7 +817,8 @@ Igual pauta, con esta diferencia en COMPRENDER:
 
 | Fase | Tipo | Título | ID | Fragmento |
 |---|---|---|---|---|
-| PREPARAR | ORIENTATION ×5 | Programa… Idea | `cmxxg8rw600ex9bvkapadn0gd` · `cmxxg8rw600f19bvk2lb0i4or` · `cmxxg8rw600f39bvk0oulu59z` · `cmxxg8rw600f59bvk6yqxjcii` · `cmxxg8rw600f79bvkug0k2bq4` | Completo |
+| Cabecera | — | Programa | `cmxxg8rw600ex9bvkapadn0gd` | Completo |
+| PREPARAR | ORIENTATION | Etapa / Tema / Objetivo / Idea | `cmxxg8rw600f19bvk2lb0i4or` · `cmxxg8rw600f39bvk0oulu59z` · `cmxxg8rw600f59bvk6yqxjcii` · `cmxxg8rw600f79bvkug0k2bq4` | Completo |
 | COMPRENDER | EXAMPLE | El mensaje sin respuesta | `cmxxg8rw600fa9bvk70b8kzm7` | Desde «Imagina que envías…» hasta «…tristeza o enfado.» |
 | COMPRENDER | TEACHING | Enseñanza central | mismo ID | Desde «Esto nos permite comprender…» hasta el final |
 | COMPRENDER | TEACHING | Enseñanzas filosóficas | `cmxxg8rw600fc9bvkcmgtq377` | Completo |
@@ -783,9 +826,12 @@ Igual pauta, con esta diferencia en COMPRENDER:
 | CERRAR | CLOSING | | `cmxxg8rw600fj9bvkewpsm88x` | |
 | Anexo | Referencias | | `cmxxg8rw600fk9bvkav6w26z3` | |
 
+D11: el ejemplo tiene entidad propia y permanece en COMPRENDER. En esta jornada el bloque abre con el caso y continúa con la explicación; se conserva ese orden de la fuente, sin reescribir párrafos. La trazabilidad de ambos pasos apunta al mismo bloque.
+
 #### Día 4 — `cmxxg8rw700fw9bvk65nnqm5p`
 
-PREPARAR: `cmxxg8rw700fy9bvk4gsrtse5` · `cmxxg8rw700fz9bvkk7k1rz3n` · `cmxxg8rw700g09bvkqgcjrep7` · `cmxxg8rw700g19bvkrzfghjge` · `cmxxg8rw700g29bvkndknm082`  
+Cabecera: `cmxxg8rw700fy9bvk4gsrtse5`  
+PREPARAR: `cmxxg8rw700fz9bvkk7k1rz3n` · `cmxxg8rw700g09bvkqgcjrep7` · `cmxxg8rw700g19bvkrzfghjge` · `cmxxg8rw700g29bvkndknm082`  
 COMPRENDER: `cmxxg8rw700g39bvk3e1gbkcg` (ejemplos breves dentro) · `cmxxg8rw700g49bvkrd3omvvx`  
 INTEGRAR: `cmxxg8rw700g69bvk5zlhn4dt` · `cmxxg8rw700g79bvk6x1sspmp` · `cmxxg8rw700g59bvkoj8q6efe`  
 CERRAR: `cmxxg8rw700g89bvkghv7adz7`  
@@ -793,15 +839,17 @@ Anexo: `cmxxg8rw700g99bvk1o25e8oa`
 
 #### Día 5 — `cmxxg8smd00hz9bvkqcpvpjhb`
 
-PREPARAR: `cmxxg8smd00i19bvkhl4crmyp` · `cmxxg8smd00i29bvkvb9dupjg` · `cmxxg8smd00i39bvkt4efhiul` · `cmxxg8smd00i49bvk195c1g02` · `cmxxg8smd00i59bvket4090nt`  
-COMPRENDER: `cmxxg8smd00i69bvkaf7ui1jr` (cinco pasos dentro de la enseñanza) · `cmxxg8smd00i79bvkhhctwhqe`  
+Cabecera: `cmxxg8smd00i19bvkhl4crmyp`  
+PREPARAR: `cmxxg8smd00i29bvkvb9dupjg` · `cmxxg8smd00i39bvkt4efhiul` · `cmxxg8smd00i49bvk195c1g02` · `cmxxg8smd00i59bvket4090nt`  
+COMPRENDER: `cmxxg8smd00i69bvkaf7ui1jr` (cinco pasos dentro de la enseñanza, D12) · `cmxxg8smd00i79bvkhhctwhqe`  
 INTEGRAR: `cmxxg8smd00i99bvkink1f915` · `cmxxg8smd00ia9bvkdzojy4hz` · `cmxxg8smd00i89bvkjpcyp4on`  
 CERRAR: `cmxxg8smd00ib9bvkhv2rquyl`  
 Anexo: `cmxxg8smd00ic9bvk2nyvauhx`
 
 #### Día 6 — `cmxxg8smc00gm9bvkbftgknj4`
 
-PREPARAR: `cmxxg8smc00gq9bvkor8fcs90` · `cmxxg8smc00gs9bvkik5ux2m6` · `cmxxg8smc00gt9bvkbxgrxujz` · `cmxxg8smc00gu9bvkt5dlb24s` · `cmxxg8smc00gv9bvk1019i4np`  
+Cabecera: `cmxxg8smc00gq9bvkor8fcs90`  
+PREPARAR: `cmxxg8smc00gs9bvkik5ux2m6` · `cmxxg8smc00gt9bvkbxgrxujz` · `cmxxg8smc00gu9bvkt5dlb24s` · `cmxxg8smc00gv9bvk1019i4np`  
 COMPRENDER: `cmxxg8smc00gx9bvk73sxjemt` · `cmxxg8smc00gz9bvk1h9b1a9p` (analogía del agua dentro)  
 INTEGRAR: `cmxxg8smc00h39bvkgx75n7ul` · `cmxxg8smc00h59bvkxt25neym` · `cmxxg8smc00h19bvkagodi0gk`  
 CERRAR: `cmxxg8smc00h79bvkkwwvjng2`  
@@ -809,7 +857,8 @@ Anexo: `cmxxg8smc00h99bvksv8p5gtb`
 
 #### Día 7 — `cmxxg8smc00go9bvkuip78o5s`
 
-PREPARAR: `cmxxg8smc00gw9bvk2i5b7wmh` · `cmxxg8smc00gy9bvkomkzzmca` · `cmxxg8smc00h09bvk6373s2w3` · `cmxxg8smc00h29bvkj2b3e44x` · `cmxxg8smc00h49bvk5uu44e1y`  
+Cabecera: `cmxxg8smc00gw9bvk2i5b7wmh`  
+PREPARAR: `cmxxg8smc00gy9bvkomkzzmca` · `cmxxg8smc00h09bvk6373s2w3` · `cmxxg8smc00h29bvkj2b3e44x` · `cmxxg8smc00h49bvk5uu44e1y`  
 COMPRENDER: `cmxxg8smc00h69bvkfm4gh4zf` · `cmxxg8smc00h89bvkiue3bip7`  
 INTEGRAR: `cmxxg8smc00hc9bvkek9p7o2g` · `cmxxg8smc00hd9bvk7qygkqm7` · `cmxxg8smc00ha9bvkbzjstv03`  
 CERRAR: `cmxxg8smc00he9bvkt7mbez5u`  
@@ -821,37 +870,40 @@ Tras COMPRENDER, cada modalidad inserta su experiencia. El resto del recorrido c
 
 | Día | Principiante EXPERIMENTAR | Medio EXPERIMENTAR | Avanzado EXPERIMENTAR | Experto EXPERIMENTAR |
 |---|---|---|---|---|
-| 1 | PRACTICE 5 min `cmxxg8rw600ej9bvk8v8y8i9z` | PRACTICE obs. + MEDITATION 2 min + JOURNAL escrito, desde `cmxxg8rw600er9bvkfwglgwn3`; MEDITATION `cmxxg8rw600et9bvkj0qa19mp` | PRACTICE + MEDITATION 5 + JOURNAL, desde `cmxxg8rw600ew9bvkk2fjt2x5`; MEDITATION `cmxxg8rw600ez9bvkbamiw56u` | PRACTICE releer + JOURNAL indagación, desde `cmxxg8rw600f69bvkxkik4q8z`; MEDITATION 15 `cmxxg8rw600f99bvktiseqvnp` |
+| 1 | PRACTICE 5 min `cmxxg8rw600ej9bvk8v8y8i9z` | PRACTICE obs. desde `cmxxg8rw600er9bvkfwglgwn3` + MEDITATION `cmxxg8rw600et9bvkj0qa19mp` + JOURNAL escrito del paso 4 | PRACTICE desde `cmxxg8rw600ew9bvkk2fjt2x5` + MEDITATION `cmxxg8rw600ez9bvkbamiw56u` + JOURNAL | PRACTICE + JOURNAL desde `cmxxg8rw600f69bvkxkik4q8z`; MEDITATION 15 `cmxxg8rw600f99bvktiseqvnp` |
 | 2 | `cmxxg8rw600es9bvkmz2uf00x` | `cmxxg8rw600ey9bvkm88mu0p3` + `cmxxg8rw600f09bvkl2xppmtq` | `cmxxg8rw600f89bvk9uhfvqk0` + `cmxxg8rw600fb9bvkkg4jjwxu` | `cmxxg8rw600fg9bvk2ol31e6p` + `cmxxg8rw600fi9bvk95mguqxg` |
 | 3 | `cmxxg8rw600fl9bvk3er3xhcc` | `cmxxg8rw600fn9bvkmkc2i4rk` + `cmxxg8rw600fo9bvk2eow8gmt` | `cmxxg8rw600fq9bvk8la8x8go` + `cmxxg8rw600fr9bvkn6h2e2ze` | `cmxxg8rw600ft9bvk1ggrwccf` + `cmxxg8rw600fu9bvk498i1293` |
 | 4 | `cmxxg8rw700ga9bvkfz5hv9st` | `cmxxg8rw700gc9bvkqyaw44hs` + `cmxxg8rw800gd9bvk5lggugil` | `cmxxg8rw800gf9bvkwfi849zn` + `cmxxg8rw800gg9bvk1u3dwwhg` | `cmxxg8rw800gi9bvkm6q6x8fl` + `cmxxg8rw800gj9bvknjj5fudp` |
 | 5 | `cmxxg8smd00id9bvki6bvewmb` | `cmxxg8smd00if9bvk5zmtkb4x` + `cmxxg8smd00ig9bvk8vhm3ej0` | `cmxxg8smd00ii9bvkyxzzzsgp` + `cmxxg8smd00ij9bvkrkfy03on` | `cmxxg8smd00il9bvkmm7cbhcg` + `cmxxg8smd00im9bvk3ala6ebg` |
 | 6 | `cmxxg8smc00hb9bvkkvtp3x74` | `cmxxg8smc00hi9bvkf1jmmptx` + `cmxxg8smc00hj9bvkf93nx6a5` | `cmxxg8smc00hn9bvk41kymbsy` + `cmxxg8smc00hp9bvklqebxvik` | `cmxxg8smc00hu9bvkeig0w90g` + `cmxxg8smc00hv9bvkhupmle9d` |
-| 7 | `cmxxg8smc00hh9bvkseyo5zf0` | `cmxxg8smc00hm9bvk28xpgz2b` + `cmxxg8smc00ho9bvk5luqh4tj` | `cmxxg8smc00hs9bvkgyzanyj7` + `cmxxg8smc00ht9bvk651f4jfn` | `cmxxg8smc00hx9bvkmq4yf2wv` (3 tramos) + `cmxxg8smc00hy9bvknu7tq83e` |
+| 7 | `cmxxg8smc00hh9bvkseyo5zf0` | `cmxxg8smc00hm9bvk28xpgz2b` + `cmxxg8smc00ho9bvk5luqh4tj` | `cmxxg8smc00hs9bvkgyzanyj7` + `cmxxg8smc00ht9bvk651f4jfn` | `cmxxg8smc00hx9bvkmq4yf2wv` + `cmxxg8smc00hy9bvknu7tq83e` (una sola meditación) |
 
 Duraciones observadas: principiante 5 min, sin meditación formal; medio 10 min + meditación 2 min; avanzado 20 min + 5 min; experto 25–30 min + 15 min.
 
 Formato actual de todas estas prácticas: `TEXT`. Formato actual de meditaciones SVA: `TEXT` con aviso de audio pendiente. Interacción: sí.
 
-### 6.7. Recuento propuesto de pasos (sin anexos)
+El `JOURNAL` extraído de la práctica pertenece a INTEGRAR, después de EXPERIMENTAR. El diario de conciencia compartido sigue siendo otro paso `JOURNAL` de la jornada.
 
-| Recorrido | Pasos aproximados | Notas |
+### 6.7. Recuento adoptado de pasos (sin anexos ni cabecera)
+
+| Recorrido | Pasos | Notas |
 |---|---|---|
-| MUL D1 principiante | 4 | Sin PREPARAR ni CLOSING |
-| MUL D1 medio | 5 | — |
-| MUL D1 avanzado | 5 | — |
-| MUL D1 experto | 6 | — |
-| MUL 2–21 principiante, forma breve | 9 | 3 orientación + 2 enseñanzas + 1 práctica + diario + reto + afirmación. Sin CLOSING |
-| MUL 2–21 principiante, forma completa | 11 | + idea central + cierre. Día 21 igual |
-| MUL 2–21 medio, forma breve | 10 | Práctica + meditación; posible fusión si la práctica solo anuncia minutos |
-| MUL 2–21 medio, forma completa | 12 | + idea + cierre |
-| MUL 2–21 avanzado / experto | 12–14 | Según se separe indagación o escritura de la práctica |
-| MUL 21 experto | 14–15 | Incluye el reto extra «Plantar un árbol» |
-| SVA principiante | 13 | 5 orientación + 2 enseñanzas + 1 práctica + diario + reto + afirmación + cierre. Día 3: 14 si se separa el ejemplo |
-| SVA medio | 16 | Práctica dividida en 3 + meditación propia; posible fusión de meditaciones |
-| SVA avanzado | 16 | Igual esquema |
-| SVA experto días 1–6 | 15 | Práctica dividida en 2 + meditación |
-| SVA experto día 7 | 15 o 16 | Según se fusione la meditación duplicada |
+| MUL D1 principiante | 4 | Sin PREPARAR ni CLOSING. Afirmación en INTEGRAR |
+| MUL D1 medio | 5 | Afirmación en INTEGRAR |
+| MUL D1 avanzado | 5 | Afirmación en INTEGRAR |
+| MUL D1 experto | 6 | Afirmación en INTEGRAR |
+| MUL 2–21 principiante, forma breve | 7 | 1 orientación + 2 enseñanzas + 1 práctica + diario + reto + afirmación. Sin CLOSING |
+| MUL 2–21 principiante, forma completa | 8 | + cierre. Día 21 igual |
+| MUL 2–21 medio, forma breve, días 2–3 | 8 | Práctica + meditación con instrucción |
+| MUL 2–21 medio, forma completa, días 4–12 y 21 | 9 | + cierre. Día 21 medio: 10 si se separa el JOURNAL de la práctica |
+| MUL 2–21 medio, días 13–20 | 8 | Sin paso de meditación visible |
+| MUL 2–21 avanzado / experto, con guion | 9–11 | Según se separe escritura de la práctica |
+| MUL 13–20 avanzado / experto | 8–10 | Sin meditación visible; experto suele sumar JOURNAL |
+| MUL 21 experto | 11 | Incluye JOURNAL de la práctica, meditación y «Plantar un árbol» |
+| SVA principiante | 8 | 1 orientación + 2 enseñanzas + 1 práctica + diario + reto + afirmación + cierre. Día 3: 9 |
+| SVA medio | 10 | Práctica + meditación canónica + JOURNAL de la práctica |
+| SVA avanzado | 10 | Igual esquema |
+| SVA experto días 1–7 | 10 | Práctica + JOURNAL + meditación canónica |
 
 ---
 
@@ -863,7 +915,7 @@ Los tres ejemplos cubren las tres familias del corpus actual.
 
 **Qué se mantiene:** los 4 bloques originales, cada uno como un paso.  
 **Qué se divide:** nada.  
-**Qué cambia de posición:** nada.  
+**Qué cambia de posición:** la afirmación pasa a INTEGRAR.  
 **Qué no entra en el recorrido:** imagen, audio y vídeo de demo asociados a la afirmación.
 
 **PREPARAR**  
@@ -880,86 +932,90 @@ No hay bloque original. No se inventa orientación.
    Texto: pregunta sobre presente, pasado y futuro.
 
 **INTEGRAR**  
-No hay diario ni reto en esta modalidad.
-
-**CERRAR**  
 4. `AFFIRMATION` — Afirmación — `cmxxg8msf000s9bvkznwa23vy`  
    Texto: YO SOY presencia, estabilidad y confianza…  
-   No hay `CLOSING` original.
+   No hay diario ni reto en esta modalidad.
+
+**CERRAR**  
+No hay `CLOSING` original. No se usa la afirmación como cierre.
 
 La persona ve un paso cada vez y avanza cuando quiera.
 
 ### 7.2. Muladhara día 4, medio
 
-**Qué se mantiene:** ficha, introducción, enseñanzas, diario, reto, afirmación, cierre, bloque de meditación.  
+**Qué se mantiene:** introducción, enseñanzas, diario, reto, afirmación, cierre, bloque de meditación.  
+**Qué se agrupa:** tema, objetivo e idea en un `ORIENTATION`.  
+**Qué sale del recorrido como paso:** programa (cabecera) y referencias (anexo).  
 **Qué se divide:** la práctica de 10 min `cmxxg8msi001v9bvkmm3w9lar` se queda como `PRACTICE` (objetivo, ejercicio y preguntas). Los minutos de meditación anunciados apuntan al bloque propio.  
-**Qué cambia de posición:** la experiencia pasa a EXPERIMENTAR, antes del diario y del cierre. Las referencias salen del recorrido y quedan como anexo.  
+**Qué cambia de posición:** la experiencia pasa a EXPERIMENTAR, antes del diario. La afirmación permanece en INTEGRAR.  
 **Compartido:** todos los pasos salvo la experiencia del nivel.
 
+**Cabecera**  
+Programa 1 · Muladhara · `cmxxg8msi001i9bvkla8yqo4j`
+
 **PREPARAR** (compartido)  
-1. `ORIENTATION` — Programa — `cmxxg8msi001i9bvkla8yqo4j`  
-2. `ORIENTATION` — Tema central — `cmxxg8msi001j9bvkqpqarqp2`  
-3. `ORIENTATION` — Objetivo — `cmxxg8msi001k9bvkc6vgoddu`  
-4. `ORIENTATION` — Idea central — `cmxxg8msi001l9bvkpofl8a05`
+1. `ORIENTATION` — Tema, objetivo e idea — `cmxxg8msi001j9bvkqpqarqp2` · `cmxxg8msi001k9bvkc6vgoddu` · `cmxxg8msi001l9bvkpofl8a05`
 
 **COMPRENDER** (compartido)  
-5. `TEACHING` — Introducción — `cmxxg8msi001m9bvk31mgrzrb`  
-6. `TEACHING` — Enseñanzas filosóficas — `cmxxg8msi001n9bvkreive7jc`  
+2. `TEACHING` — Introducción — `cmxxg8msi001m9bvk31mgrzrb`  
+3. `TEACHING` — Enseñanzas filosóficas — `cmxxg8msi001n9bvkreive7jc`  
    Anexo consultable: referencias `cmxxg8msi001s9bvkrcmmt12m`
 
 **EXPERIMENTAR** (propio de medio)  
-7. `PRACTICE` — Ejercicio de introspección — fragmento de `cmxxg8msi001v9bvkmm3w9lar`  
+4. `PRACTICE` — Ejercicio de introspección — fragmento de `cmxxg8msi001v9bvkmm3w9lar`  
    Texto: duración, objetivo, desarrollo y las cinco preguntas. El original dice «Responde mentalmente».  
-8. `MEDITATION` — Meditación 2 min — `cmxxg8msi001w9bvkhzayd7op`  
+5. `MEDITATION` — Meditación 2 min — `cmxxg8msi001w9bvkhzayd7op`  
    Texto: guion completo. La práctica solo anunciaba «2 minutos: meditación guiada».
 
 **INTEGRAR** (compartido)  
-9. `JOURNAL` — Diario de conciencia — `cmxxg8msi001p9bvky5l98h87`  
-10. `INTEGRATION` — Reto — `cmxxg8msi001q9bvkpdu1kbj8`  
-11. `AFFIRMATION` — `cmxxg8msi001o9bvkajsn4u5s`
+6. `JOURNAL` — Diario de conciencia — `cmxxg8msi001p9bvky5l98h87`  
+7. `INTEGRATION` — Reto — `cmxxg8msi001q9bvkpdu1kbj8`  
+8. `AFFIRMATION` — `cmxxg8msi001o9bvkajsn4u5s`
 
 **CERRAR** (compartido)  
-12. `CLOSING` — `cmxxg8msi001r9bvkn4e9v4yl`
+9. `CLOSING` — `cmxxg8msi001r9bvkn4e9v4yl`
 
-Ningún párrafo original se elimina. El cambio es de unidad, orden y visibilidad progresiva.
+Ningún párrafo original se elimina. El cambio es de unidad, orden y visibilidad.
 
-Variante observada, no inventada: en Muladhara día 2 medio la meditación `cmxxg8mgf000f9bvkw10z03cg` es una instrucción compacta; en el día 13 medio `cmxxg8pl2008r9bvkywhl6y52` es solo «2 minutos: meditación guiada sobre autonomía y responsabilidad.» El tipo no cambia. El formato sí.
+Variante observada, no inventada: en Muladhara día 2 medio la meditación `cmxxg8mgf000f9bvkw10z03cg` es una instrucción compacta y sí entra en el recorrido. En el día 13 medio `cmxxg8pl2008r9bvkywhl6y52` es solo «2 minutos: meditación guiada sobre autonomía y responsabilidad.» Ese bloque se conserva y no se muestra como paso disponible.
 
 ### 7.3. Svadhisthana día 1, medio
 
-**Qué se mantiene:** ficha, enseñanzas, diario, reto, afirmación, cierre, bloque de meditación.  
-**Qué se divide:** la práctica de 10 min `cmxxg8rw600er9bvkfwglgwn3` en tres pasos.  
-**Qué cambia de posición:** la experiencia pasa a EXPERIMENTAR, antes del diario y del cierre. Las referencias salen del recorrido y quedan como anexo.  
+**Qué se mantiene:** enseñanzas, diario, reto, afirmación, cierre, bloque de meditación.  
+**Qué se agrupa:** etapa, tema, objetivo e idea en un `ORIENTATION`.  
+**Qué sale del recorrido como paso:** programa (cabecera) y referencias (anexo).  
+**Qué se divide:** la práctica de 10 min `cmxxg8rw600er9bvkfwglgwn3` en `PRACTICE` + `JOURNAL`.  
+**Qué no se duplica:** la meditación. El canónico es `cmxxg8rw600et9bvkj0qa19mp`.  
+**Qué cambia de posición:** la experiencia pasa a EXPERIMENTAR, antes del diario.  
 **Compartido:** todos los pasos salvo la experiencia del nivel.
 
+**Cabecera**  
+Programa 2 · Svadhisthana · `cmxxg8rw600dz9bvkqfv106re`
+
 **PREPARAR** (compartido)  
-1. `ORIENTATION` — Programa — `cmxxg8rw600dz9bvkqfv106re`  
-2. `ORIENTATION` — Etapa — `cmxxg8rw600e09bvk06poqkje`  
-3. `ORIENTATION` — Tema central — `cmxxg8rw600e29bvknnrfqrso`  
-4. `ORIENTATION` — Objetivo — `cmxxg8rw600e39bvk7jyv6jsj`  
-5. `ORIENTATION` — Idea central — `cmxxg8rw600e49bvkg2nvien4`
+1. `ORIENTATION` — Etapa, tema, objetivo e idea — `cmxxg8rw600e09bvk06poqkje` · `cmxxg8rw600e29bvknnrfqrso` · `cmxxg8rw600e39bvk7jyv6jsj` · `cmxxg8rw600e49bvkg2nvien4`
 
 **COMPRENDER** (compartido)  
-6. `TEACHING` — Enseñanza central — `cmxxg8rw600e69bvkbkks1mc3`  
-7. `TEACHING` — Enseñanzas filosóficas — `cmxxg8rw600e89bvk6cdtd2l3`  
+2. `TEACHING` — Enseñanza central — `cmxxg8rw600e69bvkbkks1mc3`  
+3. `TEACHING` — Enseñanzas filosóficas — `cmxxg8rw600e89bvk6cdtd2l3`  
    Anexo consultable: referencias `cmxxg8rw600eh9bvknk8xyyjw`
 
 **EXPERIMENTAR** (propio de medio)  
-8. `PRACTICE` — Observación y exploración — fragmento de `cmxxg8rw600er9bvkfwglgwn3`  
+4. `PRACTICE` — Observación y exploración — fragmento de `cmxxg8rw600er9bvkfwglgwn3`  
    Texto: duración total, objetivo, pasos 1 y 2.  
-9. `MEDITATION` — Meditación 2 min — fragmento del paso 3 de `cmxxg8rw600er9bvkfwglgwn3` **y** bloque `cmxxg8rw600et9bvkj0qa19mp`  
-   Dependencia: ambos hablan de la misma meditación. Propuesta de recorrido: un solo paso `MEDITATION` que conserve las dos redacciones originales, sin reescribirlas. Si se prefiere no fusionar, serían dos pasos seguidos.  
-10. `JOURNAL` — Reflexión escrita de la práctica — paso 4 y resultado esperado de `cmxxg8rw600er9bvkfwglgwn3`
+5. `MEDITATION` — Meditación 2 min — `cmxxg8rw600et9bvkj0qa19mp`  
+   Trazabilidad también al anuncio del paso 3 de la práctica. No se concatenan las dos redacciones.
 
-**INTEGRAR** (compartido)  
-11. `JOURNAL` — Diario de conciencia — `cmxxg8rw600ec9bvkkn13o0ed`  
-12. `INTEGRATION` — Reto — `cmxxg8rw600ee9bvkwrwjwjpi`  
-13. `AFFIRMATION` — `cmxxg8rw600ea9bvky2ctyz4r`
+**INTEGRAR** (propio + compartido)  
+6. `JOURNAL` — Escritura de la práctica — paso 4 y resultado esperado de `cmxxg8rw600er9bvkfwglgwn3`  
+7. `JOURNAL` — Diario de conciencia — `cmxxg8rw600ec9bvkkn13o0ed`  
+8. `INTEGRATION` — Reto — `cmxxg8rw600ee9bvkwrwjwjpi`  
+9. `AFFIRMATION` — `cmxxg8rw600ea9bvky2ctyz4r`
 
 **CERRAR** (compartido)  
-14. `CLOSING` — `cmxxg8rw600ef9bvknwqqo7p7`
+10. `CLOSING` — `cmxxg8rw600ef9bvknwqqo7p7`
 
-Ningún párrafo original se elimina. El cambio es de unidad, orden y visibilidad progresiva.
+Ningún párrafo original se elimina. El anuncio duplicado de meditación deja de ocupar un paso propio y permanece en la trazabilidad.
 
 ---
 
@@ -967,45 +1023,45 @@ Ningún párrafo original se elimina. El cambio es de unidad, orden y visibilida
 
 ### 8.1. Criterio
 
-La profundidad no se expresa solo con más texto. Se expresa con **tipos distintos**, **duración**, **escritura** y **trabajo fuera de la sesión**.
+La profundidad no se expresa solo con más texto. Se expresa con **tipos distintos**, **duración**, **escritura** y **trabajo fuera de la sesión**. Las modalidades conservan sus diferencias pedagógicas.
 
-### 8.2. Muladhara día 1 — observado y propuesto
+### 8.2. Muladhara día 1 — observado y adoptado
 
 | Dimensión | Principiante | Medio | Avanzado | Experto |
 |---|---|---|---|---|
 | Enseñanza | Breve, introductoria | Distingue seguridad y control | Filosófica, dos tradiciones | Marco de investigación personal |
 | Experiencia | Ejercicio de 4 pasos | Meditación 2 min | Meditación 5 min + ejercicio escrito | Meditación 15–20 min |
 | Reflexión | 1 pregunta | 3 preguntas | 1 pregunta | Escritura de investigación |
-| Integración | No hay bloque | Pregunta cotidiana | No hay reto aparte | Mapa del día + compromiso |
+| Integración | Afirmación | Pregunta cotidiana + afirmación | Afirmación | Mapa del día + compromiso + afirmación |
 | Afirmación | Compartida con medio | Igual | Variante | Variante |
-| Fases usadas | COMPRENDER, EXPERIMENTAR, CERRAR | + INTEGRAR | COMPRENDER, EXPERIMENTAR, CERRAR | + INTEGRAR |
+| Fases usadas | COMPRENDER, EXPERIMENTAR, INTEGRAR | Igual | Igual | Igual |
 
-### 8.3. Muladhara días 2–21 — observado y propuesto
+### 8.3. Muladhara días 2–21 — observado y adoptado
 
 | Dimensión | Principiante | Medio | Avanzado | Experto |
 |---|---|---|---|---|
 | Comprensión | Compartida: Introducción + enseñanzas | Compartida | Compartida | Compartida |
 | Práctica | 5 min, una actividad | Observación o introspección | Estudio + ejercicio más largo | Autoindagación |
-| Meditación | No formal | 2 min | 5 min | 15 o 15–20 min |
-| Escritura de la práctica | Casi nunca | A veces una pregunta | A menudo preguntas; día 21 pide escribir | Preguntas; día 13 y 21 piden escribir |
+| Meditación | No formal | 2 min si hay guion; días 13–20 pendientes | 5 min si hay guion; días 13–20 pendientes | 15 o 15–20 min si hay guion; días 13–20 pendientes |
+| Escritura de la práctica | Casi nunca | Día 21 pide escribir | A veces; día 13 y 21 piden escribir | Días 13–20: autoindagación escrita; día 21: compromiso escrito |
 | Diario y reto | Compartidos | Compartidos | Compartidos | Compartidos |
 | Cierre | Cuando la fuente lo trae | Igual | Igual | Igual |
 
-**Límite observado:** en Muladhara 2–21 la enseñanza no cambia con la modalidad. La profundidad está en la experiencia. Eso respeta el contenido actual. No se propone reescribir enseñanzas por nivel.
+**Límite observado:** en Muladhara 2–21 la enseñanza no cambia con la modalidad. La profundidad está en la experiencia. Eso respeta el contenido actual. No se reescriben enseñanzas por nivel.
 
-### 8.4. Svadhisthana — observado y propuesto
+### 8.4. Svadhisthana — observado y adoptado
 
 | Dimensión | Principiante | Medio | Avanzado | Experto |
 |---|---|---|---|---|
 | Comprensión | Compartida | Compartida | Compartida | Compartida |
 | Práctica | 5 min, una actividad | Observación + cuerpo | Autoobservación 8 min | Relectura filosófica + indagación |
-| Meditación | No formal | 2 min | 5 min | 15 min |
+| Meditación | No formal | 2 min, bloque canónico | 5 min, bloque canónico | 15 min, bloque canónico |
 | Escritura de la práctica | No | Sí, 4 min | Sí, 7 min | Sí, anotar descubrimientos |
 | Diario y reto | Compartidos | Compartidos | Compartidos | Compartidos |
 
 **Límite observado:** en Svadhisthana la enseñanza tampoco cambia con la modalidad.
 
-**Muladhara día 1** sí cambia la enseñanza por modalidad. El modelo debe permitir ambos casos: recorrido propio por modalidad, o núcleo compartido + experiencia del nivel.
+**Muladhara día 1** sí cambia la enseñanza por modalidad. El modelo permite ambos casos: recorrido propio por modalidad, o núcleo compartido + experiencia del nivel.
 
 ### 8.5. Qué no hacer
 
@@ -1014,79 +1070,178 @@ La profundidad no se expresa solo con más texto. Se expresa con **tipos distint
 - No ocultar el diario compartido en niveles altos: el original lo declara común.
 - No inventar cierre, idea central o guion de meditación cuando la fuente no los trae.
 - No tratar Muladhara día 1 como si ya usara el layout compartido de los días 2–21.
+- No mostrar una tarjeta de meditación que solo anuncia duración y tema.
+- No usar la afirmación YO SOY para simular un cierre.
 
 ---
 
-## 9. Reglas editoriales
+## 9. Reglas editoriales y de calidad
 
-1. Un bloque tiene una intención pedagógica principal.
+1. Un paso tiene una intención pedagógica reconocible.
 2. No se crea un tipo nuevo por una diferencia visual o de formato.
 3. Un ejemplo breve permanece dentro de `TEACHING`.
-4. Un ejemplo desarrollado puede ser un bloque `EXAMPLE`.
-5. Una práctica compuesta se puede dividir en actividades diferenciadas.
+4. Un ejemplo desarrollado puede ser un paso `EXAMPLE`.
+5. Una práctica compuesta se divide solo cuando cambia la actividad.
 6. Audio y vídeo son formatos o recursos, no funciones.
-7. Las referencias bibliográficas no son necesariamente pasos del recorrido.
-8. Una fase puede contener uno o varios bloques.
+7. Las referencias bibliográficas no interrumpen la experiencia principal.
+8. Una fase puede contener uno o varios pasos.
 9. Una jornada no está obligada a usar todas las fases.
 10. La persona avanza a su propio ritmo.
 11. No se inventa contenido para completar una fase ausente.
 12. Todo paso conserva trazabilidad al identificador original.
 13. Los bloques compartidos se definen una vez por jornada.
-14. La meditación es `MEDITATION` aunque hoy solo exista el texto, el aviso de audio o la línea de duración.
-15. El diario de conciencia es `JOURNAL`, tenga una pregunta o cinco. Una pregunta suelta de Muladhara día 1 es `REFLECTION`.
-16. El orden de fases propuesto puede diferir del `sortOrder` actual; el cambio de orden es editorial, no una reescritura.
-17. Si dos originales describen la misma meditación, el recorrido muestra una experiencia y conserva ambas fuentes.
-18. Los diez tipos forman el catálogo cerrado mientras no aparezca una intención que no quepa en ellos.
+14. Una meditación visible ofrece una experiencia real, no un simple anuncio de duración.
+15. El diario de conciencia es `JOURNAL`, tenga una pregunta o cinco.
+16. El orden de fases puede diferir del `sortOrder` actual; el cambio de orden es editorial, no una reescritura.
+17. Si dos originales describen la misma meditación, el recorrido muestra una experiencia y conserva ambas fuentes. El bloque `meditation` es el canónico.
+18. Los diez tipos forman el catálogo editorial 1.0 mientras no aparezca una intención que no quepa en ellos.
 19. La Introducción de Muladhara 2–21 es `TEACHING`.
 20. Un reto que ocurre fuera de la sesión es `INTEGRATION`, aunque hoy viva dentro de un bloque `practice`.
+21. El título del paso describe la experiencia, no la categoría técnica.
+22. Las preguntas permanecen junto a la actividad que les da sentido.
+23. El contenido escrito conserva su contexto.
+24. Las afirmaciones no sustituyen a los cierres.
+25. Los elementos ausentes en la fuente no se inventan.
+26. Las modalidades conservan sus diferencias pedagógicas.
+27. La clasificación pedagógica y la presentación visual se mantienen diferenciadas.
 
 ---
 
-## 10. Casos que requieren decisión humana
+## 10. Resolución de las decisiones D1–D21
 
-| ID | Caso | Opciones | Recomendación de este análisis |
-|---|---|---|---|
-| D1 | Ficha de programa y etapa | `ORIENTATION` en PREPARAR, o cromado fijo de la jornada | `ORIENTATION` en PREPARAR, para no perder el texto en el recorrido |
-| D2 | Tema, objetivo e idea | 3 pasos o 1 `ORIENTATION` agrupado | 1 paso agrupado, tres campos; menos fatiga |
-| D3 | Referencias | Anexo o último paso opcional | Anexo ligado a las enseñanzas |
-| D4 | Reordenar Muladhara 2–21 y Svadhisthana | Mantener orden actual o pasar experiencia antes de integrar/cerrar | Reordenar: práctica y meditación antes de diario, reto y cierre |
-| D5 | Práctica medio/avanzado SVA | Un `PRACTICE` con secciones o 3 pasos | 3 pasos: cambia la actividad |
-| D6 | Meditación duplicada en práctica y bloque propio (SVA) | Fusionar, o dos pasos | Un paso `MEDITATION` con las dos fuentes |
-| D7 | Día 7 experto SVA, meditación repetida | Igual que D6 | Un paso |
-| D8 | Mapa escrito Muladhara día 1 experto | `INTEGRATION` o `JOURNAL` | `INTEGRATION`, porque ocurre a lo largo del día |
-| D9 | Escritura al final de prácticas SVA | `JOURNAL` o `REFLECTION` | `JOURNAL` si se guarda; si no, `REFLECTION` |
-| D10 | Afirmación | Fase INTEGRAR o CERRAR | INTEGRAR si hay `CLOSING`; CERRAR si no lo hay |
-| D11 | Ejemplo día 3 SVA | Separar `EXAMPLE` o dejarlo en la enseñanza | Separar: el caso está desarrollado |
-| D12 | Cinco pasos del día 5 SVA | Dejarlos en `TEACHING` o crear `PRACTICE` | Dejarlos en `TEACHING`: la práctica del día ya los aplica |
-| D13 | Media demo de Muladhara día 1 | Dejarla en la afirmación o retirarla del recorrido | Fuera del paso de afirmación |
-| D14 | Preguntas dentro del ejercicio principiante MUL D1 | Dejarlas en `PRACTICE` o crear `REFLECTION` | Dejarlas en `PRACTICE`; ya hay una reflexión después |
-| D15 | Introducción MUL 2–21 | `TEACHING` o tipo nuevo | `TEACHING`: explica el tema |
-| D16 | Preguntas dentro de prácticas MUL 2–21 | Dejarlas en `PRACTICE`, o `REFLECTION`/`JOURNAL` | `PRACTICE` si el original dice «responde mentalmente»; `JOURNAL` si pide escribir |
-| D17 | Meditación MUL 13–20 sin guion | Mostrar el paso incompleto, u ocultarlo hasta tener guion | Mostrar el paso con la línea original; no inventar guía |
-| D18 | Días MUL sin cierre (2, 3, 6, 8, 10) | Cerrar con afirmación, o pedir cierre a editorial | Cerrar con afirmación; no redactar un cierre |
-| D19 | Reto extra «Plantar un árbol» | Dejarlo dentro de la práctica experta, o paso `INTEGRATION` | Paso `INTEGRATION` propio, además del reto compartido |
-| D20 | Diario MUL con una sola pregunta | `JOURNAL` o `REFLECTION` | `JOURNAL`: el bloque se llama diario y pide guardar |
-| D21 | Idea central ausente en MUL 2, 3, 6, 8, 10 | Omitir el paso, o pedir el texto | Omitir; no inventar |
+Las 21 decisiones quedan aprobadas como criterio editorial para las jornadas actuales.
 
----
+| ID | Caso | Decisión adoptada |
+|---|---|---|
+| D1 | Ficha de programa y etapa | No son pasos. Van a la cabecera o identificación visual. PREPARAR orienta la jornada |
+| D2 | Tema, objetivo e idea | Un único paso `ORIENTATION` con secciones internas. Si no hay idea central, se omite esa sección |
+| D3 | Referencias | No son pasos. Complemento consultable de las enseñanzas. No desaparecen |
+| D4 | Orden MUL 2–21 y SVA | Reordenar según las cinco fases. La práctica y la meditación van después de comprender |
+| D5 | Prácticas SVA medio y avanzado | Dividir cuando cambian las actividades: `PRACTICE`, `MEDITATION`, `JOURNAL` |
+| D6 | Meditación duplicada en SVA | Un solo `MEDITATION`. Canónico: el bloque específico. No concatenar redacciones |
+| D7 | SVA día 7 experto | Igual que D6 |
+| D8 | Mapa escrito MUL día 1 experto | `INTEGRATION` |
+| D9 | Escritura al final de prácticas SVA | `JOURNAL` si la finalidad es elaborar por escrito. La persistencia técnica no decide el tipo |
+| D10 | Afirmación YO SOY | Siempre INTEGRAR. No se convierte en cierre |
+| D11 | Ejemplo SVA día 3 | `EXAMPLE` en COMPRENDER, después de la enseñanza que ilustra |
+| D12 | Cinco pasos SVA día 5 | Permanecen en `TEACHING` |
+| D13 | Media demo MUL día 1 | Fuera de la afirmación y del recorrido pedagógico |
+| D14 | Preguntas del ejercicio principiante MUL D1 | Permanecen en `PRACTICE` |
+| D15 | Introducción MUL 2–21 | `TEACHING` en COMPRENDER. No hay tipo `INTRODUCTION` |
+| D16 | Preguntas dentro de prácticas MUL 2–21 | Permanecen en la actividad, salvo que cambie de verdad la intención: `PRACTICE`, `REFLECTION` o `JOURNAL` |
+| D17 | Meditación MUL 13–20 sin guion | No se muestra como paso disponible. Registro original conservado y marcado como pendiente editorial |
+| D18 | Jornadas sin cierre textual | No se inventa cierre. Pueden terminar en el último paso de INTEGRAR |
+| D19 | «Plantar un árbol» | `INTEGRATION` independiente |
+| D20 | Diario con una sola pregunta | `JOURNAL` si la intención es registrar por escrito |
+| D21 | Jornadas sin idea central | Omitir el elemento. No generar una idea a partir del título u otro texto |
 
-## 11. Recomendaciones para la siguiente fase de diseño
+### 10.1. Aplicación de D1 al bloque «Etapa» de Svadhisthana
 
-1. Validar con una persona el catálogo de diez tipos y las decisiones D1–D21.
-2. No diseñar todavía el editor ni la UI de pasos hasta cerrar esa validación.
-3. En la fase siguiente, el editor debería ofrecer una ficha distinta por tipo (pasos de práctica, preguntas de diario, duración de meditación, fórmula de afirmación).
-4. El reproductor de jornada debería mostrar un paso cada vez, con avance libre y visión de la fase actual.
-5. Representar por separado: tipo, fase, formato, recurso, modalidad y marca de compartido.
-6. Conservar los identificadores actuales como origen de cada paso, aunque el almacenamiento futuro cambie.
-7. Cuando existan audios de meditación, asociarlos al paso `MEDITATION`, no a la afirmación.
-8. Pedir a editorial el guion de las 24 meditaciones de Muladhara 13–20 antes de diseñar el reproductor de audio.
-9. Volver a pasar este modelo cuando entren Svadhisthana 8–21 u otro programa: el corpus actual cubre 28 de 147 jornadas.
-10. No asumir que todos los programas usarán el layout compartido de Svadhisthana, el layout compartido de Muladhara 2–21, o el layout por modalidad de Muladhara día 1.
-11. No asumir que Muladhara día 1 representa al resto del programa 1: es la única jornada con enseñanza distinta por modalidad.
+El título «Etapa · Reconocer» es identificación de catálogo y va a la cabecera.
+
+El cuerpo de ese bloque orienta el momento del programa («Comenzamos observando nuestro mundo emocional…», «Hoy cerramos la primera etapa…»). Ese texto no es información administrativa. Se incorpora como sección del paso `ORIENTATION`, sin crear un paso propio de etapa.
+
+En Muladhara 2–21 no hay bloque de etapa separado: el dato vive en el cuerpo de «Programa 1 · Muladhara» y permanece en la cabecera.
 
 ---
 
-## Anexo. Trazabilidad mínima
+## 11. Trazabilidad de transformaciones
+
+Esta sección cumple la revisión previa a cualquier cambio estructural. Los 498 bloques originales siguen en base.
+
+### 11.1. Pasos que agrupan varios bloques
+
+| Paso resultante | Bloques de origen | Ámbito |
+|---|---|---|
+| `ORIENTATION` | Tema central + objetivo del día [+ idea central] | Muladhara 2–21, todas las modalidades |
+| `ORIENTATION` | Etapa + tema central + objetivo del día + idea central | Svadhisthana 1–7, todas las modalidades |
+| `MEDITATION` canónico con trazabilidad doble | Bloque `meditation` + anuncio dentro de `practice` | Svadhisthana medio, avanzado y experto día 7 |
+
+### 11.2. Pasos que proceden de una división
+
+| Origen | Pasos resultantes | Ámbito |
+|---|---|---|
+| Enseñanza central día 3 SVA `cmxxg8rw600fa9bvk70b8kzm7` | `EXAMPLE` + `TEACHING` | Compartido |
+| Práctica medio SVA | `PRACTICE` + `JOURNAL`; meditación canónica del bloque propio | 7 días |
+| Práctica avanzado SVA | `PRACTICE` + `JOURNAL`; meditación canónica del bloque propio | 7 días |
+| Práctica experto SVA días 1–6 | `PRACTICE` + `JOURNAL` | 6 días |
+| Práctica experto SVA día 7 | `PRACTICE` + `JOURNAL`; meditación canónica del bloque propio | 1 día |
+| Práctica medio MUL día 21 | `PRACTICE` + `JOURNAL` | `cmxxg8qzn00dj9bvk7r2tcwly` |
+| Práctica avanzado MUL día 21 | `PRACTICE` + `JOURNAL` | `cmxxg8qzn00dm9bvka3x1edw0` |
+| Práctica experto MUL día 21 | `PRACTICE` + `JOURNAL` + `INTEGRATION` | `cmxxg8qzn00dp9bvk97214iqv` |
+| Práctica avanzado MUL día 13 | `PRACTICE` + `JOURNAL` | `cmxxg8pl2008v9bvkx31wl2er` |
+| Práctica experto MUL días 13–20 | `PRACTICE` + `JOURNAL` | IDs de §5.5 |
+
+### 11.3. Bloques excluidos del recorrido y motivo
+
+| Bloque o recurso | Motivo | Conservación |
+|---|---|---|
+| «Programa 1 · Muladhara» / «Programa 2 · Svadhisthana» | D1: identificación de catálogo | Cabecera; trazabilidad al bloque |
+| «Referencias y fuentes» | D3: material complementario | Anexo de las enseñanzas |
+| 24 bloques `meditation` de MUL 13–20 | D17: solo duración y tema | Registro original; pendiente editorial; fuera del recorrido visible |
+| Imagen, audio y vídeo de demo en `cmxxg8msf000s9bvkznwa23vy` | D13: fixtures técnicos | Fuera del recorrido hasta decisión de uso real o sustitución |
+| Anuncio de meditación dentro de prácticas SVA | D6/D7: duplicado | Trazabilidad; no se muestra como segundo paso |
+
+### 11.4. Contenidos pendientes de completar
+
+| Carencia | Dónde | Tratamiento |
+|---|---|---|
+| Guion de meditación | 24 bloques de MUL 13–20, medio/avanzado/experto | Pedir a editorial. No inventar. No mostrar como meditación disponible |
+| Cierre textual | MUL días 2, 3, 6, 8 y 10 | La jornada es navegable sin CERRAR. Se puede pedir cierre más adelante |
+| Idea central | MUL días 2, 3, 6, 8 y 10 | Característica de la fuente. La orientación muestra tema y objetivo |
+| Audio de meditación | Svadhisthana, bloques `meditation` | El paso existe; el recurso está pendiente. Distinto de D17 |
+| Uso real de los tres medios de demo | MUL día 1 principiante | Fuera del recorrido |
+
+La ausencia debe permanecer visible en el backoffice como carencia editorial.
+
+---
+
+## 12. Implicaciones para la implementación
+
+Estas decisiones permiten avanzar con el modelo editorial y la experiencia visual por fases.
+
+Antes de consolidar transformaciones de contenido en base de datos:
+
+1. Revisar esta versión 1.0 del modelo.
+2. Mantener la tabla de trazabilidad entre bloques originales y pasos resultantes.
+3. Distinguir agrupaciones, divisiones, exclusiones y pendientes.
+4. Mantener diferenciadas la clasificación pedagógica y la presentación visual.
+
+No es necesario modificar la base de datos de inmediato.
+
+Cuando se implemente la presentación:
+
+1. El reproductor de jornada muestra un paso cada vez, con avance libre y visión de la fase actual.
+2. Programa, chakra y etapa viven en la cabecera.
+3. El paso `ORIENTATION` presenta secciones internas, sin pantallas vacías.
+4. Las referencias se consultan sin ocupar la secuencia principal.
+5. Las meditaciones sin guion no aparecen como pasos disponibles.
+6. Los medios de demo no se muestran como contenido pedagógico.
+7. Representar por separado: tipo, fase, formato, recurso, modalidad y marca de compartido.
+8. Conservar los identificadores actuales como origen de cada paso, aunque el almacenamiento futuro cambie.
+9. Cuando existan audios de meditación, asociarlos al paso `MEDITATION`, no a la afirmación.
+10. Volver a pasar este modelo cuando entren Svadhisthana 8–21 u otro programa.
+11. No asumir que todos los programas usarán el layout compartido de Svadhisthana, el de Muladhara 2–21 o el layout por modalidad de Muladhara día 1.
+
+La app actual todavía presenta bloques, no esta gramática completa. El reorden por fases ya ensayado en presentación no sustituye D1, D2, D6, D10, D17 ni D18.
+
+---
+
+## 13. Límites y revisión futura
+
+El corpus actual contiene 28 de las 147 jornadas previstas.
+
+Estas decisiones orientan las jornadas actuales. No implican que las 147 deban seguir una plantilla rígida.
+
+Cuando se incorporen nuevas jornadas o programas, se aplicarán los mismos principios y se revisará el catálogo si aparece una intención pedagógica nueva.
+
+Las ausencias de contenido, especialmente las meditaciones sin guion y los cierres no suministrados, deben permanecer visibles como pendientes editoriales.
+
+**La estructura debe ayudar a la persona a profundizar en su experiencia. No debe convertirse en una obligación adicional.**
+
+---
+
+## Anexo. Trazabilidad mínima de jornadas
 
 | Jornada | ID |
 |---|---|
@@ -1121,4 +1276,4 @@ La profundidad no se expresa solo con más texto. Se expresa con **tipos distint
 | Svadhisthana día 6 | `cmxxg8smc00gm9bvkbftgknj4` |
 | Svadhisthana día 7 | `cmxxg8smc00go9bvkuip78o5s` |
 
-Los 498 bloques originales siguen en base. Esta propuesta no los altera.
+Los 498 bloques originales siguen en base. Esta resolución no los altera.

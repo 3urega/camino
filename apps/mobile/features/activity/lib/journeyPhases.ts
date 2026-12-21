@@ -1,3 +1,8 @@
+/**
+ * Capa de presentación provisional: asigna fases y reordena bloques API sin mutar seed/BD.
+ * Alineado con D4/D10/D18/D21 del modelo editorial (§10 EDITORIAL-EXPERIENCE-MODEL).
+ * Pendiente validación humana D1–D21. Ver docs/design/EXPERIENCE-PHASED-JOURNEY-v1.0.md.
+ */
 import type { EditorialContentBlock } from '@camino/contracts';
 
 import { blockKindLabel } from '@/features/activity/lib/blockKindLabel';

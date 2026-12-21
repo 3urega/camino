@@ -28,6 +28,7 @@ export function ActivityJourneyNav({
         accessibilityState={{ disabled: !canGoPrevious }}
         style={({ pressed }) => [
           styles.button,
+          styles.buttonPrevious,
           {
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surfaceMuted,
@@ -46,6 +47,7 @@ export function ActivityJourneyNav({
         accessibilityState={{ disabled: !canGoNext }}
         style={({ pressed }) => [
           styles.button,
+          styles.buttonNext,
           {
             borderColor: theme.colors.accent,
             backgroundColor: theme.colors.accent,
@@ -66,7 +68,6 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   button: {
-    flex: 1,
     minHeight: 48,
     borderWidth: 1,
     borderRadius: 12,
@@ -74,5 +75,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 12,
     paddingVertical: 12,
+  },
+  buttonPrevious: {
+    flex: 0.9,
+  },
+  buttonNext: {
+    flex: 1.1,
   },
 });

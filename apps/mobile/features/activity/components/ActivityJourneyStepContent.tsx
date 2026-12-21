@@ -36,5 +36,5 @@ export function ActivityJourneyStepContent({
       />
     );
   }
-  return <ActivityEditorialBlock block={block} />;
+  return <ActivityEditorialBlock block={block} embeddedInJourney />;
 }

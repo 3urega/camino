@@ -31,7 +31,7 @@ Si falta texto editorial: modalidades con bloques `teaching` mínimos y cuerpo e
 curl -s http://localhost:3000/content/programs
 ```
 
-Tras seed actual: se esperan **2** entradas (`muladhara`, `svadhisthana`) hasta ampliar seed a 7.
+Tras BATCH-23-ISSUE-02: se esperan **7** entradas (ver [issue-02-seven-program-seed.md](./issue-02-seven-program-seed.md)).
 
 ## Referencias
 

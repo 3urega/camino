@@ -50,6 +50,7 @@ Las carpetas vacías se crean cuando haya primer artefacto; no hace falta rellen
 | Tab bar preview | [`design-system/TAB-BAR-SPEC.md`](design-system/TAB-BAR-SPEC.md) | Shell producto BATCH-15 |
 | Criterios animación | [`motion/SPEC-03-animation-criteria.md`](motion/SPEC-03-animation-criteria.md) | Borrador SPEC-03 |
 | **Hero chakra (exports)** | [`assets/chakra-yantras/README.md`](assets/chakra-yantras/README.md) | Muladhara + Svadhisthana en app; 5 placeholders |
+| Recorrido por fases v1.0 | [`EXPERIENCE-PHASED-JOURNEY-v1.0.md`](EXPERIENCE-PHASED-JOURNEY-v1.0.md) | Spec UI actividad; ref. [`references/opcion-2-recorrido-por-fases.png`](references/opcion-2-recorrido-por-fases.png) |
 
 ## Para agentes
 

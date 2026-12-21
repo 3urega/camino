@@ -12,10 +12,11 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "node -e \"console.log('mobile: no unit tests yet')\""
+    "test": "vitest run"
   },
   "dependencies": {
     "@camino/contracts": "workspace:*",
+    "@expo/vector-icons": "^15.0.3",
     "@expo-google-fonts/cormorant-garamond": "^0.4.1",
     "@expo-google-fonts/inter": "^0.4.3",
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -42,6 +43,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^2.1.8"
   }
 }

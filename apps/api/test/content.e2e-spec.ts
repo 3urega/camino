@@ -16,6 +16,7 @@ import { SVADHISTHANA_DAY_4_TITLE } from '../prisma/seed/svadhisthana-day-4';
 import { SVADHISTHANA_DAY_5_TITLE } from '../prisma/seed/svadhisthana-day-5';
 import { SVADHISTHANA_DAY_6_TITLE } from '../prisma/seed/svadhisthana-day-6';
 import { SVADHISTHANA_DAY_7_TITLE } from '../prisma/seed/svadhisthana-day-7';
+import { EDITORIAL_PROGRAM_JOURNEY_SLUGS } from '@camino/contracts';
 import {
   EDITORIAL_FIXTURE_PROGRAM_SLUG,
   seedEditorialFixture,
@@ -50,13 +51,27 @@ describe('Content read API (e2e)', () => {
     const res = await request(app.getHttpServer()).get('/content/programs').expect(200);
 
     const parsed = editorialProgramsListResponseSchema.parse(res.body);
-    expect(parsed.programs.length).toBeGreaterThanOrEqual(2);
+    expect(parsed.programs).toHaveLength(EDITORIAL_PROGRAM_JOURNEY_SLUGS.length);
+    EDITORIAL_PROGRAM_JOURNEY_SLUGS.forEach((slug, index) => {
+      expect(parsed.programs[index]?.slug).toBe(slug);
+      expect(parsed.programs[index]?.journeyOrder).toBe(index + 1);
+    });
     expect(parsed.programs[0]?.slug).toBe(EDITORIAL_FIXTURE_PROGRAM_SLUG);
-    expect(parsed.programs[0]?.journeyOrder).toBe(1);
     expect(parsed.programs[1]?.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
-    expect(parsed.programs[1]?.journeyOrder).toBe(2);
     for (let i = 1; i < parsed.programs.length; i++) {
       expect(parsed.programs[i]!.journeyOrder).toBeGreaterThan(parsed.programs[i - 1]!.journeyOrder);
+    }
+  });
+
+  it('GET /content/programs/:slug/days/1 returns ≥1 modality for each journey program (DF-05-01)', async () => {
+    for (const slug of EDITORIAL_PROGRAM_JOURNEY_SLUGS) {
+      const res = await request(app.getHttpServer())
+        .get(`/content/programs/${slug}/days/1`)
+        .expect(200);
+      const parsed = editorialDayDetailResponseSchema.parse(res.body);
+      expect(parsed.modalities.length).toBeGreaterThanOrEqual(1);
+      const hasBlock = parsed.modalities.some((m) => m.blocks.length > 0);
+      expect(hasBlock).toBe(true);
     }
   });
 

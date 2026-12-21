@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-23-ISSUE-01 DF-05-01 and programs catalog read API
-- [ ] BATCH-23-ISSUE-02 Seven-program seed shells and minimum day structure
+- [x] BATCH-23-ISSUE-02 Seven-program seed shells and minimum day structure
 - [ ] BATCH-23-ISSUE-03 SPEC-05 seed-wave plan and BATCH-23 evidence
 
 ## BATCH-23-ISSUE-01 DF-05-01 and programs catalog read API
@@ -55,7 +55,7 @@ API unit/e2e for list route; manual curl in evidence.
 
 ## BATCH-23-ISSUE-02 Seven-program seed shells and minimum day structure
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-23
 - Depends on: BATCH-23-ISSUE-01
@@ -79,10 +79,10 @@ None beyond seed data shape already in Prisma.
 
 ### Acceptance criteria
 
-- [ ] After migrate + seed, list API returns 7 programs.
-- [ ] Each program slug resolves day 1 with non-empty modalities array (DF-05-01).
-- [ ] Plan B programs flagged in evidence doc.
-- [ ] Root or API e2e updated and green.
+- [x] After migrate + seed, list API returns 7 programs.
+- [x] Each program slug resolves day 1 with non-empty modalities array (DF-05-01).
+- [x] Plan B programs flagged in evidence doc.
+- [x] Root or API e2e updated and green.
 
 ### Verification
 
