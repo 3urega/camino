@@ -8,6 +8,8 @@ import {
 } from '@camino/schemas';
 import { AppModule } from '../src/app.module';
 import { MULADHARA_DAY_1_TITLE } from '../prisma/seed/muladhara-day-1';
+import { MULADHARA_DAY_2_TITLE } from '../prisma/seed/muladhara-day-2';
+import { MULADHARA_DAY_21_TITLE } from '../prisma/seed/muladhara-day-21';
 import { SVADHISTHANA_DAY_2_TITLE } from '../prisma/seed/svadhisthana-day-2';
 import { SVADHISTHANA_DAY_3_TITLE } from '../prisma/seed/svadhisthana-day-3';
 import { SVADHISTHANA_DAY_4_TITLE } from '../prisma/seed/svadhisthana-day-4';
@@ -27,7 +29,7 @@ describe('Content read API (e2e)', () => {
 
   beforeAll(async () => {
     await seedEditorialFixture();
-  });
+  }, 120000);
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
@@ -39,7 +41,9 @@ describe('Content read API (e2e)', () => {
   });
 
   afterEach(async () => {
-    await app.close();
+    if (app) {
+      await app.close();
+    }
   });
 
   it('GET /content/programs returns published programs in journey order', async () => {
@@ -56,7 +60,7 @@ describe('Content read API (e2e)', () => {
     }
   });
 
-  it('GET /content/programs/:slug returns Muladhara day-1 demo program', async () => {
+  it('GET /content/programs/:slug returns Muladhara days 1–21', async () => {
     const slug = EDITORIAL_FIXTURE_PROGRAM_SLUG;
     const res = await request(app.getHttpServer()).get(`/content/programs/${slug}`).expect(200);
 
@@ -64,9 +68,12 @@ describe('Content read API (e2e)', () => {
     expect(parsed.slug).toBe(slug);
     expect(parsed.title).toBe('Muladhara');
     expect(parsed.description?.toLowerCase() ?? '').not.toContain('fixture');
-    expect(parsed.days).toHaveLength(1);
-    expect(parsed.days[0]?.ordinal).toBe(1);
-    expect(parsed.days[0]?.title).toBe(MULADHARA_DAY_1_TITLE);
+    expect(parsed.days).toHaveLength(21);
+    expect(parsed.days.map((d) => d.ordinal).sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 21 }, (_, i) => i + 1),
+    );
+    expect(parsed.days.find((d) => d.ordinal === 1)?.title).toBe(MULADHARA_DAY_1_TITLE);
+    expect(parsed.days.find((d) => d.ordinal === 21)?.title).toBe(MULADHARA_DAY_21_TITLE);
   });
 
   it('GET /content/programs/:slug/days/:ordinal returns day-1 demo with four modalities', async () => {
@@ -115,6 +122,39 @@ describe('Content read API (e2e)', () => {
     expect(
       experto?.blocks.some((b) => b.body?.includes('YO SOY presencia, estabilidad y confianza')),
     ).toBe(true);
+  });
+
+  it('GET Muladhara day 2 uses shared-on-principiante layout', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${EDITORIAL_FIXTURE_PROGRAM_SLUG}/days/2`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(MULADHARA_DAY_2_TITLE);
+    expect(parsed.modalities).toHaveLength(4);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    expect(principiante?.blocks.some((b) => b.kind === 'teaching')).toBe(true);
+    expect(principiante?.blocks.some((b) => b.kind === 'affirmation')).toBe(true);
+    expect(principiante?.blocks.some((b) => b.title === 'Diario de conciencia')).toBe(true);
+    const medio = parsed.modalities.find((m) => m.slug === 'medio');
+    expect(medio?.blocks.every((b) => b.kind === 'practice' || b.kind === 'meditation')).toBe(
+      true,
+    );
+  });
+
+  it('GET Muladhara day 21 includes expert extra challenge text', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${EDITORIAL_FIXTURE_PROGRAM_SLUG}/days/21`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(MULADHARA_DAY_21_TITLE);
+    const experto = parsed.modalities.find((m) => m.slug === 'experto');
+    const corpus = (experto?.blocks ?? []).map((b) => b.body ?? '').join(' ');
+    expect(corpus).toContain('Plantar un árbol');
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const shared = (principiante?.blocks ?? []).map((b) => b.body ?? '').join(' ');
+    expect(shared).toContain('Svadhisthana');
   });
 
   it('GET /content/programs/svadhisthana returns days 1–7', async () => {

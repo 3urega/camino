@@ -442,15 +442,15 @@ Otras subcarpetas (`wireframes/`, `components/`, …) — ver [`design/README.md
 #### `CONTENT-DATABASE-AUDIT.md`
 
 - **Qué es:** Auditoría de solo lectura del contenido editorial persistido (programas, jornadas, bloques, multimedia).
-- **Estado:** Informe 2026-12-19 — 8 jornadas en base (Muladhara D1 + Svadhisthana D1–D7).
+- **Estado:** Informe 2026-12-21 — 28 jornadas en base (Muladhara D1–D21 + Svadhisthana D1–D7).
 - **Buscar aquí:** §1 resumen; §5 taxonomía función/formato/recurso; §6 clasificación por jornada; §7 patrones; §10 anomalías; §12 respuestas con datos.
-- **No usar para:** diseñar el modelo editorial nuevo ni modificar seeds/API.
+- **No usar para:** diseñar el modelo editorial nuevo. El inventario describe la base después de cargar Muladhara completo.
 
 #### `EDITORIAL-EXPERIENCE-MODEL.md`
 
 - **Qué es:** Propuesta de gramática editorial (10 tipos, 5 fases) y recorridos secuenciales a partir de la auditoría.
-- **Estado:** Propuesta 2026-12-19 — pendiente de validación humana. Sin implementación.
-- **Buscar aquí:** §2 catálogo; §3 fases; §5 atomicidad; §6 clasificación de las 8 jornadas; §7 tres ejemplos; §10 decisiones pendientes.
+- **Estado:** Propuesta 2026-12-21 — pendiente de validación humana. Sin implementación. Cubre las 28 jornadas en base (Muladhara D1–D21 + Svadhisthana D1–D7).
+- **Buscar aquí:** §2 catálogo; §3 fases; §5 atomicidad; §6 clasificación de las 28 jornadas; §7 tres ejemplos; §10 decisiones pendientes.
 - **Depende de:** [`CONTENT-DATABASE-AUDIT.md`](analysis/CONTENT-DATABASE-AUDIT.md).
 
 ---
@@ -524,3 +524,5 @@ Ver sección **Mantenimiento documental** en `AGENTS.md`.
 | 2026-12-11 | Creación del README exhaustivo de `docs/` |
 | 2026-12-19 | Alta de `analysis/CONTENT-DATABASE-AUDIT.md` |
 | 2026-12-19 | Alta de `analysis/EDITORIAL-EXPERIENCE-MODEL.md` |
+| 2026-12-21 | Ampliación de `analysis/CONTENT-DATABASE-AUDIT.md` tras cargar Muladhara D1–D21 |
+| 2026-12-21 | Reescritura de `analysis/EDITORIAL-EXPERIENCE-MODEL.md` sobre las 28 jornadas |

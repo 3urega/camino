@@ -39,7 +39,7 @@ pnpm db:migrate:deploy
 pnpm db:seed
 ```
 
-(`db:seed` carga el día demo Muladhara SPEC-04: programa `muladhara`, jornada 1, 4 modalidades desde DOC-03.1 §4.1.)
+(`db:seed` carga Muladhara completo: programa `muladhara`, jornadas 1–21, 4 modalidades desde DOC-03.1; y Svadhisthana jornadas 1–7 desde DOC-03.2.)
 
 **Con Docker local:**
 

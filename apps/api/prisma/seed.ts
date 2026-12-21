@@ -6,6 +6,106 @@ import {
   MULADHARA_DAY_1_TITLE,
 } from './seed/muladhara-day-1';
 import {
+  buildMuladharaDay2ModalitiesCreate,
+  MULADHARA_DAY_2_ORDINAL,
+  MULADHARA_DAY_2_TITLE,
+} from './seed/muladhara-day-2';
+import {
+  buildMuladharaDay3ModalitiesCreate,
+  MULADHARA_DAY_3_ORDINAL,
+  MULADHARA_DAY_3_TITLE,
+} from './seed/muladhara-day-3';
+import {
+  buildMuladharaDay4ModalitiesCreate,
+  MULADHARA_DAY_4_ORDINAL,
+  MULADHARA_DAY_4_TITLE,
+} from './seed/muladhara-day-4';
+import {
+  buildMuladharaDay5ModalitiesCreate,
+  MULADHARA_DAY_5_ORDINAL,
+  MULADHARA_DAY_5_TITLE,
+} from './seed/muladhara-day-5';
+import {
+  buildMuladharaDay6ModalitiesCreate,
+  MULADHARA_DAY_6_ORDINAL,
+  MULADHARA_DAY_6_TITLE,
+} from './seed/muladhara-day-6';
+import {
+  buildMuladharaDay7ModalitiesCreate,
+  MULADHARA_DAY_7_ORDINAL,
+  MULADHARA_DAY_7_TITLE,
+} from './seed/muladhara-day-7';
+import {
+  buildMuladharaDay8ModalitiesCreate,
+  MULADHARA_DAY_8_ORDINAL,
+  MULADHARA_DAY_8_TITLE,
+} from './seed/muladhara-day-8';
+import {
+  buildMuladharaDay9ModalitiesCreate,
+  MULADHARA_DAY_9_ORDINAL,
+  MULADHARA_DAY_9_TITLE,
+} from './seed/muladhara-day-9';
+import {
+  buildMuladharaDay10ModalitiesCreate,
+  MULADHARA_DAY_10_ORDINAL,
+  MULADHARA_DAY_10_TITLE,
+} from './seed/muladhara-day-10';
+import {
+  buildMuladharaDay11ModalitiesCreate,
+  MULADHARA_DAY_11_ORDINAL,
+  MULADHARA_DAY_11_TITLE,
+} from './seed/muladhara-day-11';
+import {
+  buildMuladharaDay12ModalitiesCreate,
+  MULADHARA_DAY_12_ORDINAL,
+  MULADHARA_DAY_12_TITLE,
+} from './seed/muladhara-day-12';
+import {
+  buildMuladharaDay13ModalitiesCreate,
+  MULADHARA_DAY_13_ORDINAL,
+  MULADHARA_DAY_13_TITLE,
+} from './seed/muladhara-day-13';
+import {
+  buildMuladharaDay14ModalitiesCreate,
+  MULADHARA_DAY_14_ORDINAL,
+  MULADHARA_DAY_14_TITLE,
+} from './seed/muladhara-day-14';
+import {
+  buildMuladharaDay15ModalitiesCreate,
+  MULADHARA_DAY_15_ORDINAL,
+  MULADHARA_DAY_15_TITLE,
+} from './seed/muladhara-day-15';
+import {
+  buildMuladharaDay16ModalitiesCreate,
+  MULADHARA_DAY_16_ORDINAL,
+  MULADHARA_DAY_16_TITLE,
+} from './seed/muladhara-day-16';
+import {
+  buildMuladharaDay17ModalitiesCreate,
+  MULADHARA_DAY_17_ORDINAL,
+  MULADHARA_DAY_17_TITLE,
+} from './seed/muladhara-day-17';
+import {
+  buildMuladharaDay18ModalitiesCreate,
+  MULADHARA_DAY_18_ORDINAL,
+  MULADHARA_DAY_18_TITLE,
+} from './seed/muladhara-day-18';
+import {
+  buildMuladharaDay19ModalitiesCreate,
+  MULADHARA_DAY_19_ORDINAL,
+  MULADHARA_DAY_19_TITLE,
+} from './seed/muladhara-day-19';
+import {
+  buildMuladharaDay20ModalitiesCreate,
+  MULADHARA_DAY_20_ORDINAL,
+  MULADHARA_DAY_20_TITLE,
+} from './seed/muladhara-day-20';
+import {
+  buildMuladharaDay21ModalitiesCreate,
+  MULADHARA_DAY_21_ORDINAL,
+  MULADHARA_DAY_21_TITLE,
+} from './seed/muladhara-day-21';
+import {
   buildSvadhisthanaDay1ModalitiesCreate,
   SVADHISTHANA_DAY_1_ORDINAL,
   SVADHISTHANA_DAY_1_TITLE,
@@ -44,14 +144,14 @@ import {
 export const SVADHISTHANA_PROGRAM_SLUG = 'svadhisthana';
 
 /**
- * Stable program slug (SPEC-03 tests/spikes + SPEC-04 product demo).
- * `seedEditorialFixture` name kept for e2e imports; content is Muladhara day-1 demo (DOC-03.1 §4.1).
+ * Stable program slug (SPEC-03 tests/spikes + SPEC-04/05 editorial content).
+ * `seedEditorialFixture` name kept for e2e imports; Muladhara now seeds days 1–21 (DOC-03.1).
  */
 export const EDITORIAL_FIXTURE_PROGRAM_SLUG = 'muladhara';
 
 const MULADHARA_PROGRAM_TITLE = 'Muladhara';
 const MULADHARA_PROGRAM_DESCRIPTION =
-  'Programa 1 — raíz y seguridad interior. Demo SPEC-04: jornada 1 con cuatro modalidades (DOC-03.1 §4.1).';
+  'Programa 1 — raíz y seguridad interior. Jornadas 1–21 con cuatro modalidades (DOC-03.1).';
 
 const prisma = new PrismaClient();
 
@@ -79,30 +179,138 @@ async function seedProgramDays(
 
   await prisma.editorialDay.deleteMany({ where: { programId: program.id } });
 
-  for (const day of days) {
-    await prisma.editorialDay.create({
-      data: {
-        programId: program.id,
-        ordinal: day.ordinal,
-        title: day.title,
-        modalities: { create: day.modalities },
-      },
-    });
+  const batchSize = 4;
+  for (let i = 0; i < days.length; i += batchSize) {
+    const batch = days.slice(i, i + batchSize);
+    await Promise.all(
+      batch.map((day) =>
+        prisma.editorialDay.create({
+          data: {
+            programId: program.id,
+            ordinal: day.ordinal,
+            title: day.title,
+            modalities: { create: day.modalities },
+          },
+        }),
+      ),
+    );
   }
 }
+
+const MULADHARA_DAYS: DaySeed[] = [
+  {
+    ordinal: MULADHARA_DAY_1_ORDINAL,
+    title: MULADHARA_DAY_1_TITLE,
+    modalities: buildMuladharaDay1ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_2_ORDINAL,
+    title: MULADHARA_DAY_2_TITLE,
+    modalities: buildMuladharaDay2ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_3_ORDINAL,
+    title: MULADHARA_DAY_3_TITLE,
+    modalities: buildMuladharaDay3ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_4_ORDINAL,
+    title: MULADHARA_DAY_4_TITLE,
+    modalities: buildMuladharaDay4ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_5_ORDINAL,
+    title: MULADHARA_DAY_5_TITLE,
+    modalities: buildMuladharaDay5ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_6_ORDINAL,
+    title: MULADHARA_DAY_6_TITLE,
+    modalities: buildMuladharaDay6ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_7_ORDINAL,
+    title: MULADHARA_DAY_7_TITLE,
+    modalities: buildMuladharaDay7ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_8_ORDINAL,
+    title: MULADHARA_DAY_8_TITLE,
+    modalities: buildMuladharaDay8ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_9_ORDINAL,
+    title: MULADHARA_DAY_9_TITLE,
+    modalities: buildMuladharaDay9ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_10_ORDINAL,
+    title: MULADHARA_DAY_10_TITLE,
+    modalities: buildMuladharaDay10ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_11_ORDINAL,
+    title: MULADHARA_DAY_11_TITLE,
+    modalities: buildMuladharaDay11ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_12_ORDINAL,
+    title: MULADHARA_DAY_12_TITLE,
+    modalities: buildMuladharaDay12ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_13_ORDINAL,
+    title: MULADHARA_DAY_13_TITLE,
+    modalities: buildMuladharaDay13ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_14_ORDINAL,
+    title: MULADHARA_DAY_14_TITLE,
+    modalities: buildMuladharaDay14ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_15_ORDINAL,
+    title: MULADHARA_DAY_15_TITLE,
+    modalities: buildMuladharaDay15ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_16_ORDINAL,
+    title: MULADHARA_DAY_16_TITLE,
+    modalities: buildMuladharaDay16ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_17_ORDINAL,
+    title: MULADHARA_DAY_17_TITLE,
+    modalities: buildMuladharaDay17ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_18_ORDINAL,
+    title: MULADHARA_DAY_18_TITLE,
+    modalities: buildMuladharaDay18ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_19_ORDINAL,
+    title: MULADHARA_DAY_19_TITLE,
+    modalities: buildMuladharaDay19ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_20_ORDINAL,
+    title: MULADHARA_DAY_20_TITLE,
+    modalities: buildMuladharaDay20ModalitiesCreate(),
+  },
+  {
+    ordinal: MULADHARA_DAY_21_ORDINAL,
+    title: MULADHARA_DAY_21_TITLE,
+    modalities: buildMuladharaDay21ModalitiesCreate(),
+  },
+];
 
 export async function seedEditorialFixture(): Promise<void> {
   await seedProgramDays(
     EDITORIAL_FIXTURE_PROGRAM_SLUG,
     MULADHARA_PROGRAM_TITLE,
     MULADHARA_PROGRAM_DESCRIPTION,
-    [
-      {
-        ordinal: MULADHARA_DAY_1_ORDINAL,
-        title: MULADHARA_DAY_1_TITLE,
-        modalities: buildMuladharaDay1ModalitiesCreate(),
-      },
-    ],
+    MULADHARA_DAYS,
   );
 
   await seedProgramDays(

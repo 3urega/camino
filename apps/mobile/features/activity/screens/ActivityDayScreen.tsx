@@ -1,5 +1,5 @@
 import type { EditorialDayDetailResponse } from '@camino/contracts';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
@@ -80,7 +80,12 @@ function ActivityDayContent({
   const { theme } = useCaminoTheme();
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [refreshing, setRefreshing] = useState(false);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   useActivityAudioMode();
+
+  const scrollToStep = useCallback(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
+  }, []);
 
   const load = useCallback(
     async (isRefresh = false) => {
@@ -148,6 +153,7 @@ function ActivityDayContent({
     <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
       <ActivityDayChakraBackdrop programSlug={programSlug} />
       <ScrollView
+        ref={scrollRef}
         style={styles.scroll}
         contentContainerStyle={[
           styles.content,
@@ -168,7 +174,12 @@ function ActivityDayContent({
           ) : null}
 
           {phase.kind === 'ready' ? (
-            <ActivityDayBody programSlug={programSlug} day={phase.day} stale={phase.stale} />
+            <ActivityDayBody
+              programSlug={programSlug}
+              day={phase.day}
+              stale={phase.stale}
+              onStepChange={scrollToStep}
+            />
           ) : null}
         </CaminoStack>
       </ScrollView>

@@ -183,7 +183,7 @@ docs/
 │   └── proposals/v1.2/               # PDF Home + Actividad (originales); índice README
 │
 ├── analysis/
-│   ├── CONTENT-DATABASE-AUDIT.md     # Inventario real de jornadas/bloques en BD (solo lectura)
+│   ├── CONTENT-DATABASE-AUDIT.md     # Inventario real de jornadas/bloques en BD (Muladhara 1–21 + Svadhisthana 1–7)
 │   └── EDITORIAL-EXPERIENCE-MODEL.md # Gramática de bloques, fases y recorridos (propuesta)
 │
 └── skills/
