@@ -42,6 +42,7 @@
 | Dominio | `01-domain/` | ¿Qué información existe en el negocio? |
 | Arquitectura | `02-architecture/` | ¿Con qué tecnología y estructura? |
 | Ingeniería | `03-engineering/` | ¿Qué hay montado en el repo hoy? |
+| Análisis | `analysis/` | ¿Qué contenido hay en BD y cómo podría vivirse en pasos? |
 | Agentes | `skills/` | ¿Cómo formatear skills? |
 
 ---
@@ -436,6 +437,24 @@ Otras subcarpetas (`wireframes/`, `components/`, …) — ver [`design/README.md
 
 ---
 
+### `analysis/`
+
+#### `CONTENT-DATABASE-AUDIT.md`
+
+- **Qué es:** Auditoría de solo lectura del contenido editorial persistido (programas, jornadas, bloques, multimedia).
+- **Estado:** Informe 2026-12-19 — 8 jornadas en base (Muladhara D1 + Svadhisthana D1–D7).
+- **Buscar aquí:** §1 resumen; §5 taxonomía función/formato/recurso; §6 clasificación por jornada; §7 patrones; §10 anomalías; §12 respuestas con datos.
+- **No usar para:** diseñar el modelo editorial nuevo ni modificar seeds/API.
+
+#### `EDITORIAL-EXPERIENCE-MODEL.md`
+
+- **Qué es:** Propuesta de gramática editorial (10 tipos, 5 fases) y recorridos secuenciales a partir de la auditoría.
+- **Estado:** Propuesta 2026-12-19 — pendiente de validación humana. Sin implementación.
+- **Buscar aquí:** §2 catálogo; §3 fases; §5 atomicidad; §6 clasificación de las 8 jornadas; §7 tres ejemplos; §10 decisiones pendientes.
+- **Depende de:** [`CONTENT-DATABASE-AUDIT.md`](analysis/CONTENT-DATABASE-AUDIT.md).
+
+---
+
 ### `skills/`
 
 #### `skills-frontmatter.md`
@@ -466,6 +485,8 @@ Referencias compartidas: [`.agents/skills/eurega-workflow/`](../.agents/skills/e
 | Redactar una feature de app | DOC-04 §6–7 | DOC-05 entidades |
 | Modelar API/BD | DOC-05 | DOC-04 reglas §8 |
 | Escribir/copy de un día | modelo-pedagogico §5 | DOC-03.1 §4 |
+| Inventario real de contenido en BD | `analysis/CONTENT-DATABASE-AUDIT.md` | schema Prisma + API `/content` |
+| Recorridos secuenciales y tipos de bloque | `analysis/EDITORIAL-EXPERIENCE-MODEL.md` | auditoría §5–§6; decisiones §10 |
 | Decidir alcance MVP | descripcion-principal §14–15 | DOC-04 §10 |
 | Montar entorno dev | INFORME-INICIALIZACION §3 | README raíz repo |
 | Siguiente trabajo técnico | PROJECT-STATE | GLOBAL-PLAN STAGE-02+ |
@@ -501,3 +522,5 @@ Ver sección **Mantenimiento documental** en `AGENTS.md`.
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-11 | Creación del README exhaustivo de `docs/` |
+| 2026-12-19 | Alta de `analysis/CONTENT-DATABASE-AUDIT.md` |
+| 2026-12-19 | Alta de `analysis/EDITORIAL-EXPERIENCE-MODEL.md` |

@@ -97,6 +97,8 @@ Archivo: [`docs/governance/continuity/WORKING-CONTEXT.md`](docs/governance/conti
 | **Mapa del dominio y BC** | `01-domain/DOMAIN-MAP.md`, `CONTEXT-MAP.md` | Áreas conceptuales; contextos candidatos (no = apps ni módulos Nest) |
 | **Apps ↔ dominio** | `02-architecture/APPLICATION-CATALOG.md` | Mobile, API, admin; capacidades; pendientes de persistencia/contratos |
 | **Pedagogía y lección diaria** | `modelo-pedagogico.md` | 4 modalidades, estructura día (§5), audio (§11), privacidad (§10.3) |
+| **Auditar contenido real en BD** | `docs/analysis/CONTENT-DATABASE-AUDIT.md` | §1 resumen, §5 taxonomía, §6 jornadas, §10 anomalías |
+| **Modelo de experiencia secuencial** | `docs/analysis/EDITORIAL-EXPERIENCE-MODEL.md` | §2 catálogo, §3 fases, §6 recorridos, §10 decisiones |
 | **Contenido del programa 1** (inventario) | `DOC-03.1.md` | §3 organización, §4 inventario masivo, §5 días pendientes, §7 decisiones |
 | **Elegir stack / arquitectura** | `STACK-TECNOLOGICO-….md` | §4 stack, §5 arquitectura lógica, §6 monorepo, §12 spike validación |
 | **Monorepo ya creado** (qué hay) | `INFORME-INICIALIZACION-MONOREPO.md` | Apps, versiones, comandos, decisiones, §6 pendiente |
@@ -180,6 +182,10 @@ docs/
 │   ├── README.md                     # Artefactos UX/UI; norma en DOC-07
 │   └── proposals/v1.2/               # PDF Home + Actividad (originales); índice README
 │
+├── analysis/
+│   ├── CONTENT-DATABASE-AUDIT.md     # Inventario real de jornadas/bloques en BD (solo lectura)
+│   └── EDITORIAL-EXPERIENCE-MODEL.md # Gramática de bloques, fases y recorridos (propuesta)
+│
 └── skills/
     └── skills-frontmatter.md         # Estándar frontmatter de skills (name, description, metadata)
 ```
@@ -222,6 +228,8 @@ camino/                               # Monorepo (este repo)
 | ¿Qué entidades existen? | DOC-05 | §4 vista general, §5–9 conceptos |
 | ¿Cómo es un día de contenido? | modelo-pedagogico | §5 estructura editorial |
 | ¿Qué está en el programa 1? | DOC-03.1 | §4 inventario |
+| ¿Qué hay realmente cargado en BD? | CONTENT-DATABASE-AUDIT | §4 inventario, §6 clasificación, §12 conclusiones |
+| ¿Cómo serían las jornadas en pasos? | EDITORIAL-EXPERIENCE-MODEL | §2 tipos, §3 fases, §7 ejemplos, §10 decisiones |
 | ¿Visión y límites MVP? | descripcion-principal | §14–§15 |
 | ¿Con qué se construye? | STACK | §4–§6 |
 | ¿Qué está implementado ya? | INFORME-INICIALIZACION | §1–§5 |

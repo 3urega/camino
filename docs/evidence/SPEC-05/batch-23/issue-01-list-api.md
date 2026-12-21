@@ -14,7 +14,7 @@
 ## Comprobación
 
 ```bash
-pnpm --filter @camino/api test -- content.e2e-spec
+pnpm --filter @camino/api test:e2e -- content.e2e-spec
 pnpm --filter @camino/api lint
 pnpm --filter @camino/api exec tsc -p tsconfig.build.json --noEmit
 ```
