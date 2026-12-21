@@ -1,18 +1,20 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: BATCH-24-ISSUE-03 Manipura editorial seed
+tarea: BATCH-24-ISSUE-04 cierre batch + snapshot Muladhara
 alineado_con:
   batch_id: BATCH-24
-  issue_id: BATCH-24-ISSUE-03
+  issue_id: BATCH-24-ISSUE-04
   next_action: execute_issue
 
-## Svadhisthana (cerrado en BATCH-24)
+## BATCH-24 estado
 
-- Seed **1–21** en API; evidencia `docs/evidence/SPEC-05/batch-24/issue-01` (8–14) e `issue-02` (15–21)
-- DOC-03.2 inventario completo
+- SVA **1–21** seed (`issue-01`, `issue-02`)
+- Manipura: Plan B día 1 documentado (`issue-03-manipura-editorial-dependency.md`); 2–21 skip
+- Muladhara: **no re-seed**; solo snapshot vs CONTENT-DATABASE-AUDIT + e2e regresión
 
-## ISSUE-03 (inminente)
+## ISSUE-04 entregables
 
-- Slug `manipura`; sustituir Plan B donde haya ficha **Recibido**
-- Sin inventario: evidencia editorial-dependency; no inventar copy (DF-05-03)
-- Patrón seed: `muladhara` / `svadhisthana`; e2e manipura
+- `docs/evidence/SPEC-05/batch-24/README.md` índice completo
+- `muladhara-maintenance-snapshot.md`
+- Cerrar batch en `docs/batches/BATCH-24.md` + checklist SPEC-05 BATCH-24
+- `pnpm lint` / `typecheck` fechados en evidencia

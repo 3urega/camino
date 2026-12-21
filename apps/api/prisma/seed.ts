@@ -501,6 +501,7 @@ export async function seedEditorialFixture(): Promise<void> {
     ],
   );
 
+  // Programas 3–7 sin inventario editorial: Plan B día 1 (DF-05-03). Manipura: evidencia BATCH-24-ISSUE-03.
   for (const program of PLAN_B_PROGRAMS) {
     await seedProgramDays(program.slug, program.title, program.description, [
       {

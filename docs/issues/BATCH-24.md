@@ -9,7 +9,7 @@
 
 - [x] BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
 - [x] BATCH-24-ISSUE-02 Svadhisthana days 15–21 editorial seed (wave B)
-- [ ] BATCH-24-ISSUE-03 Manipura editorial seed wave (program 3)
+- [x] BATCH-24-ISSUE-03 Manipura editorial seed wave (program 3)
 - [ ] BATCH-24-ISSUE-04 BATCH-24 evidence and Muladhara maintenance snapshot
 
 ## BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
@@ -104,7 +104,7 @@ None.
 
 ## BATCH-24-ISSUE-03 Manipura editorial seed wave (program 3)
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-24
 - Depends on: none
@@ -128,10 +128,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] `GET /content/programs/manipura` day list reflects seeded ordinals (minimum 1).
-- [ ] Seeded manipura days pass DF-05-01 (modalities ≥ 1 per day; four when full modality fichas exist).
-- [ ] Plan B markers removed from seeded ordinals in evidence; remaining Plan B documented with DF-05-03.
-- [ ] Content e2e includes manipura assertions updated from Plan B copy where replaced.
+- [x] `GET /content/programs/manipura` day list reflects seeded ordinals (minimum 1).
+- [x] Seeded manipura days pass DF-05-01 (modalities ≥ 1 per day; four when full modality fichas exist).
+- [x] Plan B markers removed from seeded ordinals in evidence; remaining Plan B documented with DF-05-03.
+- [x] Content e2e includes manipura assertions updated from Plan B copy where replaced.
 
 ### Verification
 

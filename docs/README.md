@@ -165,7 +165,7 @@
   - Resultado observable (6 filas); batches **BATCH-23…28** (planned)
   - Decisiones DF-05-01…04; herencia SPEC-04
 - **Batches:** **BATCH-23** completed [batch](batches/BATCH-23.md) · [issues](issues/BATCH-23.md) · [evidence](evidence/SPEC-05/batch-23/README.md) (incl. [seed-wave-plan](evidence/SPEC-05/batch-23/seed-wave-plan.md))
-- **Batches:** **BATCH-24** in_progress [batch](batches/BATCH-24.md) · [issues](issues/BATCH-24.md) · [evidence](evidence/SPEC-05/batch-24/README.md) (SVA 1–21 seed done; active ISSUE-03 Manipura)
+- **Batches:** **BATCH-24** in_progress [batch](batches/BATCH-24.md) · [issues](issues/BATCH-24.md) · [evidence](evidence/SPEC-05/batch-24/README.md) (SVA 1–21; Manipura Plan B doc; active ISSUE-04 cierre)
 - **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) (ver YAML `current.*`)
 
 ---

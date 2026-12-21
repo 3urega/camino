@@ -22,6 +22,10 @@ import { SVADHISTHANA_DAY_15_TITLE } from '../prisma/seed/svadhisthana-day-15';
 import { SVADHISTHANA_DAY_21_TITLE } from '../prisma/seed/svadhisthana-day-21';
 import { EDITORIAL_PROGRAM_JOURNEY_SLUGS } from '@camino/contracts';
 import {
+  PLAN_B_DAY_1_ORDINAL,
+  PLAN_B_PROGRAMS,
+} from '../prisma/seed/plan-b-program-day-1';
+import {
   EDITORIAL_FIXTURE_PROGRAM_SLUG,
   seedEditorialFixture,
   SVADHISTHANA_PROGRAM_SLUG,
@@ -174,6 +178,40 @@ describe('Content read API (e2e)', () => {
     const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
     const shared = (principiante?.blocks ?? []).map((b) => b.body ?? '').join(' ');
     expect(shared).toContain('Svadhisthana');
+  });
+
+  const manipuraPlanB = PLAN_B_PROGRAMS.find((p) => p.slug === 'manipura');
+  if (!manipuraPlanB) {
+    throw new Error('manipura Plan B fixture missing from PLAN_B_PROGRAMS');
+  }
+
+  it('GET /content/programs/manipura returns single Plan B day 1 (DF-05-03)', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/content/programs/manipura')
+      .expect(200);
+
+    const parsed = editorialProgramResponseSchema.parse(res.body);
+    expect(parsed.slug).toBe('manipura');
+    expect(parsed.days).toHaveLength(1);
+    expect(parsed.days[0]?.ordinal).toBe(PLAN_B_DAY_1_ORDINAL);
+    expect(parsed.days[0]?.title).toBe(manipuraPlanB.dayTitle);
+  });
+
+  it('GET manipura day 1 exposes [editorial-pending] Plan B markers', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/content/programs/manipura/days/1')
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.ordinal).toBe(PLAN_B_DAY_1_ORDINAL);
+    expect(parsed.title).toBe(manipuraPlanB.dayTitle);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    expect(principiante).toBeDefined();
+    const corpus = (principiante?.blocks ?? [])
+      .map((b) => `${b.title ?? ''} ${b.body ?? ''}`)
+      .join(' ');
+    expect(corpus).toContain('[editorial-pending]');
+    expect(corpus).toContain('Manipura');
   });
 
   it('GET /content/programs/svadhisthana returns days 1–21', async () => {
