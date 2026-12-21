@@ -7,12 +7,12 @@ import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
+import { useActiveProgramDay } from '@/features/activity/hooks/useActiveProgramDay';
 import { useDayProgress } from '@/features/activity/hooks/useDayProgress';
 import { dayProgressStatusLabel } from '@/features/activity/lib/dayEngagementStore';
 import {
   programHasEditorialApi,
   programIdToContentSlug,
-  SUGGESTED_DAY_ORDINAL,
 } from '@/features/home/constants/suggestedDay';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { programThemes, type ProgramId } from '@/theme/tokens/program-themes';
@@ -64,14 +64,15 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
   const { theme } = useCaminoTheme();
   const apiSlug = programIdToContentSlug(programId);
   const tracksLocalProgress = programHasEditorialApi(programId);
+  const { activeDayOrdinal, hydrated: activeDayHydrated } = useActiveProgramDay(apiSlug);
   const { status: dayProgressStatus, hydrated: dayProgressHydrated } = useDayProgress(
     apiSlug,
-    SUGGESTED_DAY_ORDINAL,
+    activeDayOrdinal,
   );
 
   const load = useCallback(async () => {
     setPhase({ kind: 'loading' });
-    const result = await fetchEditorialDay(apiSlug, SUGGESTED_DAY_ORDINAL);
+    const result = await fetchEditorialDay(apiSlug, activeDayOrdinal);
     if (!result.ok) {
       if (isNotFoundFailure(result.message)) {
         setPhase({ kind: 'empty' });
@@ -89,13 +90,14 @@ export function PracticeTodayCard({ programId, onOpenPractice }: PracticeTodayCa
       day: result.data,
       stale: result.staleCache,
     });
-  }, [apiSlug]);
+  }, [apiSlug, activeDayOrdinal]);
 
   useEffect(() => {
+    if (!activeDayHydrated) return;
     void load();
-  }, [load]);
+  }, [load, activeDayHydrated]);
 
-  const meta = `Día ${String(SUGGESTED_DAY_ORDINAL).padStart(2, '0')} · ${program.label}`;
+  const meta = `Día ${String(activeDayOrdinal).padStart(2, '0')} · ${program.label}`;
   const teaser = phase.kind === 'ready' ? pickTeaser(phase.day) : null;
   const progressLabel =
     phase.kind === 'ready' && tracksLocalProgress && dayProgressHydrated

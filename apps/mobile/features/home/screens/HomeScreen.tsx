@@ -15,6 +15,8 @@ import { getChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { useHomeActiveProgram } from '@/features/home/hooks/useHomeActiveProgram';
 import { useHomeProgramSummary } from '@/features/home/hooks/useHomeProgramSummary';
+import { loadActiveDayOrdinal } from '@/features/activity/lib/programDayProgressStore';
+import { programIdToContentSlug } from '@/features/home/constants/suggestedDay';
 import {
   productActivityHref,
   pushProductActivityDay,
@@ -45,17 +47,22 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
   };
 
   const onContinue = () => {
-    if (pushProductActivityDay(router, activeProgramId)) {
-      return;
-    }
-    router.push('/mi-camino');
+    void (async () => {
+      if (await pushProductActivityDay(router, activeProgramId)) {
+        return;
+      }
+      router.push('/mi-camino');
+    })();
   };
 
   const onOpenPractice = () => {
-    if (pushProductActivityDay(router, activeProgramId)) {
-      return;
-    }
-    router.push(productActivityHref(activeProgramId));
+    void (async () => {
+      if (await pushProductActivityDay(router, activeProgramId)) {
+        return;
+      }
+      const ordinal = await loadActiveDayOrdinal(programIdToContentSlug(activeProgramId));
+      router.push(productActivityHref(activeProgramId, ordinal));
+    })();
   };
 
   return (

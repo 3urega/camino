@@ -93,6 +93,18 @@ function stepIndicesInPhase(steps: JourneyStep[], phase: JourneyPhase): number[]
     .filter((index) => index >= 0);
 }
 
+export function stepIndicesInClosePhase(steps: JourneyStep[]): number[] {
+  return stepIndicesInPhase(steps, 'close');
+}
+
+/** True when the user is on the last journey step classified as phase `close` (cierre de jornada). */
+export function isOnLastStepOfClosePhase(steps: JourneyStep[], currentIndex: number): boolean {
+  const closeIndices = stepIndicesInClosePhase(steps);
+  if (closeIndices.length === 0) return false;
+  const lastCloseIndex = closeIndices[closeIndices.length - 1]!;
+  return currentIndex === lastCloseIndex;
+}
+
 export function visiblePhaseCount(steps: JourneyStep[]): number {
   return journeyPhaseSections(steps).length;
 }

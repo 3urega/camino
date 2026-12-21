@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { JourneyStep } from '@/features/activity/lib/journeySteps';
 
 import {
+  isOnLastStepOfClosePhase,
   phaseNavigationStatus,
   progressRatio,
   stepIndexWithinPhase,
@@ -48,5 +49,18 @@ describe('journeyUiDerivations', () => {
   it('computes index within phase', () => {
     expect(stepIndexWithinPhase(steps, 1)).toEqual({ indexInPhase: 2, phaseStepCount: 2 });
     expect(stepIndexWithinPhase(steps, 2)).toEqual({ indexInPhase: 1, phaseStepCount: 1 });
+  });
+
+  it('detects last step of close phase only', () => {
+    const withClose: JourneyStep[] = [
+      ...steps,
+      mockStep('integrate', 5, 'e'),
+      mockStep('close', 6, 'f1'),
+      mockStep('close', 7, 'f2'),
+    ];
+    expect(isOnLastStepOfClosePhase(withClose, 4)).toBe(false);
+    expect(isOnLastStepOfClosePhase(withClose, 5)).toBe(false);
+    expect(isOnLastStepOfClosePhase(withClose, 6)).toBe(true);
+    expect(isOnLastStepOfClosePhase(steps, 3)).toBe(false);
   });
 });

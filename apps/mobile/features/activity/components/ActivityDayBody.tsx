@@ -11,14 +11,21 @@ import {
   blocksForActivityView,
   usesSharedDayPedagogy,
 } from '@/features/activity/lib/dayPedagogyLayout';
-import { journeyStepsFromBlocks } from '@/features/activity/lib/journeySteps';
+import { journeyStepsFromBlocks, type JourneyStep } from '@/features/activity/lib/journeySteps';
 import { sortModalities } from '@/features/activity/lib/modalityOrder';
+
+export type ActivityJourneySnapshot = {
+  steps: JourneyStep[];
+  currentIndex: number;
+  modalitySlug: string;
+};
 
 export type ActivityDayBodyProps = {
   programSlug: string;
   day: EditorialDayDetailResponse;
   stale?: boolean;
   onStepChange?: () => void;
+  onJourneySnapshot?: (snapshot: ActivityJourneySnapshot) => void;
 };
 
 export function ActivityDayBody({
@@ -26,6 +33,7 @@ export function ActivityDayBody({
   day,
   stale,
   onStepChange,
+  onJourneySnapshot,
 }: ActivityDayBodyProps) {
   const sortedModalities = useMemo(() => sortModalities(day.modalities), [day.modalities]);
   const { selectedSlug, selectSlug, hydrated } = useProgramDepthLevel(programSlug, day.modalities);
@@ -57,6 +65,11 @@ export function ActivityDayBody({
   useEffect(() => {
     onStepChange?.();
   }, [index, modalitySlug, onStepChange]);
+
+  useEffect(() => {
+    if (steps.length === 0) return;
+    onJourneySnapshot?.({ steps, currentIndex: index, modalitySlug });
+  }, [steps, index, modalitySlug, onJourneySnapshot]);
 
   if ((!hydrated && sortedModalities.length > 0) || (steps.length > 0 && !stepHydrated)) {
     return (

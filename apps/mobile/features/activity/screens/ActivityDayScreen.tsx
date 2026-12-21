@@ -4,7 +4,10 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AsyncEmpty, AsyncError, AsyncLoading } from '@/components/states';
 import { CaminoStack } from '@/components/ui/CaminoStack';
-import { ActivityDayBody } from '@/features/activity/components/ActivityDayBody';
+import {
+  ActivityDayBody,
+  type ActivityJourneySnapshot,
+} from '@/features/activity/components/ActivityDayBody';
 import { ActivityDayChakraBackdrop } from '@/features/activity/components/ActivityDayChakraBackdrop';
 import { ActivityDayCompletionFooter } from '@/features/activity/components/ActivityDayCompletionFooter';
 import { useActivityAudioMode } from '@/features/activity/components/ActivityEditorialAudioPlayer';
@@ -12,6 +15,7 @@ import {
   loadDayEngagement,
   saveDayEngagement,
 } from '@/features/activity/lib/dayEngagementStore';
+import { isOnLastStepOfClosePhase } from '@/features/activity/lib/journeyUiDerivations';
 import { fetchEditorialDay } from '@/lib/content-api';
 import { useCaminoTheme } from '@/theme';
 
@@ -80,6 +84,7 @@ function ActivityDayContent({
   const { theme } = useCaminoTheme();
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [refreshing, setRefreshing] = useState(false);
+  const [journeySnapshot, setJourneySnapshot] = useState<ActivityJourneySnapshot | null>(null);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   useActivityAudioMode();
 
@@ -118,6 +123,7 @@ function ActivityDayContent({
   );
 
   useEffect(() => {
+    setJourneySnapshot(null);
     void load();
   }, [load]);
 
@@ -147,7 +153,10 @@ function ActivityDayContent({
     setRefreshing(false);
   }, [load]);
 
-  const showCompletionFooter = phase.kind === 'ready';
+  const showCompletionFooter =
+    phase.kind === 'ready' &&
+    journeySnapshot !== null &&
+    isOnLastStepOfClosePhase(journeySnapshot.steps, journeySnapshot.currentIndex);
 
   return (
     <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
@@ -179,12 +188,19 @@ function ActivityDayContent({
               day={phase.day}
               stale={phase.stale}
               onStepChange={scrollToStep}
+              onJourneySnapshot={setJourneySnapshot}
             />
           ) : null}
         </CaminoStack>
       </ScrollView>
-      {showCompletionFooter ? (
-        <ActivityDayCompletionFooter programSlug={programSlug} dayOrdinal={dayOrdinal} />
+      {showCompletionFooter && journeySnapshot ? (
+        <ActivityDayCompletionFooter
+          programSlug={programSlug}
+          dayOrdinal={dayOrdinal}
+          modalitySlug={journeySnapshot.modalitySlug}
+          steps={journeySnapshot.steps}
+          currentIndex={journeySnapshot.currentIndex}
+        />
       ) : null}
     </View>
   );

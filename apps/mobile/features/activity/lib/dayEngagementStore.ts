@@ -10,6 +10,7 @@ export type DayEngagementState = {
   dayStarted?: boolean;
   startedAt?: string;
   dayCompleted?: boolean;
+  completedAt?: string;
 };
 
 function engagementKey(programSlug: string, dayOrdinal: number): string {

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
+import { loadActiveDayOrdinal } from '@/features/activity/lib/programDayProgressStore';
 import {
   programHasEditorialApi,
   programIdToContentSlug,
-  SUGGESTED_DAY_ORDINAL,
   suggestedDayTitleFromProgram,
 } from '@/features/home/constants/suggestedDay';
 import { fetchEditorialProgram } from '@/lib/content-api';
@@ -41,7 +41,7 @@ type SummaryState =
 
 const idleState: SummaryState = {
   status: 'idle',
-  suggestedOrdinal: SUGGESTED_DAY_ORDINAL,
+  suggestedOrdinal: 1,
   apiProgramTitle: null,
   suggestedDayTitle: null,
   staleCache: false,
@@ -57,23 +57,26 @@ export function useHomeProgramSummary(programId: ProgramId, enabled = true) {
     }
 
     let cancelled = false;
-    setState({
-      status: 'loading',
-      suggestedOrdinal: SUGGESTED_DAY_ORDINAL,
-      apiProgramTitle: null,
-      suggestedDayTitle: null,
-      staleCache: false,
-    });
-
     void (async () => {
       const slug = programIdToContentSlug(programId);
+      const suggestedOrdinal = await loadActiveDayOrdinal(slug);
+      if (cancelled) return;
+
+      setState({
+        status: 'loading',
+        suggestedOrdinal,
+        apiProgramTitle: null,
+        suggestedDayTitle: null,
+        staleCache: false,
+      });
+
       const result = await fetchEditorialProgram(slug);
       if (cancelled) return;
 
       if (!result.ok) {
         setState({
           status: 'error',
-          suggestedOrdinal: SUGGESTED_DAY_ORDINAL,
+          suggestedOrdinal,
           apiProgramTitle: null,
           suggestedDayTitle: null,
           staleCache: false,
@@ -83,9 +86,9 @@ export function useHomeProgramSummary(programId: ProgramId, enabled = true) {
 
       setState({
         status: 'ready',
-        suggestedOrdinal: SUGGESTED_DAY_ORDINAL,
+        suggestedOrdinal,
         apiProgramTitle: result.data.title,
-        suggestedDayTitle: suggestedDayTitleFromProgram(result.data),
+        suggestedDayTitle: suggestedDayTitleFromProgram(result.data, suggestedOrdinal),
         staleCache: Boolean(result.staleCache),
       });
     })();

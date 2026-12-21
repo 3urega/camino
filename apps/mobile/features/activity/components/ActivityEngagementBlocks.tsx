@@ -6,7 +6,8 @@ import { CaminoButton } from '@/components/ui/CaminoButton';
 import { CaminoStack } from '@/components/ui/CaminoStack';
 import { CaminoSurface } from '@/components/ui/CaminoSurface';
 import { CaminoText } from '@/components/ui/CaminoText';
-import { useDayCompletionToggle } from '@/features/activity/hooks/useDayCompletionToggle';
+import { useDayProgress } from '@/features/activity/hooks/useDayProgress';
+import { dayProgressStatusLabel } from '@/features/activity/lib/dayEngagementStore';
 import {
   loadDayEngagement,
   saveDayEngagement,
@@ -161,20 +162,21 @@ export type ActivityDayProgressPanelProps = {
 };
 
 export function ActivityDayProgressPanel({ programSlug, dayOrdinal }: ActivityDayProgressPanelProps) {
-  const { dayCompleted, toggle } = useDayCompletionToggle(programSlug, dayOrdinal);
+  const { status, hydrated } = useDayProgress(programSlug, dayOrdinal);
 
   return (
     <CaminoSurface bordered>
       <CaminoStack gap="sm">
         <CaminoText variant="label">Seguimiento del día</CaminoText>
         <CaminoText variant="caption" color="textSecondary">
-          El día no se marca como completado automáticamente al abrirlo o al escuchar un audio.
+          Cierra la jornada en la última ficha de «Cerrar» para marcar el día como completado y
+          activar la siguiente.
         </CaminoText>
-        <CaminoButton
-          label={dayCompleted ? 'Día completado — desmarcar' : 'Marcar día como completado'}
-          variant={dayCompleted ? 'secondary' : 'primary'}
-          onPress={() => void toggle()}
-        />
+        {hydrated ? (
+          <CaminoText variant="label" color="accent">
+            {dayProgressStatusLabel(status)}
+          </CaminoText>
+        ) : null}
       </CaminoStack>
     </CaminoSurface>
   );
