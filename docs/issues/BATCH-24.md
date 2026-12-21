@@ -7,14 +7,14 @@
 
 ## List
 
-- [ ] BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
+- [x] BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
 - [ ] BATCH-24-ISSUE-02 Svadhisthana days 15–21 editorial seed (wave B)
 - [ ] BATCH-24-ISSUE-03 Manipura editorial seed wave (program 3)
 - [ ] BATCH-24-ISSUE-04 BATCH-24 evidence and Muladhara maintenance snapshot
 
 ## BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-24
 - Depends on: none
@@ -42,7 +42,7 @@ None (Prisma editorial shape unchanged).
 - [x] Seed creates editorial days 8–14 when inventory exists; `pnpm db:seed` idempotent for this range.
 - [x] `GET /content/programs/svadhisthana` returns 14 days when all seven wave-A ordinals are seeded (fewer only if documented skip per ordinal).
 - [x] Each seeded ordinal 8–14: modalities length ≥ 4, DF-05-01 structure valid.
-- [ ] Content e2e updated and green for wave A (fix numeric sort en list test; ver evidencia batch-24).
+- [x] Content e2e updated and green for wave A.
 
 ### Verification
 

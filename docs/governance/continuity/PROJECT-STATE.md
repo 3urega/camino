@@ -10,16 +10,16 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-24
   batch_document: docs/batches/BATCH-24.md
-  issue_id: BATCH-24-ISSUE-01
+  issue_id: BATCH-24-ISSUE-02
   issue_document: docs/issues/BATCH-24.md
   next_action: execute_issue
 status:
   stage: in_progress
   spec: approved
   batch: in_progress
-  issue: in_progress
+  issue: pending
 ```
 
-**ISSUE-01:** seed 8–14 hecho; falta **1 línea** en e2e (sort numérico) y re-ejecutar tests. Ver [`issue-01-svadhisthana-wave-a-8-14.md`](../../evidence/SPEC-05/batch-24/issue-01-svadhisthana-wave-a-8-14.md).
+**ISSUE-01** completada (Svadhisthana 8–14 + e2e verde). **Activa:** **BATCH-24-ISSUE-02** (días 15–21).
 
-**Siguiente:** modo Agent → corregir e2e → cerrar ISSUE-01 → ISSUE-02.
+**Siguiente comando:** **`/next-issue`**

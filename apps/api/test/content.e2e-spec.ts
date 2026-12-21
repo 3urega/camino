@@ -182,7 +182,7 @@ describe('Content read API (e2e)', () => {
     const parsed = editorialProgramResponseSchema.parse(res.body);
     expect(parsed.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
     expect(parsed.days).toHaveLength(14);
-    expect(parsed.days.map((d) => d.ordinal).sort()).toEqual(
+    expect(parsed.days.map((d) => d.ordinal).sort((a, b) => a - b)).toEqual(
       Array.from({ length: 14 }, (_, i) => i + 1),
     );
     expect(parsed.days.find((d) => d.ordinal === 7)?.title).toBe(SVADHISTHANA_DAY_7_TITLE);

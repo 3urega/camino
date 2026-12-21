@@ -1,19 +1,16 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: cerrar ISSUE-01 — fix e2e sort numérico SVA 1–14
+tarea: BATCH-24-ISSUE-02 Svadhisthana 15–21
 alineado_con:
   batch_id: BATCH-24
-  issue_id: BATCH-24-ISSUE-01
+  issue_id: BATCH-24-ISSUE-02
   next_action: execute_issue
 
-## Hecho
+## ISSUE-01 (cerrada)
 
-- `svadhisthana-day-8.ts` … `14.ts`, `seed.ts`, DOC-03.2 §4 días 8–14
+- Seed 8–14; e2e 17/17; evidencia `batch-24/issue-01-svadhisthana-wave-a-8-14.md`
 
-## Pendiente (1 línea)
+## ISSUE-02
 
-`content.e2e-spec.ts` ~185: `.sort((a, b) => a - b)` en lugar de `.sort()`; luego e2e verde y cerrar ISSUE-01.
-
-## Después
-
-ISSUE-02 (días 15–21; fichas ya en chat)
+- Fichas 15–21 en chat (Integrar; D21 reto experto opcional)
+- Patrón: `svadhisthana-day-14.ts`, actualizar DOC-03.2 §4 Integrar

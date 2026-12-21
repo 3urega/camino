@@ -32,9 +32,7 @@ pnpm lint
 pnpm typecheck
 ```
 
-Smoke e2e: días 8 (Epicteto / patrón) y 14 (cierre etapa) OK.
-
-**Ajuste pendiente (1 línea):** en `apps/api/test/content.e2e-spec.ts`, test listado SVA 1–14 usa `.sort()` lexicográfico (falla con ordinales 10–14). Cambiar a `.sort((a, b) => a - b)` y re-ejecutar e2e.
+Smoke e2e: listado 1–14 (sort numérico); días 8 y 14. **17/17** tests `content.e2e-spec` (2026-12-21).
 
 ## Notas
 
