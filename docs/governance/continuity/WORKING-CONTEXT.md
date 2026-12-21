@@ -1,23 +1,19 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: BATCH-24-ISSUE-01 Svadhisthana 8–14 (wave A)
+tarea: cerrar ISSUE-01 — fix e2e sort numérico SVA 1–14
 alineado_con:
   batch_id: BATCH-24
   issue_id: BATCH-24-ISSUE-01
   next_action: execute_issue
 
-## Bloqueo editorial conocido
+## Hecho
 
-- DOC-03.2: días **8–21 pendientes** de fichas cliente (2026-12-21).
-- ISSUE-01: no inventar copy; integrar fuente aprobada o documentar skip por ordinal.
+- `svadhisthana-day-8.ts` … `14.ts`, `seed.ts`, DOC-03.2 §4 días 8–14
 
-## Rutas
+## Pendiente (1 línea)
 
-- Issues: `docs/issues/BATCH-24.md`
-- Batch: `docs/batches/BATCH-24.md`
-- Patrón seed: `apps/api/prisma/seed/svadhisthana-day-7.ts`, `seed.ts`
-- Oleadas: `docs/evidence/SPEC-05/batch-23/seed-wave-plan.md`
+`content.e2e-spec.ts` ~185: `.sort((a, b) => a - b)` en lugar de `.sort()`; luego e2e verde y cerrar ISSUE-01.
 
-## Seed hoy
+## Después
 
-- muladhara 1–21 editorial; svadhisthana 1–7; manipura…sahasrara día 1 Plan B
+ISSUE-02 (días 15–21; fichas ya en chat)

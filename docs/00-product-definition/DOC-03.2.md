@@ -6,7 +6,7 @@
 | **Chakra** | Segundo chakra (elemento agua) |
 | **Jornadas** | 21 |
 | **Modalidades** | Principiante (5 min), Medio (10 min), Avanzado (20 min), Experto (25–30 min) |
-| **Estado editorial en repo** | Días **1–7** (etapa Reconocer) en seed API; días **8–21** pendientes de fichas cliente |
+| **Estado editorial en repo** | Días **1–14** en seed API (Reconocer 1–7; Comprender y transformar 8–14); días **15–21** (Integrar) pendientes de seed |
 
 ## Plantilla de ficha técnica (día)
 
@@ -88,8 +88,56 @@ Persistencia en dispositivo (sin cuenta): nivel (`depthLevel:{slug}`), respuesta
 - **Seed:** `apps/api/prisma/seed/svadhisthana-day-7.ts`  
 - **Actividad móvil:** `/activity/svadhisthana/7`  
 
-Pendientes de recibir fichas del cliente (días 8–21 y siguientes etapas). Al recibirlas: añadir `svadhisthana-day-N.ts` y extender el array en `seed.ts`.
+## Inventario §4 — Etapa Comprender y transformar (días 8–14)
+
+Fuentes: fichas cliente (chat producto 2026-12-21); evidencia [issue-01-svadhisthana-wave-a-8-14.md](../evidence/SPEC-05/batch-24/issue-01-svadhisthana-wave-a-8-14.md).
+
+### Día 8
+
+- **Título:** Descubrir nuestros patrones emocionales: reconocer lo que se repite en nosotros  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-8.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/8`  
+
+### Día 9
+
+- **Título:** Comprender nuestros deseos: descubrir qué nos mueve  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-9.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/9`  
+
+### Día 10
+
+- **Título:** Aprender a disfrutar: vivir el placer con conciencia  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-10.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/10`  
+
+### Día 11
+
+- **Título:** Despertar nuestra creatividad: explorar y crear sin miedo  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-11.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/11`  
+
+### Día 12
+
+- **Título:** Aprender a fluir con los cambios: desarrollar flexibilidad interior  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-12.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/12`  
+
+### Día 13
+
+- **Título:** Relacionarnos sin perdernos: cultivar vínculos con cuidado y límites  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-13.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/13`  
+
+### Día 14 (cierre de etapa)
+
+- **Título:** Integrar nuestro mundo emocional: vivir con mayor equilibrio y conciencia  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-14.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/14`  
+
+## Inventario §4 — Etapa Integrar (días 15–21)
+
+Fichas recibidas (2026-12-21); **seed pendiente** BATCH-24-ISSUE-02.
 
 ---
 
-**Fin de DOC-03.2 (borrador integración día 1)**
+**DOC-03.2** — inventario actualizado con oleada A (días 8–14) en seed.

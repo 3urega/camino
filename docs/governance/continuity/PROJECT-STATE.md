@@ -17,11 +17,9 @@ status:
   stage: in_progress
   spec: approved
   batch: in_progress
-  issue: pending
+  issue: in_progress
 ```
 
-**BATCH-24:** oleada editorial programas 2–3 (Svadhisthana 8–21, Manipura). Evidencia previa: [`batch-23/seed-wave-plan.md`](../../evidence/SPEC-05/batch-23/seed-wave-plan.md).
+**ISSUE-01:** seed 8–14 hecho; falta **1 línea** en e2e (sort numérico) y re-ejecutar tests. Ver [`issue-01-svadhisthana-wave-a-8-14.md`](../../evidence/SPEC-05/batch-24/issue-01-svadhisthana-wave-a-8-14.md).
 
-**Issue activa:** **BATCH-24-ISSUE-01** (Svadhisthana días 8–14). Requiere fichas aprobadas en DOC-03.2 §4 o evidencia enlazada antes de texto pedagógico en seed.
-
-**Siguiente comando:** **`/next-issue`**
+**Siguiente:** modo Agent → corregir e2e → cerrar ISSUE-01 → ISSUE-02.

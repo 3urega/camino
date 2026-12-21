@@ -38,11 +38,11 @@ None (Prisma editorial shape unchanged).
 
 ### Acceptance criteria
 
-- [ ] DOC-03.2 §4 documents days 8–14 titles and seed module paths (or evidence fichas cite DOC update).
-- [ ] Seed creates editorial days 8–14 when inventory exists; `pnpm db:seed` idempotent for this range.
-- [ ] `GET /content/programs/svadhisthana` returns 14 days when all seven wave-A ordinals are seeded (fewer only if documented skip per ordinal).
-- [ ] Each seeded ordinal 8–14: modalities length ≥ 4, DF-05-01 structure valid.
-- [ ] Content e2e updated and green for wave A.
+- [x] DOC-03.2 §4 documents days 8–14 titles and seed module paths (or evidence fichas cite DOC update).
+- [x] Seed creates editorial days 8–14 when inventory exists; `pnpm db:seed` idempotent for this range.
+- [x] `GET /content/programs/svadhisthana` returns 14 days when all seven wave-A ordinals are seeded (fewer only if documented skip per ordinal).
+- [x] Each seeded ordinal 8–14: modalities length ≥ 4, DF-05-01 structure valid.
+- [ ] Content e2e updated and green for wave A (fix numeric sort en list test; ver evidencia batch-24).
 
 ### Verification
 
