@@ -176,6 +176,41 @@ import {
   SVADHISTHANA_DAY_14_TITLE,
 } from './seed/svadhisthana-day-14';
 import {
+  buildSvadhisthanaDay15ModalitiesCreate,
+  SVADHISTHANA_DAY_15_ORDINAL,
+  SVADHISTHANA_DAY_15_TITLE,
+} from './seed/svadhisthana-day-15';
+import {
+  buildSvadhisthanaDay16ModalitiesCreate,
+  SVADHISTHANA_DAY_16_ORDINAL,
+  SVADHISTHANA_DAY_16_TITLE,
+} from './seed/svadhisthana-day-16';
+import {
+  buildSvadhisthanaDay17ModalitiesCreate,
+  SVADHISTHANA_DAY_17_ORDINAL,
+  SVADHISTHANA_DAY_17_TITLE,
+} from './seed/svadhisthana-day-17';
+import {
+  buildSvadhisthanaDay18ModalitiesCreate,
+  SVADHISTHANA_DAY_18_ORDINAL,
+  SVADHISTHANA_DAY_18_TITLE,
+} from './seed/svadhisthana-day-18';
+import {
+  buildSvadhisthanaDay19ModalitiesCreate,
+  SVADHISTHANA_DAY_19_ORDINAL,
+  SVADHISTHANA_DAY_19_TITLE,
+} from './seed/svadhisthana-day-19';
+import {
+  buildSvadhisthanaDay20ModalitiesCreate,
+  SVADHISTHANA_DAY_20_ORDINAL,
+  SVADHISTHANA_DAY_20_TITLE,
+} from './seed/svadhisthana-day-20';
+import {
+  buildSvadhisthanaDay21ModalitiesCreate,
+  SVADHISTHANA_DAY_21_ORDINAL,
+  SVADHISTHANA_DAY_21_TITLE,
+} from './seed/svadhisthana-day-21';
+import {
   buildPlanBDay1ModalitiesCreate,
   PLAN_B_DAY_1_ORDINAL,
   PLAN_B_PROGRAMS,
@@ -197,7 +232,7 @@ const prisma = new PrismaClient();
 
 const SVADHISTHANA_PROGRAM_TITLE = 'Svadhisthana';
 const SVADHISTHANA_PROGRAM_DESCRIPTION =
-  'Programa 2 — chakra sacro. Etapas Reconocer (1–7) y Comprender y transformar (8–14) integradas (DOC-03.2).';
+  'Programa 2 — chakra sacro. Jornadas 1–21 con etapas Reconocer (1–7), Comprender y transformar (8–14) e Integrar (15–21) (DOC-03.2).';
 
 type DaySeed = {
   ordinal: number;
@@ -427,6 +462,41 @@ export async function seedEditorialFixture(): Promise<void> {
         ordinal: SVADHISTHANA_DAY_14_ORDINAL,
         title: SVADHISTHANA_DAY_14_TITLE,
         modalities: buildSvadhisthanaDay14ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_15_ORDINAL,
+        title: SVADHISTHANA_DAY_15_TITLE,
+        modalities: buildSvadhisthanaDay15ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_16_ORDINAL,
+        title: SVADHISTHANA_DAY_16_TITLE,
+        modalities: buildSvadhisthanaDay16ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_17_ORDINAL,
+        title: SVADHISTHANA_DAY_17_TITLE,
+        modalities: buildSvadhisthanaDay17ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_18_ORDINAL,
+        title: SVADHISTHANA_DAY_18_TITLE,
+        modalities: buildSvadhisthanaDay18ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_19_ORDINAL,
+        title: SVADHISTHANA_DAY_19_TITLE,
+        modalities: buildSvadhisthanaDay19ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_20_ORDINAL,
+        title: SVADHISTHANA_DAY_20_TITLE,
+        modalities: buildSvadhisthanaDay20ModalitiesCreate(),
+      },
+      {
+        ordinal: SVADHISTHANA_DAY_21_ORDINAL,
+        title: SVADHISTHANA_DAY_21_TITLE,
+        modalities: buildSvadhisthanaDay21ModalitiesCreate(),
       },
     ],
   );

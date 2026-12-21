@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
-- [ ] BATCH-24-ISSUE-02 Svadhisthana days 15–21 editorial seed (wave B)
+- [x] BATCH-24-ISSUE-02 Svadhisthana days 15–21 editorial seed (wave B)
 - [ ] BATCH-24-ISSUE-03 Manipura editorial seed wave (program 3)
 - [ ] BATCH-24-ISSUE-04 BATCH-24 evidence and Muladhara maintenance snapshot
 
@@ -60,7 +60,7 @@ None (Prisma editorial shape unchanged).
 
 ## BATCH-24-ISSUE-02 Svadhisthana days 15–21 editorial seed (wave B)
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-24
 - Depends on: BATCH-24-ISSUE-01
@@ -84,11 +84,11 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Days 15–21 fichas documented in DOC-03.2 or batch-24 evidence with trazability.
-- [ ] After seed, svadhisthana program lists up to 21 ordinals per seeded set.
-- [ ] Day 21 response includes non-empty modalities and identifiable closure content from source ficha.
-- [ ] E2e covers at least list length and spot-check days 15 and 21.
-- [ ] No regression on days 1–14 tests.
+- [x] Days 15–21 fichas documented in DOC-03.2 or batch-24 evidence with trazability.
+- [x] After seed, svadhisthana program lists up to 21 ordinals per seeded set.
+- [x] Day 21 response includes non-empty modalities and identifiable closure content from source ficha.
+- [x] E2e covers at least list length and spot-check days 15 and 21.
+- [x] No regression on days 1–14 tests.
 
 ### Verification
 
@@ -193,6 +193,6 @@ None.
 - Source: SPEC-05, BATCH-24
 - Operation: direct issue generation
 - Publication: published
-- Limitations: Svadhisthana days 8–21 and Manipura fichas marked pending in DOC-03.2; ISSUE-01–03 require approved inventory before full pedagogical seed.
+- Limitations: Svadhisthana 1–21 seeded (ISSUE-01–02); Manipura fichas may still be pending — ISSUE-03 follows skip policy when inventory missing.
 
 Issues for BATCH-24, ready for a green build, by 🐢 💨 (Turbotuga™, [Codely](https://codely.com)’s mascot).

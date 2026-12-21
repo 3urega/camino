@@ -3,7 +3,7 @@
 | Issue | Documento | Estado |
 |-------|-----------|--------|
 | ISSUE-01 | [issue-01-svadhisthana-wave-a-8-14.md](./issue-01-svadhisthana-wave-a-8-14.md) | completado |
-| ISSUE-02 | — (SVA 15–21) | pendiente |
+| ISSUE-02 | [issue-02-svadhisthana-wave-b-15-21.md](./issue-02-svadhisthana-wave-b-15-21.md) | completado |
 | ISSUE-03 | — (Manipura) | pendiente |
 | ISSUE-04 | — (cierre batch) | pendiente |
 

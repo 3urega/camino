@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-24
   batch_document: docs/batches/BATCH-24.md
-  issue_id: BATCH-24-ISSUE-02
+  issue_id: BATCH-24-ISSUE-03
   issue_document: docs/issues/BATCH-24.md
   next_action: execute_issue
 status:
@@ -20,6 +20,6 @@ status:
   issue: pending
 ```
 
-**ISSUE-01** completada (Svadhisthana 8–14 + e2e verde). **Activa:** **BATCH-24-ISSUE-02** (días 15–21).
+**ISSUE-02** completada (Svadhisthana 15–21 + catálogo 21 días en API). **Activa:** **BATCH-24-ISSUE-03** (Manipura editorial seed).
 
 **Siguiente comando:** **`/next-issue`**

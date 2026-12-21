@@ -6,7 +6,7 @@
 | **Chakra** | Segundo chakra (elemento agua) |
 | **Jornadas** | 21 |
 | **Modalidades** | Principiante (5 min), Medio (10 min), Avanzado (20 min), Experto (25–30 min) |
-| **Estado editorial en repo** | Días **1–14** en seed API (Reconocer 1–7; Comprender y transformar 8–14); días **15–21** (Integrar) pendientes de seed |
+| **Estado editorial en repo** | Días **1–21** en seed API (Reconocer 1–7; Comprender y transformar 8–14; Integrar 15–21) |
 
 ## Plantilla de ficha técnica (día)
 
@@ -136,8 +136,52 @@ Fuentes: fichas cliente (chat producto 2026-12-21); evidencia [issue-01-svadhist
 
 ## Inventario §4 — Etapa Integrar (días 15–21)
 
-Fichas recibidas (2026-12-21); **seed pendiente** BATCH-24-ISSUE-02.
+Fuentes: fichas cliente (chat producto 2026-12-21); evidencia [issue-02-svadhisthana-wave-b-15-21.md](../evidence/SPEC-05/batch-24/issue-02-svadhisthana-wave-b-15-21.md).
+
+### Día 15
+
+- **Título:** Vivir en coherencia con nuestro mundo emocional: sentir, elegir y actuar conscientemente  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-15.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/15`  
+
+### Día 16
+
+- **Título:** Cultivar la alegría compartida: aprender a celebrar el bienestar propio y ajeno  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-16.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/16`  
+
+### Día 17
+
+- **Título:** Transformar la sensibilidad en cuidado: desarrollar empatía y compasión  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-17.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/17`  
+
+### Día 18
+
+- **Título:** Cultivar la gratitud: reconocer lo que nutre nuestra vida  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-18.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/18`  
+
+### Día 19
+
+- **Título:** Tratarte con amabilidad: desarrollar una relación compasiva contigo mismo  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-19.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/19`  
+
+### Día 20
+
+- **Título:** Convertir la conciencia en práctica: crear pequeños hábitos de cuidado emocional  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-20.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/20`  
+- **Nota:** diario con **5** preguntas (ficha).
+
+### Día 21 (cierre del programa)
+
+- **Título:** Integrar y continuar: vivir con sensibilidad, libertad y creatividad  
+- **Seed:** `apps/api/prisma/seed/svadhisthana-day-21.ts`  
+- **Actividad móvil:** `/activity/svadhisthana/21`  
+- **Nota:** modalidad **experto** incluye reto adicional «Dar forma a lo que llevas dentro» (sin subida de archivos).
 
 ---
 
-**DOC-03.2** — inventario actualizado con oleada A (días 8–14) en seed.
+**DOC-03.2** — inventario 1–21 en seed API (oleadas A y B, BATCH-24).

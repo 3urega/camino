@@ -37,4 +37,4 @@ Smoke e2e: listado 1–14 (sort numérico); días 8 y 14. **17/17** tests `conte
 ## Notas
 
 - Meditaciones medio/avanzado/experto: texto + «pendiente de entrega editorial»; sin `mediaRefs`.
-- Días **15–21**: fichas en planificación; seed en ISSUE-02 (fuera de este issue).
+- Días **15–21**: seed en [issue-02-svadhisthana-wave-b-15-21.md](./issue-02-svadhisthana-wave-b-15-21.md).

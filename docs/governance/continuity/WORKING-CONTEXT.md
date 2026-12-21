@@ -1,16 +1,18 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: BATCH-24-ISSUE-02 Svadhisthana 15–21
+tarea: BATCH-24-ISSUE-03 Manipura editorial seed
 alineado_con:
   batch_id: BATCH-24
-  issue_id: BATCH-24-ISSUE-02
+  issue_id: BATCH-24-ISSUE-03
   next_action: execute_issue
 
-## ISSUE-01 (cerrada)
+## Svadhisthana (cerrado en BATCH-24)
 
-- Seed 8–14; e2e 17/17; evidencia `batch-24/issue-01-svadhisthana-wave-a-8-14.md`
+- Seed **1–21** en API; evidencia `docs/evidence/SPEC-05/batch-24/issue-01` (8–14) e `issue-02` (15–21)
+- DOC-03.2 inventario completo
 
-## ISSUE-02
+## ISSUE-03 (inminente)
 
-- Fichas 15–21 en chat (Integrar; D21 reto experto opcional)
-- Patrón: `svadhisthana-day-14.ts`, actualizar DOC-03.2 §4 Integrar
+- Slug `manipura`; sustituir Plan B donde haya ficha **Recibido**
+- Sin inventario: evidencia editorial-dependency; no inventar copy (DF-05-03)
+- Patrón seed: `muladhara` / `svadhisthana`; e2e manipura

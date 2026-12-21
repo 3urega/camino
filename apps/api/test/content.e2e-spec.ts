@@ -18,6 +18,8 @@ import { SVADHISTHANA_DAY_6_TITLE } from '../prisma/seed/svadhisthana-day-6';
 import { SVADHISTHANA_DAY_7_TITLE } from '../prisma/seed/svadhisthana-day-7';
 import { SVADHISTHANA_DAY_8_TITLE } from '../prisma/seed/svadhisthana-day-8';
 import { SVADHISTHANA_DAY_14_TITLE } from '../prisma/seed/svadhisthana-day-14';
+import { SVADHISTHANA_DAY_15_TITLE } from '../prisma/seed/svadhisthana-day-15';
+import { SVADHISTHANA_DAY_21_TITLE } from '../prisma/seed/svadhisthana-day-21';
 import { EDITORIAL_PROGRAM_JOURNEY_SLUGS } from '@camino/contracts';
 import {
   EDITORIAL_FIXTURE_PROGRAM_SLUG,
@@ -174,19 +176,64 @@ describe('Content read API (e2e)', () => {
     expect(shared).toContain('Svadhisthana');
   });
 
-  it('GET /content/programs/svadhisthana returns days 1–14', async () => {
+  it('GET /content/programs/svadhisthana returns days 1–21', async () => {
     const res = await request(app.getHttpServer())
       .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}`)
       .expect(200);
 
     const parsed = editorialProgramResponseSchema.parse(res.body);
     expect(parsed.slug).toBe(SVADHISTHANA_PROGRAM_SLUG);
-    expect(parsed.days).toHaveLength(14);
+    expect(parsed.days).toHaveLength(21);
     expect(parsed.days.map((d) => d.ordinal).sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 14 }, (_, i) => i + 1),
+      Array.from({ length: 21 }, (_, i) => i + 1),
     );
     expect(parsed.days.find((d) => d.ordinal === 7)?.title).toBe(SVADHISTHANA_DAY_7_TITLE);
     expect(parsed.days.find((d) => d.ordinal === 14)?.title).toBe(SVADHISTHANA_DAY_14_TITLE);
+    expect(parsed.days.find((d) => d.ordinal === 21)?.title).toBe(SVADHISTHANA_DAY_21_TITLE);
+  });
+
+  it('GET svadhisthana day 15 opens Integrar with Katha Upanishad', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/15`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(SVADHISTHANA_DAY_15_TITLE);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const corpus = (principiante?.blocks ?? [])
+      .map((b) => b.body ?? '')
+      .join(' ');
+    expect(corpus).toContain('Etapa Integrar');
+    expect(corpus).toContain('Katha Upanishad');
+    expect(parsed.title).toContain('coherencia');
+  });
+
+  it('GET svadhisthana day 21 closes program with Manipura and expert final challenge', async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/content/programs/${SVADHISTHANA_PROGRAM_SLUG}/days/21`)
+      .expect(200);
+
+    const parsed = editorialDayDetailResponseSchema.parse(res.body);
+    expect(parsed.title).toBe(SVADHISTHANA_DAY_21_TITLE);
+    const principiante = parsed.modalities.find((m) => m.slug === 'principiante');
+    const shared = (principiante?.blocks ?? [])
+      .map((b) => b.body ?? '')
+      .join(' ');
+    expect(shared).toContain('Cierre del programa Svadhisthana');
+    expect(shared).toContain('Manipura');
+    expect(shared).toContain('concluye el programa de Svadhisthana');
+    const experto = parsed.modalities.find((m) => m.slug === 'experto');
+    const finalChallenge = experto?.blocks.find(
+      (b) => b.kind === 'challenge' && b.title?.includes('Dar forma a lo que llevas dentro'),
+    );
+    expect(finalChallenge).toBeDefined();
+    expect(finalChallenge?.body).toContain('60 y 90 minutos');
+    const medio = parsed.modalities.find((m) => m.slug === 'medio');
+    expect(
+      medio?.blocks.some(
+        (b) => b.kind === 'challenge' && b.title?.includes('Dar forma a lo que llevas dentro'),
+      ),
+    ).toBe(false);
   });
 
   it('GET svadhisthana day 8 returns patterns and Epicteto', async () => {
