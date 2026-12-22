@@ -124,6 +124,7 @@ export function ActivityDayJourneyShell({
           steps={steps}
           currentIndex={currentIndex}
           onSelectPhase={selectStep}
+          reduceMotion={reduceMotion}
         />
 
         <CaminoStack gap="xs">

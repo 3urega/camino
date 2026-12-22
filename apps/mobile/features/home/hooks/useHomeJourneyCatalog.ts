@@ -21,7 +21,7 @@ export function useHomeJourneyCatalog(): UseHomeJourneyCatalogResult {
   useEffect(() => {
     let cancelled = false;
 
-    void fetchEditorialPrograms({ cache: 'no-cache' }).then((result) => {
+    void fetchEditorialPrograms().then((result) => {
       if (cancelled) return;
       if (!result.ok) {
         setEntries(CHAKRA_CATALOG);

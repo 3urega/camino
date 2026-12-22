@@ -1,5 +1,7 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+
+import { EnergyOrbIconAura } from '@/visuals/energy-orb';
 
 import { CaminoText } from '@/components/ui/CaminoText';
 import { JOURNEY_PHASE_LABEL, type JourneyPhase } from '@/features/activity/lib/journeyPhases';
@@ -19,6 +21,7 @@ export type ActivityJourneyPhaseRailProps = {
   steps: JourneyStep[];
   currentIndex: number;
   onSelectPhase: (stepIndex: number) => void;
+  reduceMotion?: boolean;
 };
 
 export function ActivityJourneyPhaseRail({
@@ -26,6 +29,7 @@ export function ActivityJourneyPhaseRail({
   steps,
   currentIndex,
   onSelectPhase,
+  reduceMotion = false,
 }: ActivityJourneyPhaseRailProps) {
   const { theme } = useCaminoTheme();
   const phases = orderedVisiblePhases(steps);
@@ -58,19 +62,26 @@ export function ActivityJourneyPhaseRail({
                 styles.phaseTap,
                 { opacity: pressed ? 0.88 : 1 },
               ]}>
-              <View
-                style={[
-                  styles.iconWrap,
-                  {
-                    borderColor: active ? theme.colors.accent : theme.colors.borderHairline,
-                    backgroundColor: active ? theme.colors.accentMuted : theme.colors.surfaceMuted,
-                  },
-                ]}>
-                <MaterialCommunityIcons
-                  name={meta.icon}
-                  size={20}
-                  color={active ? theme.colors.accent : tint}
-                />
+              <View style={styles.iconStack}>
+                {active && Platform.OS !== 'web' ? (
+                  <EnergyOrbIconAura reduceMotion={reduceMotion} />
+                ) : null}
+                <View
+                  style={[
+                    styles.iconWrap,
+                    {
+                      borderColor: active ? theme.colors.accent : theme.colors.borderHairline,
+                      backgroundColor: active
+                        ? theme.colors.accentMuted
+                        : theme.colors.surfaceMuted,
+                    },
+                  ]}>
+                  <MaterialCommunityIcons
+                    name={meta.icon}
+                    size={20}
+                    color={active ? theme.colors.accent : tint}
+                  />
+                </View>
               </View>
               <CaminoText
                 variant="caption"
@@ -108,6 +119,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     minWidth: 56,
+  },
+  iconStack: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'visible',
   },
   iconWrap: {
     width: 40,

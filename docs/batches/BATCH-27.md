@@ -26,7 +26,7 @@
 ## Issues
 
 - [x] [BATCH-27-ISSUE-01](../issues/BATCH-27.md#batch-27-issue-01-home-journey-aligned-with-api-programs-catalog) — Home journey aligned with API programs catalog — [GitHub #51](https://github.com/3urega/camino/issues/51) — completado
-- [BATCH-27-ISSUE-02](../issues/BATCH-27.md#batch-27-issue-02-content-cache-policy-and-program-switch-behaviour) — Content cache policy and program-switch behaviour — [GitHub #52](https://github.com/3urega/camino/issues/52)
+- [x] [BATCH-27-ISSUE-02](../issues/BATCH-27.md#batch-27-issue-02-content-cache-policy-and-program-switch-behaviour) — Content cache policy and program-switch behaviour — [GitHub #52](https://github.com/3urega/camino/issues/52) — completado
 - [BATCH-27-ISSUE-03](../issues/BATCH-27.md#batch-27-issue-03-activity-smoke-for-programs-27-on-seeded-days) — Activity smoke for programs 2–7 on seeded days — [GitHub #53](https://github.com/3urega/camino/issues/53)
 - [BATCH-27-ISSUE-04](../issues/BATCH-27.md#batch-27-issue-04-batch-27-evidence-closure-and-verification-record) — BATCH-27 evidence closure and verification record — [GitHub #54](https://github.com/3urega/camino/issues/54)
 

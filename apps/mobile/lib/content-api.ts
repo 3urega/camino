@@ -8,9 +8,11 @@ import { getDefaultApiBaseUrl } from '@/lib/api-base-url';
 import {
   getCachedDay,
   getCachedProgram,
+  getCachedProgramsList,
   isCacheFresh,
   setCachedDay,
   setCachedProgram,
+  setCachedProgramsList,
 } from '@/lib/content-cache';
 
 export type ContentApiErrorCode = 'network' | 'timeout' | 'http' | 'parse';
@@ -107,9 +109,29 @@ export async function fetchEditorialPrograms(
 ): Promise<ContentApiResult<EditorialProgramsListResponse>> {
   const root = normalizeBaseUrl(options.baseUrl ?? getDefaultApiBaseUrl());
   const url = `${root}/content/programs`;
+  const useCache = options.cache !== 'no-cache';
+
+  if (useCache) {
+    const cached = await getCachedProgramsList();
+    if (cached && isCacheFresh(cached.fetchedAt)) {
+      return { ok: true, data: cached.data, url, fromCache: true };
+    }
+  }
 
   const result = await fetchJson(url, options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
   if (!result.ok) {
+    if (useCache) {
+      const cached = await getCachedProgramsList();
+      if (cached) {
+        return {
+          ok: true,
+          data: cached.data,
+          url,
+          fromCache: true,
+          staleCache: true,
+        };
+      }
+    }
     return result;
   }
 
@@ -123,6 +145,9 @@ export async function fetchEditorialPrograms(
     };
   }
 
+  if (useCache) {
+    await setCachedProgramsList(parsed);
+  }
   return { ok: true, data: parsed, url };
 }
 

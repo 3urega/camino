@@ -1,4 +1,8 @@
-import type { EditorialDayDetailResponse, EditorialProgramResponse } from '@camino/contracts';
+import type {
+  EditorialDayDetailResponse,
+  EditorialProgramResponse,
+  EditorialProgramsListResponse,
+} from '@camino/contracts';
 
 import { getJson, removeKey, setJson } from '@/lib/local-store';
 
@@ -10,6 +14,8 @@ export type CachedPayload<T> = {
   data: T;
 };
 
+export const PROGRAMS_LIST_CACHE_KEY = 'content:programs';
+
 function programCacheKey(slug: string): string {
   return `content:program:${slug}`;
 }
@@ -20,6 +26,17 @@ function dayCacheKey(slug: string, ordinal: number): string {
 
 export function isCacheFresh(fetchedAt: number, ttlMs = CONTENT_CACHE_TTL_MS): boolean {
   return Date.now() - fetchedAt < ttlMs;
+}
+
+export async function getCachedProgramsList(): Promise<CachedPayload<EditorialProgramsListResponse> | null> {
+  return getJson<CachedPayload<EditorialProgramsListResponse>>(PROGRAMS_LIST_CACHE_KEY);
+}
+
+export async function setCachedProgramsList(data: EditorialProgramsListResponse): Promise<void> {
+  await setJson(PROGRAMS_LIST_CACHE_KEY, {
+    fetchedAt: Date.now(),
+    data,
+  } satisfies CachedPayload<EditorialProgramsListResponse>);
 }
 
 export async function getCachedProgram(

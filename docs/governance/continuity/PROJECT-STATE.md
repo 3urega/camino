@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-27
   batch_document: docs/batches/BATCH-27.md
-  issue_id: BATCH-27-ISSUE-02
+  issue_id: BATCH-27-ISSUE-03
   issue_document: docs/issues/BATCH-27.md
   next_action: execute_issue
 status:
@@ -20,6 +20,6 @@ status:
   issue: pending
 ```
 
-**ISSUE-01** completada (Home «Tu recorrido» + `GET /content/programs`). **Activa:** **BATCH-27-ISSUE-02** (política caché y cambio de programa).
+**ISSUE-02** completada (política caché + listado `content:programs` + demo cambio programa). **Activa:** **BATCH-27-ISSUE-03** (smoke actividad programas 2–7).
 
 **Siguiente comando:** **`/next-issue`**

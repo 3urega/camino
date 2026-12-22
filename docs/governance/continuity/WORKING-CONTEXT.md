@@ -1,19 +1,19 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: BATCH-27-ISSUE-02 política caché content-api + demo cambio programa
+tarea: BATCH-27-ISSUE-03 smoke actividad programas 2–7 + aislamiento progreso
 alineado_con:
   batch_id: BATCH-27
-  issue_id: BATCH-27-ISSUE-02
+  issue_id: BATCH-27-ISSUE-03
   next_action: execute_issue
 
-## Hecho (ISSUE-01)
+## Hecho (ISSUE-02)
 
-- `fetchEditorialPrograms`, `mergeHomeJourneyCatalog`, `useHomeJourneyCatalog`
-- `ChakraJourneySection` con `entries` desde API
-- Evidencia: `docs/evidence/SPEC-05/batch-27/issue-01-home-catalog-alignment.md`
+- Caché `content:programs`; `fetchEditorialPrograms` fromCache/staleCache
+- Política: `docs/evidence/SPEC-05/batch-27/content-cache-policy.md`
+- Demo: `issue-02-content-cache-policy.md`
 
 ## Siguiente lectura
 
-1. `docs/issues/BATCH-27.md` ISSUE-02
-2. `apps/mobile/lib/content-cache.ts`, `content-api.ts`
-3. Documentar `content-cache-policy.md` en evidencia batch-27
+1. `docs/issues/BATCH-27.md` ISSUE-03
+2. `docs/analysis/CONTENT-DATABASE-AUDIT.md` (días sembrados)
+3. `ActivityDayScreen.tsx`, stores progreso por `programSlug`

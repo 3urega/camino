@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-27-ISSUE-01 Home journey aligned with API programs catalog
-- [ ] BATCH-27-ISSUE-02 Content cache policy and program-switch behaviour
+- [x] BATCH-27-ISSUE-02 Content cache policy and program-switch behaviour
 - [ ] BATCH-27-ISSUE-03 Activity smoke for programs 2–7 on seeded days
 - [ ] BATCH-27-ISSUE-04 BATCH-27 evidence closure and verification record
 
@@ -57,7 +57,7 @@ Manual: `pnpm dev:api` + `pnpm dev:mobile`, Home scroll journey; compare with `c
 
 ## BATCH-27-ISSUE-02 Content cache policy and program-switch behaviour
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-27
 - Depends on: BATCH-27-ISSUE-01
@@ -81,10 +81,10 @@ None (mobile-only behaviour; existing DTOs unchanged).
 
 ### Acceptance criteria
 
-- [ ] Policy doc linked from batch-27 README.
-- [ ] Documented scenario: load program A day 1 online, switch to program B online, revisit A day 1 with API stopped → cached JSON still renders activity or Home summary without crash.
-- [ ] Unit or integration test extended for cache freshness helper if gaps found.
-- [ ] Mobile lint/typecheck pass.
+- [x] Policy doc linked from batch-27 README.
+- [x] Documented scenario: load program A day 1 online, switch to program B online, revisit A day 1 with API stopped → cached JSON still renders activity or Home summary without crash.
+- [x] Unit or integration test extended for cache freshness helper if gaps found.
+- [x] Mobile lint/typecheck pass.
 
 ### Verification
 
@@ -94,6 +94,8 @@ Manual per evidence; `pnpm --filter @camino/mobile test` if tests added; root li
 
 - [content-api.ts](../../apps/mobile/lib/content-api.ts)
 - [content-cache.ts](../../apps/mobile/lib/content-cache.ts)
+- [content-cache-policy.md](../evidence/SPEC-05/batch-27/content-cache-policy.md)
+- [issue-02-content-cache-policy.md](../evidence/SPEC-05/batch-27/issue-02-content-cache-policy.md)
 - [BATCH-27](../batches/BATCH-27.md)
 
 ## BATCH-27-ISSUE-03 Activity smoke for programs 2–7 on seeded days
