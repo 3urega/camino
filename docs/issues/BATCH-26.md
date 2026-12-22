@@ -8,7 +8,7 @@
 ## List
 
 - [x] BATCH-26-ISSUE-01 DF-05-02 and admin programs catalog (read)
-- [ ] BATCH-26-ISSUE-02 Editorial day detail browser in admin
+- [x] BATCH-26-ISSUE-02 Editorial day detail browser in admin
 - [ ] BATCH-26-ISSUE-03 Constrained editorial PATCH API and admin save flow
 - [ ] BATCH-26-ISSUE-04 Editorial ops runbook and BATCH-26 evidence closure
 
@@ -59,7 +59,7 @@ Manual: `pnpm dev:admin` + `pnpm dev:api`, open `:3001`. Root `pnpm lint` / `pnp
 
 ## BATCH-26-ISSUE-02 Editorial day detail browser in admin
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-26
 - Depends on: BATCH-26-ISSUE-01
@@ -83,10 +83,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] `muladhara` program shows 21 days; opening day 2 shows four modalities and block titles matching API payload.
-- [ ] `manipura` day 1 loads Plan B content without admin crash.
-- [ ] Navigation: programs list -> program -> day -> back links work.
-- [ ] Admin lint/typecheck pass.
+- [x] `muladhara` program shows 21 days; opening day 2 shows four modalities and block titles matching API payload.
+- [x] `manipura` day 1 loads Plan B content without admin crash.
+- [x] Navigation: programs list -> program -> day -> back links work.
+- [x] Admin lint/typecheck pass.
 
 ### Verification
 
@@ -94,6 +94,7 @@ Manual against seeded DB; optional curl cross-check for one day. `pnpm lint` / `
 
 ### References
 
+- [issue-02-day-detail-browser.md](../evidence/SPEC-05/batch-26/issue-02-day-detail-browser.md)
 - [CONTENT-DATABASE-AUDIT.md](../analysis/CONTENT-DATABASE-AUDIT.md)
 - [content.service.ts](../../apps/api/src/content/content.service.ts)
 - [BATCH-26](../batches/BATCH-26.md)

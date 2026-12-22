@@ -3,7 +3,7 @@
 | Issue | Documento | Estado |
 |-------|-----------|--------|
 | ISSUE-01 | [df-05-02-admin-minimum-scope.md](./df-05-02-admin-minimum-scope.md) · [issue-01-programs-catalog.md](./issue-01-programs-catalog.md) | completado |
-| ISSUE-02 | — | pendiente |
+| ISSUE-02 | [issue-02-day-detail-browser.md](./issue-02-day-detail-browser.md) | completado |
 | ISSUE-03 | — | pendiente |
 | ISSUE-04 | `editorial-ops-runbook.md` + cierre (pendiente) | pendiente |
 
