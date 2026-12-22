@@ -9,7 +9,7 @@
 
 - [x] BATCH-26-ISSUE-01 DF-05-02 and admin programs catalog (read)
 - [x] BATCH-26-ISSUE-02 Editorial day detail browser in admin
-- [ ] BATCH-26-ISSUE-03 Constrained editorial PATCH API and admin save flow
+- [x] BATCH-26-ISSUE-03 Constrained editorial PATCH API and admin save flow
 - [ ] BATCH-26-ISSUE-04 Editorial ops runbook and BATCH-26 evidence closure
 
 ## BATCH-26-ISSUE-01 DF-05-02 and admin programs catalog (read)
@@ -102,7 +102,7 @@ Manual against seeded DB; optional curl cross-check for one day. `pnpm lint` / `
 
 ## BATCH-26-ISSUE-03 Constrained editorial PATCH API and admin save flow
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-26
 - Depends on: BATCH-26-ISSUE-02
@@ -126,10 +126,10 @@ New PATCH route(s) documented in OpenAPI; request/response DTOs in `@camino/cont
 
 ### Acceptance criteria
 
-- [ ] PATCH documented in OpenAPI/Swagger under admin or content tag.
-- [ ] Admin saves a block body change; `GET .../days/:ordinal` returns updated text.
-- [ ] Production-safe default: write disabled without env flag (test or doc).
-- [ ] Content or admin e2e/integration test green; root lint/typecheck pass.
+- [x] PATCH documented in OpenAPI/Swagger under admin or content tag.
+- [x] Admin saves a block body change; `GET .../days/:ordinal` returns updated text.
+- [x] Production-safe default: write disabled without env flag (test or doc).
+- [x] Content or admin e2e/integration test green; root lint/typecheck pass.
 
 ### Verification
 
@@ -137,6 +137,7 @@ New PATCH route(s) documented in OpenAPI; request/response DTOs in `@camino/cont
 
 ### References
 
+- [issue-03-editorial-patch-save.md](../evidence/SPEC-05/batch-26/issue-03-editorial-patch-save.md)
 - [SPEC-05](../specs/SPEC-05-content-scale-platform.md) DF-05-02
 - [DOC-05-modelo-de-informacion.md](../01-domain/DOC-05-modelo-de-informacion.md)
 - [prisma schema](../../apps/api/prisma/schema.prisma)

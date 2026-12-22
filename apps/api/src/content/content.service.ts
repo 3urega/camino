@@ -3,11 +3,17 @@ import {
   type EditorialDayDetailResponse,
   type EditorialProgramResponse,
   type EditorialProgramsListResponse,
+  type PatchEditorialContentBlockBody,
+  type PatchEditorialContentBlockResponse,
+  type PatchEditorialDayBody,
+  type PatchEditorialDayResponse,
 } from '@camino/contracts';
 import {
   editorialDayDetailResponseSchema,
   editorialProgramsListResponseSchema,
   editorialProgramResponseSchema,
+  patchEditorialContentBlockResponseSchema,
+  patchEditorialDayResponseSchema,
 } from '@camino/schemas';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
@@ -127,5 +133,86 @@ export class ContentService {
     };
 
     return editorialDayDetailResponseSchema.parse(payload);
+  }
+
+  async patchDayByProgramSlugAndOrdinal(
+    slug: string,
+    ordinal: number,
+    body: PatchEditorialDayBody,
+  ): Promise<PatchEditorialDayResponse> {
+    const program = await this.prisma.editorialProgram.findUnique({
+      where: { slug },
+      select: { id: true, slug: true },
+    });
+
+    if (!program) {
+      throw new NotFoundException(`Program not found: ${slug}`);
+    }
+
+    const day = await this.prisma.editorialDay.findUnique({
+      where: {
+        programId_ordinal: { programId: program.id, ordinal },
+      },
+      select: { id: true, ordinal: true, title: true },
+    });
+
+    if (!day) {
+      throw new NotFoundException(`Day not found: ${slug} day ${ordinal}`);
+    }
+
+    const data: { title?: string | null } = {};
+    if ('title' in body) {
+      data.title = body.title ?? null;
+    }
+
+    const updated = await this.prisma.editorialDay.update({
+      where: { id: day.id },
+      data,
+      select: { ordinal: true, title: true },
+    });
+
+    const payload: PatchEditorialDayResponse = {
+      programSlug: program.slug,
+      ordinal: updated.ordinal,
+      title: updated.title,
+    };
+
+    return patchEditorialDayResponseSchema.parse(payload);
+  }
+
+  async patchContentBlock(
+    blockId: string,
+    body: PatchEditorialContentBlockBody,
+  ): Promise<PatchEditorialContentBlockResponse> {
+    const existing = await this.prisma.editorialContentBlock.findUnique({
+      where: { id: blockId },
+      select: { id: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException(`Content block not found: ${blockId}`);
+    }
+
+    const data: { title?: string | null; body?: string | null } = {};
+    if ('title' in body) {
+      data.title = body.title ?? null;
+    }
+    if ('body' in body) {
+      data.body = body.body ?? null;
+    }
+
+    const updated = await this.prisma.editorialContentBlock.update({
+      where: { id: blockId },
+      data,
+      select: { id: true, title: true, body: true },
+    });
+
+    const payload: PatchEditorialContentBlockResponse = {
+      id: updated.id,
+      title: updated.title,
+      body: updated.body,
+    };
+
+    return patchEditorialContentBlockResponseSchema.parse(payload);
   }
 }

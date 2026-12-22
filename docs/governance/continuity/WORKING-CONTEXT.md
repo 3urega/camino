@@ -1,21 +1,20 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: BATCH-26-ISSUE-03 PATCH editorial acotado + formulario guardar en admin
+tarea: BATCH-26-ISSUE-04 runbook editorial + cierre evidencia batch-26
 alineado_con:
   batch_id: BATCH-26
-  issue_id: BATCH-26-ISSUE-03
+  issue_id: BATCH-26-ISSUE-04
   next_action: execute_issue
 
-## Hecho (ISSUE-02)
+## Hecho (ISSUE-03)
 
-- Rutas: `/programs/[slug]`, `/programs/[slug]/days/[ordinal]`
-- Componentes: `ProgramDaysCatalog`, `DayDetailView`
-- Fetch: `fetchEditorialProgram`, `fetchEditorialDay` en `apps/admin/lib/content-api.ts`
-- Evidencia: `docs/evidence/SPEC-05/batch-26/issue-02-day-detail-browser.md`
+- API: `PATCH /content/programs/:slug/days/:ordinal`, `PATCH /content/blocks/:blockId`, tag `admin`, guard `ADMIN_WRITE_ENABLED`
+- Admin: edición en `DayDetailView`
+- E2e: PATCH en `apps/api/test/content.e2e-spec.ts`
+- Evidencia: `docs/evidence/SPEC-05/batch-26/issue-03-editorial-patch-save.md`
 
 ## Siguiente lectura
 
-1. `docs/issues/BATCH-26.md` ISSUE-03 (PATCH día/bloque, `ADMIN_WRITE_ENABLED`)
-2. `apps/api/prisma/schema.prisma` — `EditorialDay`, `EditorialContentBlock`
-3. `apps/admin/components/DayDetailView.tsx` — añadir edición inline en ISSUE-03
-4. DF-05-02: `docs/evidence/SPEC-05/batch-26/df-05-02-admin-minimum-scope.md`
+1. `docs/issues/BATCH-26.md` ISSUE-04
+2. Crear `editorial-ops-runbook.md` + `issue-04-batch-closure.md`
+3. README admin / batch-26 README enlaces

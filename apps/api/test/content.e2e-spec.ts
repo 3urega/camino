@@ -5,6 +5,8 @@ import {
   editorialDayDetailResponseSchema,
   editorialProgramsListResponseSchema,
   editorialProgramResponseSchema,
+  patchEditorialContentBlockResponseSchema,
+  patchEditorialDayResponseSchema,
 } from '@camino/schemas';
 import { AppModule } from '../src/app.module';
 import { MULADHARA_DAY_1_TITLE } from '../prisma/seed/muladhara-day-1';
@@ -427,5 +429,56 @@ describe('Content read API (e2e)', () => {
 
   it('GET unknown program returns 404', () => {
     return request(app.getHttpServer()).get('/content/programs/unknown-program').expect(404);
+  });
+
+  it('PATCH /content/blocks/:id updates body and GET reflects change', async () => {
+    const dayRes = await request(app.getHttpServer())
+      .get(`/content/programs/${EDITORIAL_FIXTURE_PROGRAM_SLUG}/days/2`)
+      .expect(200);
+
+    const day = editorialDayDetailResponseSchema.parse(dayRes.body);
+    const blockId = day.modalities[0]?.blocks[0]?.id;
+    expect(blockId).toBeDefined();
+
+    const marker = `[e2e-patch-${Date.now()}]`;
+    const patchedBody = `Cuerpo actualizado ${marker}`;
+    const patchRes = await request(app.getHttpServer())
+      .patch(`/content/blocks/${blockId}`)
+      .send({ body: patchedBody })
+      .expect(200);
+
+    const patched = patchEditorialContentBlockResponseSchema.parse(patchRes.body);
+    expect(patched.id).toBe(blockId);
+    expect(patched.body).toBe(patchedBody);
+
+    const afterRes = await request(app.getHttpServer())
+      .get(`/content/programs/${EDITORIAL_FIXTURE_PROGRAM_SLUG}/days/2`)
+      .expect(200);
+
+    const after = editorialDayDetailResponseSchema.parse(afterRes.body);
+    const found = after.modalities.flatMap((m) => m.blocks).find((b) => b.id === blockId);
+    expect(found?.body).toBe(patchedBody);
+  });
+
+  it('PATCH /content/programs/:slug/days/:ordinal updates day title', async () => {
+    const marker = `[e2e-day-title-${Date.now()}]`;
+    const newTitle = `Título e2e ${marker}`;
+
+    const patchRes = await request(app.getHttpServer())
+      .patch(`/content/programs/${EDITORIAL_FIXTURE_PROGRAM_SLUG}/days/2`)
+      .send({ title: newTitle })
+      .expect(200);
+
+    const patched = patchEditorialDayResponseSchema.parse(patchRes.body);
+    expect(patched.programSlug).toBe(EDITORIAL_FIXTURE_PROGRAM_SLUG);
+    expect(patched.ordinal).toBe(2);
+    expect(patched.title).toBe(newTitle);
+
+    const getRes = await request(app.getHttpServer())
+      .get(`/content/programs/${EDITORIAL_FIXTURE_PROGRAM_SLUG}/days/2`)
+      .expect(200);
+
+    const day = editorialDayDetailResponseSchema.parse(getRes.body);
+    expect(day.title).toBe(newTitle);
   });
 });

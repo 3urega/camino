@@ -15,4 +15,8 @@ export {
   editorialProgramCatalogEntrySchema,
   editorialProgramsListResponseSchema,
   editorialProgramResponseSchema,
+  patchEditorialContentBlockBodySchema,
+  patchEditorialContentBlockResponseSchema,
+  patchEditorialDayBodySchema,
+  patchEditorialDayResponseSchema,
 } from './content';

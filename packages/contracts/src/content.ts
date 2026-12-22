@@ -68,3 +68,28 @@ export type EditorialDayDetailResponse = {
   title: string | null;
   modalities: EditorialDayModality[];
 };
+
+/** PATCH /content/programs/:slug/days/:ordinal */
+export type PatchEditorialDayBody = {
+  title?: string | null;
+};
+
+/** PATCH /content/programs/:slug/days/:ordinal — response */
+export type PatchEditorialDayResponse = {
+  programSlug: string;
+  ordinal: number;
+  title: string | null;
+};
+
+/** PATCH /content/blocks/:blockId */
+export type PatchEditorialContentBlockBody = {
+  title?: string | null;
+  body?: string | null;
+};
+
+/** PATCH /content/blocks/:blockId — response */
+export type PatchEditorialContentBlockResponse = {
+  id: string;
+  title: string | null;
+  body: string | null;
+};

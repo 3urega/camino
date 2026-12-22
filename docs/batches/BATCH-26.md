@@ -28,7 +28,7 @@
 
 - [x] [BATCH-26-ISSUE-01](../issues/BATCH-26.md#batch-26-issue-01-df-05-02-and-admin-programs-catalog-read) — DF-05-02 and admin programs catalog (read) — [GitHub #46](https://github.com/3urega/camino/issues/46) — completado
 - [x] [BATCH-26-ISSUE-02](../issues/BATCH-26.md#batch-26-issue-02-editorial-day-detail-browser-in-admin) — Editorial day detail browser in admin — [GitHub #47](https://github.com/3urega/camino/issues/47) — completado
-- [BATCH-26-ISSUE-03](../issues/BATCH-26.md#batch-26-issue-03-constrained-editorial-patch-api-and-admin-save-flow) — Constrained editorial PATCH API and admin save flow — [GitHub #48](https://github.com/3urega/camino/issues/48)
+- [x] [BATCH-26-ISSUE-03](../issues/BATCH-26.md#batch-26-issue-03-constrained-editorial-patch-api-and-admin-save-flow) — Constrained editorial PATCH API and admin save flow — [GitHub #48](https://github.com/3urega/camino/issues/48) — completado
 - [BATCH-26-ISSUE-04](../issues/BATCH-26.md#batch-26-issue-04-editorial-ops-runbook-and-batch-26-evidence-closure) — Editorial ops runbook and BATCH-26 evidence closure — [GitHub #49](https://github.com/3urega/camino/issues/49)
 
 ## Fuentes

@@ -10,7 +10,7 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-26
   batch_document: docs/batches/BATCH-26.md
-  issue_id: BATCH-26-ISSUE-03
+  issue_id: BATCH-26-ISSUE-04
   issue_document: docs/issues/BATCH-26.md
   next_action: execute_issue
 status:
@@ -20,6 +20,6 @@ status:
   issue: pending
 ```
 
-**ISSUE-02** completada (navegador lectura jornadas + detalle modalidades/bloques). **Activa:** **BATCH-26-ISSUE-03** (PATCH acotado + guardar en admin).
+**ISSUE-03** completada (PATCH editorial + guardado admin). **Activa:** **BATCH-26-ISSUE-04** (runbook + cierre batch-26).
 
 **Siguiente comando:** **`/next-issue`**

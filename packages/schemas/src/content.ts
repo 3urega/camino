@@ -51,3 +51,34 @@ export const editorialDayDetailResponseSchema = z.object({
   title: z.string().nullable(),
   modalities: z.array(editorialDayModalitySchema),
 });
+
+const nullableString = z.string().nullable();
+
+export const patchEditorialDayBodySchema = z
+  .object({
+    title: nullableString.optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field is required',
+  });
+
+export const patchEditorialContentBlockBodySchema = z
+  .object({
+    title: nullableString.optional(),
+    body: nullableString.optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field is required',
+  });
+
+export const patchEditorialDayResponseSchema = z.object({
+  programSlug: z.string().min(1),
+  ordinal: z.number().int().positive(),
+  title: z.string().nullable(),
+});
+
+export const patchEditorialContentBlockResponseSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().nullable(),
+  body: z.string().nullable(),
+});

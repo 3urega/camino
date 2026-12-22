@@ -18,4 +18,8 @@ export type {
   EditorialProgramJourneySlug,
   EditorialProgramResponse,
   EditorialProgramsListResponse,
+  PatchEditorialContentBlockBody,
+  PatchEditorialContentBlockResponse,
+  PatchEditorialDayBody,
+  PatchEditorialDayResponse,
 } from './content';
