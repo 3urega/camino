@@ -1,4 +1,8 @@
-import type { EditorialDayDetailResponse, EditorialProgramResponse } from '@camino/contracts';
+import type {
+  EditorialDayDetailResponse,
+  EditorialProgramResponse,
+  EditorialProgramsListResponse,
+} from '@camino/contracts';
 
 import { getDefaultApiBaseUrl } from '@/lib/api-base-url';
 import {
@@ -75,6 +79,13 @@ async function fetchJson(
   }
 }
 
+function parseProgramsList(data: unknown): EditorialProgramsListResponse | null {
+  if (data == null || typeof data !== 'object') return null;
+  const o = data as Record<string, unknown>;
+  if (!Array.isArray(o.programs)) return null;
+  return { programs: o.programs } as EditorialProgramsListResponse;
+}
+
 function parseProgram(data: unknown): EditorialProgramResponse | null {
   if (data == null || typeof data !== 'object') return null;
   const o = data as Record<string, unknown>;
@@ -89,6 +100,30 @@ function parseDay(data: unknown): EditorialDayDetailResponse | null {
   if (typeof o.programSlug !== 'string' || typeof o.ordinal !== 'number') return null;
   if (!Array.isArray(o.modalities)) return null;
   return data as EditorialDayDetailResponse;
+}
+
+export async function fetchEditorialPrograms(
+  options: ContentFetchOptions = {},
+): Promise<ContentApiResult<EditorialProgramsListResponse>> {
+  const root = normalizeBaseUrl(options.baseUrl ?? getDefaultApiBaseUrl());
+  const url = `${root}/content/programs`;
+
+  const result = await fetchJson(url, options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
+  if (!result.ok) {
+    return result;
+  }
+
+  const parsed = parseProgramsList(result.data);
+  if (!parsed) {
+    return {
+      ok: false,
+      code: 'parse',
+      message: 'La respuesta de programas no tiene el formato esperado.',
+      url,
+    };
+  }
+
+  return { ok: true, data: parsed, url };
 }
 
 export async function fetchEditorialProgram(

@@ -165,7 +165,7 @@
   - Resultado observable (6 filas); batches **BATCH-23…28** (planned)
   - Decisiones DF-05-01…04; herencia SPEC-04
 - **Batches:** **BATCH-23** completed [batch](batches/BATCH-23.md) · [issues](issues/BATCH-23.md) · [evidence](evidence/SPEC-05/batch-23/README.md) (incl. [seed-wave-plan](evidence/SPEC-05/batch-23/seed-wave-plan.md))
-- **Batches:** **BATCH-24** completed [batch](batches/BATCH-24.md) · [evidence](evidence/SPEC-05/batch-24/README.md) · **BATCH-26** completed [batch](batches/BATCH-26.md) · [issues](issues/BATCH-26.md) · [evidence](evidence/SPEC-05/batch-26/README.md) · [runbook](evidence/SPEC-05/batch-26/editorial-ops-runbook.md) (admin mínimo); BATCH-25 planned
+- **Batches:** **BATCH-24** completed [batch](batches/BATCH-24.md) · [evidence](evidence/SPEC-05/batch-24/README.md) · **BATCH-26** completed [batch](batches/BATCH-26.md) · [evidence](evidence/SPEC-05/batch-26/README.md) · **BATCH-27** in_progress [batch](batches/BATCH-27.md) · [issues](issues/BATCH-27.md) · [evidence](evidence/SPEC-05/batch-27/README.md) (mobile/caché); BATCH-25 planned
 - **Pointer:** [`PROJECT-STATE`](governance/continuity/PROJECT-STATE.md) (ver YAML `current.*`)
 
 ---

@@ -3,13 +3,14 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { CaminoText } from '@/components/ui/CaminoText';
 import { ChakraJourneySymbol } from '@/features/home/components/ChakraJourneySymbol';
 import { TuRecorridoPanel } from '@/features/home/components/tuRecorridoPanel/TuRecorridoPanel';
-import { CHAKRA_CATALOG } from '@/features/home/catalog/chakraCatalog';
+import type { ChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { JOURNEY_ACTIVE_CHAKRA_PRESET } from '@/features/home/presets/journeyActiveChakraPreset';
 import type { HomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { useCaminoTheme } from '@/theme';
 import type { ProgramId } from '@/theme/tokens/program-themes';
 
 export type ChakraJourneySectionProps = {
+  entries: ChakraCatalogEntry[];
   activeProgramId: ProgramId;
   onSelectProgram: (id: ProgramId) => void;
   journeyTileWidth: HomeLayout['journeyTileWidth'];
@@ -25,6 +26,7 @@ function essenceShort(essence: string): string {
 const SYMBOL_ROW_HEIGHT = JOURNEY_ACTIVE_CHAKRA_PRESET.layout.symbolRowHeight;
 
 export function ChakraJourneySection({
+  entries,
   activeProgramId,
   onSelectProgram,
   journeyTileWidth,
@@ -33,7 +35,7 @@ export function ChakraJourneySection({
 }: ChakraJourneySectionProps) {
   const { theme } = useCaminoTheme();
   const connectorY = SYMBOL_ROW_HEIGHT / 2;
-  const railMinWidth = CHAKRA_CATALOG.length * journeyTileWidth + (CHAKRA_CATALOG.length - 1) * 6;
+  const railMinWidth = entries.length * journeyTileWidth + (entries.length - 1) * 6;
 
   return (
     <TuRecorridoPanel fullBleed style={styles.card}>
@@ -65,7 +67,7 @@ export function ChakraJourneySection({
             },
           ]}
         />
-        {CHAKRA_CATALOG.map((entry) => {
+        {entries.map((entry) => {
           const active = entry.id === activeProgramId;
           const symbolSize = active ? journeySymbolSizeActive : journeySymbolSizeInactive;
 

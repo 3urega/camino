@@ -1,20 +1,19 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: planificar siguiente batch SPEC-05 (`plan_next_batch`)
+tarea: BATCH-27-ISSUE-02 política caché content-api + demo cambio programa
 alineado_con:
-  spec_id: SPEC-05
-  batch_id: BATCH-26
-  batch_estado: completed
-  next_action: plan_next_batch
+  batch_id: BATCH-27
+  issue_id: BATCH-27-ISSUE-02
+  next_action: execute_issue
 
-## BATCH-26 cerrado (2026-12-22)
+## Hecho (ISSUE-01)
 
-- Evidencia índice: `docs/evidence/SPEC-05/batch-26/README.md`
-- Runbook: `docs/evidence/SPEC-05/batch-26/editorial-ops-runbook.md`
-- Admin rutas: `/programs`, `/programs/[slug]`, `/programs/[slug]/days/[ordinal]`
+- `fetchEditorialPrograms`, `mergeHomeJourneyCatalog`, `useHomeJourneyCatalog`
+- `ChakraJourneySection` con `entries` desde API
+- Evidencia: `docs/evidence/SPEC-05/batch-27/issue-01-home-catalog-alignment.md`
 
 ## Siguiente lectura
 
-1. `docs/specs/SPEC-05-content-scale-platform.md` checklist (BATCH-25 / 27 / 28)
-2. `docs/planning/GLOBAL-PLAN.md` — prioridad oleada editorial vs móvil
-3. Skill `/next-batch` según decisión humana
+1. `docs/issues/BATCH-27.md` ISSUE-02
+2. `apps/mobile/lib/content-cache.ts`, `content-api.ts`
+3. Documentar `content-cache-policy.md` en evidencia batch-27

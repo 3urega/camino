@@ -14,6 +14,7 @@ import { resolveChakraHeroSource } from '@/features/home/assets/resolveChakraHer
 import { getChakraCatalogEntry } from '@/features/home/catalog/chakraCatalog';
 import { useHomeLayout } from '@/features/home/hooks/useHomeLayout';
 import { useHomeActiveProgram } from '@/features/home/hooks/useHomeActiveProgram';
+import { useHomeJourneyCatalog } from '@/features/home/hooks/useHomeJourneyCatalog';
 import { useHomeProgramSummary } from '@/features/home/hooks/useHomeProgramSummary';
 import { loadActiveDayOrdinal } from '@/features/activity/lib/programDayProgressStore';
 import {
@@ -37,6 +38,7 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
   const router = useRouter();
   const glowBoost = useSharedValue(0);
   const { activeProgramId, selectProgram, hydrated } = useHomeActiveProgram();
+  const { entries: journeyEntries } = useHomeJourneyCatalog();
   const programSummary = useHomeProgramSummary(activeProgramId, hydrated);
   const activeDayCaption =
     hydrated && programHasEditorialApi(activeProgramId)
@@ -104,6 +106,7 @@ export function HomeScreen({ extraBottomPadding = 0 }: HomeScreenProps) {
             zIndex: 2,
           }}>
           <ChakraJourneySection
+            entries={journeyEntries}
             activeProgramId={activeProgramId}
             onSelectProgram={(id) => void selectProgram(id)}
             journeyTileWidth={layout.journeyTileWidth}
