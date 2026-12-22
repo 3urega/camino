@@ -1,3 +1,13 @@
+## Camino admin (editorial mínimo)
+
+Desde la raíz del monorepo: `pnpm dev:admin` (puerto **3001**). La API debe estar en marcha (`pnpm dev:api`).
+
+Variables: copia `apps/admin/.env.example` → `apps/admin/.env` (`NEXT_PUBLIC_API_URL`, por defecto `http://localhost:3000`).
+
+Evidencia BATCH-26: [`docs/evidence/SPEC-05/batch-26/`](../../docs/evidence/SPEC-05/batch-26/).
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

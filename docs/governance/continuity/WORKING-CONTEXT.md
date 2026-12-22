@@ -1,19 +1,19 @@
 # WORKING-CONTEXT (caché agente)
 
-tarea: planificar o generar BATCH-25 (SPEC-05 oleada programas 4–7)
+tarea: BATCH-26-ISSUE-02 detalle jornada en admin (días + modalidades/bloques)
 alineado_con:
-  batch_id: BATCH-24
-  issue_id: null
-  next_action: plan_next_batch
+  batch_id: BATCH-26
+  issue_id: BATCH-26-ISSUE-02
+  next_action: execute_issue
 
-## Hecho (BATCH-24, origen evidencia)
+## Hecho (ISSUE-01)
 
-- SVA 1–21 seed · Manipura Plan B día 1 · Muladhara 21×4 sin re-seed
-- Cierre: `docs/evidence/SPEC-05/batch-24/issue-04-batch-closure.md`
-- Verificación 2026-12-22: `pnpm lint`, `pnpm typecheck`, content e2e 21/21
+- DF-05-02: `docs/evidence/SPEC-05/batch-26/df-05-02-admin-minimum-scope.md`
+- Admin: `/programs`, stub `/programs/[slug]`, `ProgramsCatalog` → `GET /content/programs`
+- Rutas: `apps/admin/app/programs/`, `lib/content-api.ts`
 
 ## Siguiente lectura
 
-1. `SPEC-05-content-scale-platform.md` § oleada BATCH-25
-2. `docs/evidence/SPEC-05/batch-23/seed-wave-plan.md`
-3. `/next-batch` cuando haya aprobación para crear BATCH-25.md + issues
+1. `docs/issues/BATCH-26.md` ISSUE-02
+2. `GET /content/programs/:slug` y `.../days/:ordinal` (sin cambios API)
+3. `apps/admin/app/programs/[slug]/` — sustituir stub por listado días + ruta día
