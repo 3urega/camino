@@ -2,7 +2,7 @@
 
 - SPEC: [SPEC-05](../specs/SPEC-05-content-scale-platform.md)
 - Batch: [BATCH-24](../batches/BATCH-24.md)
-- Status: draft
+- Status: completed
 - Publication: published
 
 ## List
@@ -10,7 +10,7 @@
 - [x] BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
 - [x] BATCH-24-ISSUE-02 Svadhisthana days 15–21 editorial seed (wave B)
 - [x] BATCH-24-ISSUE-03 Manipura editorial seed wave (program 3)
-- [ ] BATCH-24-ISSUE-04 BATCH-24 evidence and Muladhara maintenance snapshot
+- [x] BATCH-24-ISSUE-04 BATCH-24 evidence and Muladhara maintenance snapshot
 
 ## BATCH-24-ISSUE-01 Svadhisthana days 8–14 editorial seed (wave A)
 
@@ -147,7 +147,7 @@ None.
 
 ## BATCH-24-ISSUE-04 BATCH-24 evidence and Muladhara maintenance snapshot
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-24
 - Depends on: BATCH-24-ISSUE-01, BATCH-24-ISSUE-02, BATCH-24-ISSUE-03
@@ -171,10 +171,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Evidence folder indexes ISSUE-01–03 artifacts and dependency gaps.
-- [ ] Muladhara snapshot states 1–21 editorial seed unchanged unless linked patch issues exist.
-- [ ] `pnpm lint` and `pnpm typecheck` OK documented.
-- [ ] All BATCH-24 issues Status completed in this document.
+- [x] Evidence folder indexes ISSUE-01–03 artifacts and dependency gaps.
+- [x] Muladhara snapshot states 1–21 editorial seed unchanged unless linked patch issues exist.
+- [x] `pnpm lint` and `pnpm typecheck` OK documented.
+- [x] All BATCH-24 issues Status completed in this document.
 
 ### Verification
 

@@ -10,16 +10,16 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-24
   batch_document: docs/batches/BATCH-24.md
-  issue_id: BATCH-24-ISSUE-04
+  issue_id: null
   issue_document: docs/issues/BATCH-24.md
-  next_action: execute_issue
+  next_action: plan_next_batch
 status:
   stage: in_progress
   spec: approved
-  batch: in_progress
-  issue: pending
+  batch: completed
+  issue: completed
 ```
 
-**ISSUE-03** completada (Manipura sin fichas: dependencia editorial documentada; Plan B día 1 + skip 2–21). **Activa:** **BATCH-24-ISSUE-04** (cierre batch + snapshot Muladhara).
+**BATCH-24** cerrado (2026-12-22): Svadhisthana 1–21 en seed; Manipura Plan B + dependencia editorial; Muladhara sin re-seed (snapshot + e2e). Evidencia: [`docs/evidence/SPEC-05/batch-24/README.md`](../../evidence/SPEC-05/batch-24/README.md).
 
-**Siguiente comando:** **`/next-issue`**
+**Siguiente comando:** **`/next-batch`** (SPEC-05 → BATCH-25 oleada programas 4–7).

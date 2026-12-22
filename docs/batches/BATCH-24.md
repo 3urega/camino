@@ -1,7 +1,7 @@
 # BATCH-24 — Oleada editorial Muladhara + programas 2–3
 
 - **SPEC:** [SPEC-05](../specs/SPEC-05-content-scale-platform.md)
-- **Estado:** in_progress
+- **Estado:** completed
 - **Objetivo:** Ejecutar la **primera oleada editorial SPEC-05** en programas **2–3** (`svadhisthana`, `manipura`) según inventario aprobado, sin re-sembrar Muladhara 2–21 salvo correcciones puntuales documentadas; ampliar seed/API hacia jornadas cargables trazables a DOC-03.2 y dependencias editoriales.
 
 ## Alcance
