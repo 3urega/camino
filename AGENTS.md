@@ -64,7 +64,7 @@ Orden típico para **API + móvil Android** (spikes y producto). Raíz del monor
 | 5 | `pnpm dev:mobile` → **`a`** (emulador) o Expo Go | Spike: tab **Spike API** en `apps/mobile/app/(tabs)/` |
 | 6 | Base URL en móvil | Emulador: `http://10.0.2.2:3000`; físico: IP LAN del PC. Ver `apps/mobile/lib/api-base-url.ts`, `env.example` |
 
-**Admin:** `pnpm dev:admin` (`:3001`). **Todo:** `pnpm dev` (logs mezclados).
+**Admin:** `pnpm dev:admin` (`:3001`); operaciones editoriales dev → [`docs/evidence/SPEC-05/batch-26/editorial-ops-runbook.md`](docs/evidence/SPEC-05/batch-26/editorial-ops-runbook.md). **Todo:** `pnpm dev` (logs mezclados).
 
 **Problemas frecuentes:** `DATABASE_URL` vieja en la shell del SO; emulador sin AVD abierto; móvil apuntando a `localhost` en lugar de `10.0.2.2` o IP LAN. Evidencia spikes móvil/API: `docs/evidence/SPEC-02/batch-05/`.
 
@@ -139,7 +139,7 @@ docs/
 │   ├── SPEC-02-stack-validation-spike.md  # STAGE-02 COMPLETED — informe docs/evidence/SPEC-02/CLOSURE-REPORT.md
 │   ├── SPEC-03-product-foundations.md    # STAGE-03 completed — fundamentos; batches 12–16; CLOSURE evidence/SPEC-03/
 │   ├── SPEC-04-vertical-muladhara.md     # STAGE-04 completed — Muladhara vertical; batches 17–22
-│   └── SPEC-05-content-scale-platform.md # STAGE-05 approved — BATCH-26 in_progress (admin); BATCH-25 planned (editorial 4–7)
+│   └── SPEC-05-content-scale-platform.md # STAGE-05 approved — BATCH-26 completed (admin); BATCH-25 planned; BATCH-27–28 planned
 │
 ├── batches/
 │   ├── BATCH-01.md                   # Fundación workspace/packages/tooling — completed

@@ -120,7 +120,7 @@ Al cerrar SPEC-05 (y STAGE-05):
 | BATCH-23 | Catálogo API 7 programas + marco seed/oleadas | [BATCH-23.md](../batches/BATCH-23.md) · [evidence](../evidence/SPEC-05/batch-23/README.md) | completed |
 | BATCH-24 | Oleada editorial Muladhara + programas 2–3 | [BATCH-24.md](../batches/BATCH-24.md) · [issues](../issues/BATCH-24.md) · [evidence](../evidence/SPEC-05/batch-24/README.md) | completed |
 | BATCH-25 | Oleada editorial programas 4–7 | *por generar* | planned |
-| BATCH-26 | Admin mínimo operativo | [BATCH-26.md](../batches/BATCH-26.md) · [issues](../issues/BATCH-26.md) | in_progress |
+| BATCH-26 | Admin mínimo operativo | [BATCH-26.md](../batches/BATCH-26.md) · [issues](../issues/BATCH-26.md) · [evidence](../evidence/SPEC-05/batch-26/README.md) | completed |
 | BATCH-27 | Mobile multi-programa + caché contenido | *por generar* | planned |
 | BATCH-28 | Multimedia escala + cierre SPEC-05 | *por generar* | planned |
 

@@ -10,7 +10,7 @@
 - [x] BATCH-26-ISSUE-01 DF-05-02 and admin programs catalog (read)
 - [x] BATCH-26-ISSUE-02 Editorial day detail browser in admin
 - [x] BATCH-26-ISSUE-03 Constrained editorial PATCH API and admin save flow
-- [ ] BATCH-26-ISSUE-04 Editorial ops runbook and BATCH-26 evidence closure
+- [x] BATCH-26-ISSUE-04 Editorial ops runbook and BATCH-26 evidence closure
 
 ## BATCH-26-ISSUE-01 DF-05-02 and admin programs catalog (read)
 
@@ -145,7 +145,7 @@ New PATCH route(s) documented in OpenAPI; request/response DTOs in `@camino/cont
 
 ## BATCH-26-ISSUE-04 Editorial ops runbook and BATCH-26 evidence closure
 
-- Status: pending
+- Status: completed
 - SPEC: SPEC-05
 - Batch: BATCH-26
 - Depends on: BATCH-26-ISSUE-03
@@ -169,10 +169,10 @@ None.
 
 ### Acceptance criteria
 
-- [ ] Runbook linked from batch-26 README and admin README or AGENTS pointer.
-- [ ] One documented **correction or import** path demonstrated (admin PATCH from ISSUE-03 and/or seed command).
-- [ ] `pnpm lint` and `pnpm typecheck` OK recorded with date.
-- [ ] All BATCH-26 issues Status completed in this document.
+- [x] Runbook linked from batch-26 README and admin README or AGENTS pointer.
+- [x] One documented **correction or import** path demonstrated (admin PATCH from ISSUE-03 and/or seed command).
+- [x] `pnpm lint` and `pnpm typecheck` OK recorded with date.
+- [x] All BATCH-26 issues Status completed in this document.
 
 ### Verification
 
@@ -180,6 +180,8 @@ None.
 
 ### References
 
+- [editorial-ops-runbook.md](../evidence/SPEC-05/batch-26/editorial-ops-runbook.md)
+- [issue-04-batch-closure.md](../evidence/SPEC-05/batch-26/issue-04-batch-closure.md)
 - [MEDIA-ASSET-POLICY.md](../03-engineering/MEDIA-ASSET-POLICY.md)
 - [README.md](../../README.md) database section
 - [BATCH-26](../batches/BATCH-26.md)

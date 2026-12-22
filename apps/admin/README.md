@@ -6,6 +6,8 @@ Variables: copia `apps/admin/.env.example` → `apps/admin/.env` (`NEXT_PUBLIC_A
 
 Evidencia BATCH-26: [`docs/evidence/SPEC-05/batch-26/`](../../docs/evidence/SPEC-05/batch-26/).
 
+**Runbook** (seed, media, cuándo usar PATCH vs seed): [`editorial-ops-runbook.md`](../../docs/evidence/SPEC-05/batch-26/editorial-ops-runbook.md).
+
 ---
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

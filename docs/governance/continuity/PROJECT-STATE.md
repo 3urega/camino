@@ -10,16 +10,16 @@ current:
   spec_document: docs/specs/SPEC-05-content-scale-platform.md
   batch_id: BATCH-26
   batch_document: docs/batches/BATCH-26.md
-  issue_id: BATCH-26-ISSUE-04
+  issue_id: null
   issue_document: docs/issues/BATCH-26.md
-  next_action: execute_issue
+  next_action: plan_next_batch
 status:
   stage: in_progress
   spec: approved
-  batch: in_progress
-  issue: pending
+  batch: completed
+  issue: null
 ```
 
-**ISSUE-03** completada (PATCH editorial + guardado admin). **Activa:** **BATCH-26-ISSUE-04** (runbook + cierre batch-26).
+**BATCH-26** completado (admin mínimo + runbook). SPEC-05 sigue con batches **25** (planned), **27–28** (planned).
 
-**Siguiente comando:** **`/next-issue`**
+**Siguiente comando:** **`/next-batch`** (p. ej. BATCH-27 mobile/caché, o BATCH-25 si hay inventario editorial).

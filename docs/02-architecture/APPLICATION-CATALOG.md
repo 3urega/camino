@@ -280,7 +280,7 @@ Backend de **aplicación** y punto de **exposición** de capacidades del dominio
 
 Herramienta **interna** para el equipo que crea, revisa y mantiene el contenido de Camino de Conciencia. **No** es un CMS genérico: sin gestión de usuarios finales, multi-tenancy ni alcance fuera del ciclo editorial.
 
-**Existente:** proyecto Next.js con página de bienvenida (`apps/admin/app/page.tsx`) que muestra URL de API; **sin** pantallas de edición ni importación.
+**Existente (BATCH-26):** catálogo y detalle editorial en `apps/admin` (`/programs`, `/programs/[slug]/days/[ordinal]`), lectura vía `GET /content/*` y edición acotada vía PATCH admin en API. Operaciones dev: [evidence/SPEC-05/batch-26/editorial-ops-runbook.md](../evidence/SPEC-05/batch-26/editorial-ops-runbook.md). Import masivo sigue siendo `pnpm db:seed`.
 
 ### 7.1. Responsabilidades (alcance previsto)
 
